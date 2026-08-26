@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_provider.dart';
-import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
 import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
+import 'package:fclub/feature/tour/presentation/widgets/shared/tour_state_panel.dart';
+import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -37,6 +38,13 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<TourProvider>();
+    if (!provider.isGroupAdmin) {
+      return TourStatePanel(
+        icon: Icons.travel_explore_rounded,
+        title: 'tour_create_unavailable'.tr(),
+        message: 'tour_create_admin_only'.tr(),
+      );
+    }
     final colors = Theme.of(context).colorScheme;
     return Center(
       child: SingleChildScrollView(
@@ -87,7 +95,7 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
                 const SizedBox(height: 22),
                 TextField(
                   controller: _controller,
-                  enabled: provider.isGroupAdmin && !provider.isSubmitting,
+                  enabled: !provider.isSubmitting,
                   textCapitalization: TextCapitalization.words,
                   decoration: InputDecoration(
                     labelText: 'tour_project_name'.tr(),
@@ -95,29 +103,19 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                if (provider.isGroupAdmin)
-                  SizedBox(
-                    width: double.infinity,
-                    child: FilledButton.icon(
-                      onPressed: provider.isSubmitting ? null : _create,
-                      icon: provider.isSubmitting
-                          ? const SizedBox.square(
-                              dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : const Icon(Icons.rocket_launch_rounded),
-                      label: Text('tour_create_space'.tr()),
-                    ),
-                  )
-                else
-                  Text(
-                    'tour_setup_admin_only'.tr(),
-                    style: TextStyle(
-                      color: colors.onSurfaceVariant,
-                      fontFamily: MyString.rubikMedium,
-                      fontSize: 12,
-                    ),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: provider.isSubmitting ? null : _create,
+                    icon: provider.isSubmitting
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.rocket_launch_rounded),
+                    label: Text('tour_create_space'.tr()),
                   ),
+                ),
               ],
             ),
           ),
