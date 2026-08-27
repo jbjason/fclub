@@ -51,7 +51,7 @@ class HomeNavBar extends StatelessWidget {
               ),
               _NavItem(
                 icon: Icons.dashboard_rounded,
-                label: 'nav_dashboard'.tr(),
+                label: 'dashboard'.tr(),
                 isSelected: currentIndex == 1,
                 color: MyColor.primary,
                 onTap: () => onTap(1),

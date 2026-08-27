@@ -107,6 +107,7 @@
   "group_error_unknown": "The group could not be created. Please try again.",
 
   "nav_home": "Home",
+  "nav_dashboard": "Dashboard",
   "nav_profile": "Profile",
   "highlights": "Highlights",
   "quick_access": "Quick Access",
