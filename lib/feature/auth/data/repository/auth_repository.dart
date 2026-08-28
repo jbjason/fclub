@@ -30,7 +30,7 @@ class AuthRepository {
         return null;
       }
 
-      final authUser = AuthUser.fromFirebaseUser(user);
+      final authUser = await _authUserWithProfile(user);
       final idToken = await user.getIdToken();
       await _globalService.setSession(user: authUser, idToken: idToken);
 
@@ -47,7 +47,7 @@ class AuthRepository {
         email: email,
         password: password,
       );
-      return AuthUser.fromFirebaseUser(userCredential.user!);
+      return _authUserWithProfile(userCredential.user!);
     } on FirebaseAuthException catch (exception) {
       throw Exception(_mapFirebaseAuthException(exception));
     }
@@ -85,7 +85,7 @@ class AuthRepository {
           .doc(createdUser.uid)
           .set(profile.toFirestore());
 
-      return AuthUser.fromFirebaseUser(createdUser);
+      return _authUserWithProfile(createdUser);
     } on FirebaseAuthException catch (exception) {
       await _deleteCreatedUser(createdUser);
       throw Exception(_mapFirebaseAuthException(exception));
@@ -127,6 +127,59 @@ class AuthRepository {
     } catch (_) {
       // Preserve the original signup error if Firebase cannot roll back.
     }
+  }
+
+  Future<AuthUser> _authUserWithProfile(User user) async {
+    final fallback = AuthUser.fromFirebaseUser(user);
+
+    try {
+      var profile = await _firestore.collection('users').doc(user.uid).get();
+      if (!profile.exists && (user.email?.trim().isNotEmpty ?? false)) {
+        final matchingProfile = await _firestore
+            .collection('users')
+            .where('email', isEqualTo: user.email!.trim().toLowerCase())
+            .limit(1)
+            .get();
+        if (matchingProfile.docs.isNotEmpty) {
+          profile = matchingProfile.docs.first;
+        }
+      }
+
+      final data = profile.data();
+      if (data == null) return fallback;
+
+      return AuthUser(
+        uid: user.uid,
+        email: user.email,
+        displayName: _firstNonEmpty(data, const [
+          'displayName',
+          'name',
+          'username',
+        ], fallback: user.displayName),
+        photoUrl: _firstNonEmpty(data, const [
+          'profilePic',
+          'photoUrl',
+          'photoURL',
+          'image',
+        ], fallback: user.photoURL),
+        emailVerified: user.emailVerified,
+      );
+    } catch (_) {
+      // A profile lookup must never prevent a valid Firebase session.
+      return fallback;
+    }
+  }
+
+  String? _firstNonEmpty(
+    Map<String, dynamic> data,
+    List<String> keys, {
+    String? fallback,
+  }) {
+    for (final key in keys) {
+      final value = data[key];
+      if (value is String && value.trim().isNotEmpty) return value.trim();
+    }
+    return fallback?.trim().isNotEmpty == true ? fallback!.trim() : null;
   }
 
   String _mapFirebaseAuthException(FirebaseAuthException exception) {

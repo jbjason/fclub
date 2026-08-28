@@ -22,6 +22,7 @@ class ClubMemberCandidateTile extends StatelessWidget {
       leading: ClubMemberAvatar(
         name: member.name,
         colorIndex: member.id.hashCode.abs(),
+        profilePic: member.profilePic,
         radius: 19.r,
       ),
       title: Text(

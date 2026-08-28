@@ -83,6 +83,10 @@ void main() {
       onCreate: () {},
       onSignOut: () {},
     );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 100)),
+    );
+    await tester.pumpAndSettle();
 
     expect(find.text('আপনার আপনজনদের খুঁজে নিন'), findsOneWidget);
     expect(find.text('একটি গ্রুপে প্রবেশ করুন'), findsOneWidget);

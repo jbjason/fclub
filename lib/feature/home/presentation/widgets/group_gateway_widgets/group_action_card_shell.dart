@@ -25,6 +25,7 @@ class GroupActionCardShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final colorScheme = Theme.of(context).colorScheme;
+    final compact = MediaQuery.sizeOf(context).height < 760;
 
     return Container(
       decoration: BoxDecoration(
@@ -42,7 +43,7 @@ class GroupActionCardShell extends StatelessWidget {
         color: colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(24.r),
         child: Container(
-          padding: EdgeInsets.all(18.w),
+          padding: EdgeInsets.all(compact ? 14.w : 16.w),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(24.r),
             gradient: LinearGradient(
@@ -64,16 +65,16 @@ class GroupActionCardShell extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(
-                    width: 48.r,
-                    height: 48.r,
+                    width: compact ? 40.r : 44.r,
+                    height: compact ? 40.r : 44.r,
                     decoration: BoxDecoration(
                       color: accent.withValues(alpha: 0.13),
                       borderRadius: BorderRadius.circular(16.r),
                       border: Border.all(color: accent.withValues(alpha: 0.24)),
                     ),
-                    child: Icon(icon, color: accent, size: 23.r),
+                    child: Icon(icon, color: accent, size: 21.r),
                   ),
-                  SizedBox(width: 13.w),
+                  SizedBox(width: 11.w),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,13 +89,13 @@ class GroupActionCardShell extends StatelessWidget {
                             letterSpacing: 1.1,
                           ),
                         ),
-                        SizedBox(height: 4.h),
+                        SizedBox(height: 2.h),
                         Text(
                           title,
                           style: TextStyle(
                             fontFamily: MyString.poppinsBold,
                             fontWeight: FontWeight.w700,
-                            fontSize: 18.sp,
+                            fontSize: 16.sp,
                             color: colorScheme.onSurface,
                             height: 1.25,
                           ),
@@ -104,17 +105,19 @@ class GroupActionCardShell extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: 12.h),
+              SizedBox(height: compact ? 8.h : 10.h),
               Text(
                 description,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: MyString.rubikRegular,
-                  fontSize: 12.sp,
+                  fontSize: 11.sp,
                   color: colorScheme.onSurfaceVariant,
-                  height: 1.5,
+                  height: 1.35,
                 ),
               ),
-              SizedBox(height: 17.h),
+              SizedBox(height: compact ? 12.h : 15.h),
               child,
             ],
           ),

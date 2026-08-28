@@ -46,6 +46,7 @@ class TourMemberCard extends StatelessWidget {
           TourMemberAvatar(
             name: member.name,
             colorIndex: member.avatarColorIndex,
+            profilePic: member.profilePic,
             radius: 20.r,
           ),
           SizedBox(width: 12.w),

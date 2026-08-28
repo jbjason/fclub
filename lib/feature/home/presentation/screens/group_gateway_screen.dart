@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/router/app_router.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
+import 'package:fclub/feature/auth/data/model/auth_user.dart';
 import 'package:fclub/feature/auth/presentation/provider/auth_session_provider.dart';
 import 'package:fclub/feature/home/data/models/group_failure.dart';
 import 'package:fclub/feature/home/data/models/group_user.dart';
@@ -234,18 +235,28 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
 
   GroupUser _firebaseGroupUser() {
     final firebaseUser = context.read<FirebaseAuthService>().currentUser;
-    final email = firebaseUser?.email?.trim() ?? '';
+    AuthUser? sessionUser;
+    try {
+      sessionUser = context.read<AuthSessionProvider>().currentUser;
+    } on ProviderNotFoundException {
+      // Focused widget tests can render the gateway without app providers.
+    }
+    final email =
+        sessionUser?.email?.trim() ?? firebaseUser?.email?.trim() ?? '';
     final emailName = email.isEmpty ? '' : email.split('@').first;
-    final displayName = firebaseUser?.displayName?.trim() ?? '';
+    final displayName =
+        sessionUser?.displayName?.trim() ??
+        firebaseUser?.displayName?.trim() ??
+        '';
 
     return GroupUser(
-      id: firebaseUser?.uid ?? '',
+      id: sessionUser?.uid ?? firebaseUser?.uid ?? '',
       username: displayName.isNotEmpty
           ? displayName
           : emailName.isNotEmpty
           ? emailName
           : 'Fundora Member',
-      profilePic: firebaseUser?.photoURL ?? '',
+      profilePic: sessionUser?.photoUrl?.trim() ?? firebaseUser?.photoURL ?? '',
       email: email,
     );
   }

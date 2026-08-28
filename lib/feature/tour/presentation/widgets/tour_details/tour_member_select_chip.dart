@@ -40,6 +40,7 @@ class TourMemberSelectChip extends StatelessWidget {
             TourMemberAvatar(
               name: member.name,
               colorIndex: member.avatarColorIndex,
+              profilePic: member.profilePic,
               radius: 12.r,
             ),
             SizedBox(width: 6.w),

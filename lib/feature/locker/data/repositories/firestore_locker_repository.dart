@@ -89,7 +89,12 @@ class FirestoreLockerRepository implements LockerRepository {
           'id': adminId,
           'username': _text(memberData, const ['username', 'displayName']),
           'email': _text(memberData, const ['email']).toLowerCase(),
-          'profilePic': _text(memberData, const ['profilePic', 'photoUrl']),
+          'profilePic': _text(memberData, const [
+            'profilePic',
+            'photoUrl',
+            'photoURL',
+            'image',
+          ]),
           'joinedAt': FieldValue.serverTimestamp(),
         });
       });
@@ -200,7 +205,12 @@ class FirestoreLockerRepository implements LockerRepository {
         'id': userId,
         'username': _text(data, const ['username', 'displayName']),
         'email': _text(data, const ['email']).toLowerCase(),
-        'profilePic': _text(data, const ['profilePic', 'photoUrl']),
+        'profilePic': _text(data, const [
+          'profilePic',
+          'photoUrl',
+          'photoURL',
+          'image',
+        ]),
         'joinedAt': FieldValue.serverTimestamp(),
       });
     } on LockerFailure {

@@ -29,6 +29,7 @@ class GroupUser {
         'profilePic',
         'photoUrl',
         'photoURL',
+        'image',
       ]),
       email: _firstNonEmpty(data, const ['email']),
     );

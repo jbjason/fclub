@@ -57,6 +57,7 @@ class ClubPaymentDetailsView extends StatelessWidget {
                   userId: userId,
                   name: displayName,
                   email: email,
+                  profilePic: member?.profilePic ?? '',
                   summary: summary,
                 ),
               ),

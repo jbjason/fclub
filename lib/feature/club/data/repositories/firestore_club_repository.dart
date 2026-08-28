@@ -108,6 +108,8 @@ class FirestoreClubRepository implements ClubRepository {
           'profilePic': _memberText(memberData, const [
             'profilePic',
             'photoUrl',
+            'photoURL',
+            'image',
           ]),
           'joinedAt': FieldValue.serverTimestamp(),
         });
@@ -311,7 +313,12 @@ class FirestoreClubRepository implements ClubRepository {
         'id': member.id,
         'username': _memberText(memberData, const ['username', 'displayName']),
         'email': _normalizedEmail(memberData['email']),
-        'profilePic': _memberText(memberData, const ['profilePic', 'photoUrl']),
+        'profilePic': _memberText(memberData, const [
+          'profilePic',
+          'photoUrl',
+          'photoURL',
+          'image',
+        ]),
         'joinedAt': FieldValue.serverTimestamp(),
       });
     } on ClubFailure {

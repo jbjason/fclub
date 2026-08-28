@@ -14,12 +14,14 @@ class ClubMemberPaymentHero extends StatelessWidget {
     required this.name,
     required this.email,
     required this.summary,
+    this.profilePic = '',
   });
 
   final String userId;
   final String name;
   final String email;
   final ClubMemberPaymentSummary summary;
+  final String profilePic;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +57,7 @@ class ClubMemberPaymentHero extends StatelessWidget {
                 child: ClubMemberAvatar(
                   name: name,
                   colorIndex: userId.hashCode.abs(),
+                  profilePic: profilePic,
                   radius: 24.r,
                 ),
               ),

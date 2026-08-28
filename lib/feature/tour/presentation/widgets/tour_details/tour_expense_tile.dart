@@ -53,6 +53,7 @@ class TourExpenseTile extends StatelessWidget {
             TourMemberAvatar(
               name: payer?.name ?? '?',
               colorIndex: payer?.avatarColorIndex ?? 0,
+              profilePic: payer?.profilePic ?? '',
               radius: 18.r,
             ),
           SizedBox(width: 10.w),

@@ -50,9 +50,9 @@ class GroupGatewayActions extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             joinCard,
-            SizedBox(height: 16.h),
+            SizedBox(height: 11.h),
             const GroupChoiceDivider(),
-            SizedBox(height: 16.h),
+            SizedBox(height: 11.h),
             createCard,
           ],
         );

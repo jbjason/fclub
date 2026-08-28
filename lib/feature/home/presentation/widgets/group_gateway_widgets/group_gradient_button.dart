@@ -52,7 +52,7 @@ class GroupGradientButton extends StatelessWidget {
               onTap: isLoading ? null : onTap,
               borderRadius: BorderRadius.circular(16.r),
               child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

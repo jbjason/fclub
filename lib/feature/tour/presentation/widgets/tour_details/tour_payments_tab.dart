@@ -51,6 +51,7 @@ class TourPaymentsTab extends StatelessWidget {
               TourMemberAvatar(
                 name: member?.name ?? 'Unknown',
                 colorIndex: member?.avatarColorIndex ?? 0,
+                profilePic: member?.profilePic ?? '',
                 radius: 18.r,
               ),
               SizedBox(width: 10.w),

@@ -181,7 +181,12 @@ class FirestoreKurbaniRepository implements KurbaniRepository {
         batch.set(event.collection('participants').doc(member.id), {
           'username': _first(data, const ['username', 'displayName']),
           'email': _first(data, const ['email']).toLowerCase(),
-          'profilePic': _first(data, const ['profilePic', 'photoUrl']),
+          'profilePic': _first(data, const [
+            'profilePic',
+            'photoUrl',
+            'photoURL',
+            'image',
+          ]),
           'contribution': contribution,
           'paidStatus': KurbaniPaidStatus.pending.value,
           'joinedAt': FieldValue.serverTimestamp(),
@@ -290,7 +295,12 @@ class FirestoreKurbaniRepository implements KurbaniRepository {
       batch.set(participant, {
         'username': _first(data, const ['username', 'displayName']),
         'email': _first(data, const ['email']).toLowerCase(),
-        'profilePic': _first(data, const ['profilePic', 'photoUrl']),
+        'profilePic': _first(data, const [
+          'profilePic',
+          'photoUrl',
+          'photoURL',
+          'image',
+        ]),
         'contribution': contribution,
         'paidStatus': KurbaniPaidStatus.pending.value,
         'joinedAt': FieldValue.serverTimestamp(),

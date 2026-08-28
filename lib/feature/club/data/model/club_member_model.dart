@@ -14,6 +14,7 @@ abstract final class ClubMemberModel {
         'profilePic',
         'photoUrl',
         'photoURL',
+        'image',
       ], ''),
     );
   }
@@ -30,6 +31,7 @@ abstract final class ClubMemberModel {
         'profilePic',
         'photoUrl',
         'photoURL',
+        'image',
       ], ''),
     );
   }

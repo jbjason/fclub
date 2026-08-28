@@ -32,6 +32,7 @@ class ClubMemberTile extends StatelessWidget {
       leading: ClubMemberAvatar(
         name: member.name,
         colorIndex: member.id.hashCode.abs(),
+        profilePic: member.profilePic,
         radius: 20.r,
       ),
       title: Text(

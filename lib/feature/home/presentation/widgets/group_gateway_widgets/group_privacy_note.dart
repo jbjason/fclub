@@ -21,6 +21,8 @@ class GroupPrivacyNote extends StatelessWidget {
           child: Text(
             'group_gateway_privacy'.tr(),
             textAlign: TextAlign.center,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: MyString.rubikRegular,
               fontSize: 10.sp,

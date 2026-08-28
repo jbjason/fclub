@@ -171,6 +171,7 @@ class _AddExtraPaymentBottomSheetState
                             child: TourMemberAvatar(
                               name: member.name,
                               colorIndex: member.avatarColorIndex,
+                              profilePic: member.profilePic,
                               radius: 18.r,
                             ),
                           ),

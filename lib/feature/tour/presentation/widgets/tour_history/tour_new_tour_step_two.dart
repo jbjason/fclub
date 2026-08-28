@@ -72,6 +72,7 @@ class TourNewTourStepTwo extends StatelessWidget {
                           TourMemberAvatar(
                             name: member.username,
                             colorIndex: member.avatarColorIndex,
+                            profilePic: member.profilePic,
                             radius: 19.r,
                           ),
                           SizedBox(width: 11.w),

@@ -19,7 +19,7 @@ class GroupFeatureChip extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 8.h),
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 6.h),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: 0.09),
         borderRadius: BorderRadius.circular(12.r),

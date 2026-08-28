@@ -44,7 +44,12 @@ abstract final class TourFirestoreMapper {
       id: document.id,
       username: _first(data, const ['username', 'displayName'], 'Member'),
       email: _text(data['email']).toLowerCase(),
-      profilePic: _first(data, const ['profilePic', 'photoUrl'], ''),
+      profilePic: _first(data, const [
+        'profilePic',
+        'photoUrl',
+        'photoURL',
+        'image',
+      ], ''),
       avatarColorIndex:
           (data['avatarColorIndex'] as num?)?.toInt() ??
           _avatarColorIndex(document.id),
@@ -61,7 +66,12 @@ abstract final class TourFirestoreMapper {
       id: document.id,
       username: _first(data, const ['username', 'displayName'], 'Member'),
       email: _text(data['email']).toLowerCase(),
-      profilePic: _first(data, const ['profilePic', 'photoUrl'], ''),
+      profilePic: _first(data, const [
+        'profilePic',
+        'photoUrl',
+        'photoURL',
+        'image',
+      ], ''),
       avatarColorIndex:
           (data['avatarColorIndex'] as num?)?.toInt() ??
           _avatarColorIndex(document.id),

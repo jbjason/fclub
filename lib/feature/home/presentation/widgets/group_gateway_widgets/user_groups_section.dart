@@ -31,7 +31,7 @@ class UserGroupsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      padding: EdgeInsets.all(16.w),
+      padding: EdgeInsets.all(13.w),
       decoration: BoxDecoration(
         color: colorScheme.surfaceContainerLowest,
         borderRadius: BorderRadius.circular(22.r),
@@ -44,19 +44,19 @@ class UserGroupsSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                width: 39.r,
-                height: 39.r,
+                width: 35.r,
+                height: 35.r,
                 decoration: BoxDecoration(
                   color: MyColor.secondary.withValues(alpha: 0.13),
                   borderRadius: BorderRadius.circular(13.r),
                 ),
                 child: Icon(
                   Icons.account_tree_rounded,
-                  size: 20.r,
+                  size: 18.r,
                   color: MyColor.secondary,
                 ),
               ),
-              SizedBox(width: 11.w),
+              SizedBox(width: 9.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,18 +65,20 @@ class UserGroupsSection extends StatelessWidget {
                       'group_list_title'.tr(),
                       style: TextStyle(
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 15.sp,
+                        fontSize: 14.sp,
                         fontWeight: FontWeight.w700,
                         color: colorScheme.onSurface,
                       ),
                     ),
-                    SizedBox(height: 2.h),
+                    SizedBox(height: 1.h),
                     Text(
                       'group_list_description'.tr(),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: MyString.rubikRegular,
-                        fontSize: 10.5.sp,
-                        height: 1.35,
+                        fontSize: 9.5.sp,
+                        height: 1.25,
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -85,7 +87,7 @@ class UserGroupsSection extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 13.h),
+          SizedBox(height: 10.h),
           if (isLoading)
             const UserGroupsLoading()
           else if (hasError)
@@ -94,7 +96,7 @@ class UserGroupsSection extends StatelessWidget {
             const UserGroupsEmptyState()
           else
             SizedBox(
-              height: 76.h.clamp(72.0, 86.0),
+              height: 70.h.clamp(68.0, 80.0),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: groups.length,

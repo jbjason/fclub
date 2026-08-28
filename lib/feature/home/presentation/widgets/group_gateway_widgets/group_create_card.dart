@@ -38,7 +38,7 @@ class GroupCreateCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           GroupGradientButton(
             label: 'group_create_button'.tr(),
             icon: Icons.add_circle_outline_rounded,

@@ -12,11 +12,12 @@ class GroupGatewayHero extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final colorScheme = Theme.of(context).colorScheme;
+    final compact = MediaQuery.sizeOf(context).height < 760;
 
     return Container(
-      padding: EdgeInsets.all(20.w),
+      padding: EdgeInsets.all(compact ? 15.w : 18.w),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: BorderRadius.circular(24.r),
         gradient: LinearGradient(
           colors: [
             MyColor.primary.withValues(alpha: isDark ? 0.24 : 0.12),
@@ -47,7 +48,7 @@ class GroupGatewayHero extends StatelessWidget {
             return Row(
               children: [
                 Expanded(child: copy),
-                SizedBox(width: 24.w),
+                SizedBox(width: 20.w),
                 visual,
               ],
             );
@@ -57,8 +58,14 @@ class GroupGatewayHero extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               copy,
-              SizedBox(height: 10.h),
-              const Align(alignment: Alignment.center, child: visual),
+              SizedBox(height: compact ? 5.h : 8.h),
+              Align(
+                alignment: Alignment.center,
+                child: SizedBox(
+                  height: compact ? 88.h : 108.h,
+                  child: FittedBox(child: visual),
+                ),
+              ),
             ],
           );
         },
@@ -95,26 +102,28 @@ class _HeroCopy extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 13.h),
+        SizedBox(height: 9.h),
         Text(
           'group_gateway_title'.tr(),
           style: TextStyle(
             fontFamily: MyString.poppinsBold,
             fontWeight: FontWeight.w700,
-            fontSize: 27.sp,
+            fontSize: 23.sp,
             color: colorScheme.onSurface,
             height: 1.15,
             letterSpacing: -0.7,
           ),
         ),
-        SizedBox(height: 8.h),
+        SizedBox(height: 5.h),
         Text(
           'group_gateway_description'.tr(),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
             fontFamily: MyString.rubikRegular,
-            fontSize: 12.5.sp,
+            fontSize: 11.5.sp,
             color: colorScheme.onSurfaceVariant,
-            height: 1.55,
+            height: 1.4,
           ),
         ),
       ],

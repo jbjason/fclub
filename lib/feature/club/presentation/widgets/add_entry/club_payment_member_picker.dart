@@ -78,6 +78,7 @@ class ClubPaymentMemberPicker extends StatelessWidget {
                     avatar: ClubMemberAvatar(
                       name: member.name,
                       colorIndex: member.id.hashCode.abs(),
+                      profilePic: member.profilePic,
                       radius: 11.r,
                     ),
                     label: Text(member.name),
@@ -118,6 +119,7 @@ class ClubPaymentMemberPicker extends StatelessWidget {
               ClubMemberAvatar(
                 name: member?.name ?? 'Member',
                 colorIndex: member?.id.hashCode.abs() ?? 0,
+                profilePic: member?.profilePic ?? '',
                 radius: 18.r,
               ),
               SizedBox(width: 10.w),

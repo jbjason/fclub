@@ -46,6 +46,7 @@ class TourMemberSettlementCard extends StatelessWidget {
         leading: TourMemberAvatar(
           name: member.name,
           colorIndex: member.avatarColorIndex,
+          profilePic: member.profilePic,
           radius: 18.r,
         ),
         title: Text(

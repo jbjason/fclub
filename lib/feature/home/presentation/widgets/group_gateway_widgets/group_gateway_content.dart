@@ -9,7 +9,7 @@ import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/us
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class GroupGatewayContent extends StatelessWidget {
+class GroupGatewayContent extends StatefulWidget {
   const GroupGatewayContent({
     super.key,
     required this.pinController,
@@ -46,62 +46,82 @@ class GroupGatewayContent extends StatelessWidget {
   final VoidCallback onSignOut;
 
   @override
+  State<GroupGatewayContent> createState() => _GroupGatewayContentState();
+}
+
+class _GroupGatewayContentState extends State<GroupGatewayContent> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final compact = MediaQuery.sizeOf(context).height < 720;
+        final compact = MediaQuery.sizeOf(context).height < 760;
         final maxContentWidth = constraints.maxWidth >= 920 ? 900.0 : 720.0;
         final horizontalPadding = constraints.maxWidth < 360 ? 14.w : 20.w;
-        final majorGap = compact ? 18.h : 24.h;
+        final majorGap = compact ? 13.h : 20.h;
 
-        return SingleChildScrollView(
-          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-          padding: EdgeInsets.fromLTRB(
-            horizontalPadding,
-            compact ? 12.h : 16.h,
-            horizontalPadding,
-            compact ? 22.h : 28.h,
-          ),
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxContentWidth),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  GroupGatewayHeader(
-                    isSigningOut: isSigningOut,
-                    onSignOut: onSignOut,
-                  ),
-                  SizedBox(height: majorGap),
-                  const GroupGatewayHero(),
-                  if (showUserGroups) ...[
-                    SizedBox(height: majorGap),
-                    UserGroupsSection(
-                      groups: groups,
-                      isLoading: isLoadingGroups,
-                      hasError: hasGroupsError,
-                      selectingGroupId: selectingGroupId,
-                      onSelect: onSelectGroup,
-                      onRetry: onRetryGroups,
+        return Scrollbar(
+          controller: _scrollController,
+          thumbVisibility: true,
+          thickness: 3,
+          radius: const Radius.circular(8),
+          child: SingleChildScrollView(
+            controller: _scrollController,
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              compact ? 10.h : 14.h,
+              horizontalPadding + 4.w,
+              compact ? 18.h : 24.h,
+            ),
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: maxContentWidth),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    GroupGatewayHeader(
+                      isSigningOut: widget.isSigningOut,
+                      onSignOut: widget.onSignOut,
                     ),
+                    SizedBox(height: majorGap),
+                    const GroupGatewayHero(),
+                    if (widget.showUserGroups) ...[
+                      SizedBox(height: majorGap),
+                      UserGroupsSection(
+                        groups: widget.groups,
+                        isLoading: widget.isLoadingGroups,
+                        hasError: widget.hasGroupsError,
+                        selectingGroupId: widget.selectingGroupId,
+                        onSelect: widget.onSelectGroup,
+                        onRetry: widget.onRetryGroups,
+                      ),
+                    ],
+                    SizedBox(height: majorGap),
+                    GroupGatewaySectionLabel(
+                      label: 'group_gateway_choose_path'.tr(),
+                    ),
+                    SizedBox(height: compact ? 8.h : 10.h),
+                    GroupGatewayActions(
+                      controller: widget.pinController,
+                      focusNode: widget.pinFocusNode,
+                      isJoining: widget.isJoining,
+                      onPinChanged: widget.onPinChanged,
+                      onJoin: widget.onJoin,
+                      onCreate: widget.onCreate,
+                    ),
+                    SizedBox(height: compact ? 13.h : 18.h),
+                    const GroupPrivacyNote(),
                   ],
-                  SizedBox(height: majorGap),
-                  GroupGatewaySectionLabel(
-                    label: 'group_gateway_choose_path'.tr(),
-                  ),
-                  SizedBox(height: 11.h),
-                  GroupGatewayActions(
-                    controller: pinController,
-                    focusNode: pinFocusNode,
-                    isJoining: isJoining,
-                    onPinChanged: onPinChanged,
-                    onJoin: onJoin,
-                    onCreate: onCreate,
-                  ),
-                  SizedBox(height: compact ? 17.h : 22.h),
-                  const GroupPrivacyNote(),
-                ],
+                ),
               ),
             ),
           ),

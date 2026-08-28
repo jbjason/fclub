@@ -45,7 +45,7 @@ class GroupSecretCodeField extends StatelessWidget {
             color: colorScheme.onSurface,
           ),
         ),
-        SizedBox(height: 7.h),
+        SizedBox(height: 5.h),
         TextField(
           key: const Key('group-secret-code-field'),
           controller: controller,
@@ -88,7 +88,7 @@ class GroupSecretCodeField extends StatelessWidget {
             ),
             contentPadding: EdgeInsets.symmetric(
               horizontal: 15.w,
-              vertical: 15.h,
+              vertical: 12.h,
             ),
             border: border,
             enabledBorder: border,
@@ -98,7 +98,7 @@ class GroupSecretCodeField extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 7.h),
+        SizedBox(height: 5.h),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

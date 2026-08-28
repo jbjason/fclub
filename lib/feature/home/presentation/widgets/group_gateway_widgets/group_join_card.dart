@@ -39,7 +39,7 @@ class GroupJoinCard extends StatelessWidget {
             onChanged: onChanged,
             onSubmitted: (_) => onJoin(),
           ),
-          SizedBox(height: 15.h),
+          SizedBox(height: 11.h),
           GroupGradientButton(
             label: isJoining ? 'group_joining'.tr() : 'group_join_button'.tr(),
             icon: Icons.lock_open_rounded,

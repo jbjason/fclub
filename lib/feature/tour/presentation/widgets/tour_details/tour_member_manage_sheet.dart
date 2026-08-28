@@ -122,6 +122,7 @@ class _TourMemberManageSheetState extends State<TourMemberManageSheet> {
                   return _MemberTile(
                     name: m.name,
                     avatarColorIndex: m.avatarColorIndex,
+                    profilePic: m.profilePic,
                     canRemove: canRemove,
                     onRemove: canRemove
                         ? () => _run(
@@ -143,6 +144,7 @@ class _TourMemberManageSheetState extends State<TourMemberManageSheet> {
                     (c) => _ContactTile(
                       name: c.name,
                       avatarColorIndex: c.avatarColorIndex,
+                      profilePic: c.profilePic,
                       onAdd: () => _run(
                         () => context.read<TourEventProvider>().addParticipant(
                           c.id,
@@ -205,11 +207,13 @@ class _MemberTile extends StatelessWidget {
   const _MemberTile({
     required this.name,
     required this.avatarColorIndex,
+    required this.profilePic,
     required this.canRemove,
     required this.onRemove,
   });
   final String name;
   final int avatarColorIndex;
+  final String profilePic;
   final bool canRemove;
   final VoidCallback? onRemove;
 
@@ -225,6 +229,7 @@ class _MemberTile extends StatelessWidget {
           TourMemberAvatar(
             name: name,
             colorIndex: avatarColorIndex,
+            profilePic: profilePic,
             radius: 19.r,
           ),
           SizedBox(width: 12.w),
@@ -282,10 +287,12 @@ class _ContactTile extends StatelessWidget {
   const _ContactTile({
     required this.name,
     required this.avatarColorIndex,
+    required this.profilePic,
     required this.onAdd,
   });
   final String name;
   final int avatarColorIndex;
+  final String profilePic;
   final VoidCallback onAdd;
 
   @override
@@ -300,6 +307,7 @@ class _ContactTile extends StatelessWidget {
           TourMemberAvatar(
             name: name,
             colorIndex: avatarColorIndex,
+            profilePic: profilePic,
             radius: 19.r,
           ),
           SizedBox(width: 12.w),

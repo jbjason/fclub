@@ -45,6 +45,7 @@ class ClubPaymentCard extends StatelessWidget {
               ClubMemberAvatar(
                 name: member?.name ?? payment.userId,
                 colorIndex: payment.userId.hashCode.abs(),
+                profilePic: member?.profilePic ?? '',
                 radius: 21.r,
               ),
               SizedBox(width: 11.w),
