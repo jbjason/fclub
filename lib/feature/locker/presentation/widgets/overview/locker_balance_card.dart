@@ -54,8 +54,8 @@ class LockerBalanceCard extends StatelessWidget {
               end: Alignment.bottomRight,
             )
           : LockerGradientBanner.defaultHeroGradient(colors),
-      padding: EdgeInsets.all(16.w),
-      borderRadius: 24.r,
+      padding: EdgeInsets.all(13.w),
+      borderRadius: 20.r,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -65,15 +65,15 @@ class LockerBalanceCard extends StatelessWidget {
               Flexible(
                 child: _FrostedHeroPill(
                   leading: Container(
-                    width: 7.r,
-                    height: 7.r,
+                    width: 6.r,
+                    height: 6.r,
                     decoration: BoxDecoration(
                       color: healthColor,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
                           color: healthColor.withValues(alpha: 0.75),
-                          blurRadius: 6,
+                          blurRadius: 5,
                         ),
                       ],
                     ),
@@ -81,7 +81,7 @@ class LockerBalanceCard extends StatelessWidget {
                   label: healthLabel.toUpperCase(),
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 6.w),
               Flexible(
                 child: _FrostedHeroPill(
                   leading: Icon(
@@ -91,7 +91,7 @@ class LockerBalanceCard extends StatelessWidget {
                     color: colors.isDark
                         ? colors.secondary
                         : const Color(0xFFE5C46F),
-                    size: 13.r,
+                    size: 12.r,
                   ),
                   label: (isAdmin
                           ? 'locker_admin_vault'
@@ -101,18 +101,18 @@ class LockerBalanceCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 10.h),
           Text(
             'locker_current_cash'.tr().toUpperCase(),
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.72),
               fontFamily: MyString.rubikMedium,
-              fontSize: 9.sp,
+              fontSize: 8.5.sp,
               fontWeight: FontWeight.w600,
-              letterSpacing: 1.2,
+              letterSpacing: 1.1,
             ),
           ),
-          SizedBox(height: 3.h),
+          SizedBox(height: 2.h),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
@@ -121,25 +121,25 @@ class LockerBalanceCard extends StatelessWidget {
               style: TextStyle(
                 color: isNegative ? const Color(0xFFFDA4AF) : Colors.white,
                 fontFamily: MyString.poppinsBold,
-                fontSize: 28.sp,
+                fontSize: 23.sp,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.7,
+                letterSpacing: -0.6,
                 height: 1.08,
               ),
             ),
           ),
           if (isNegative) ...[
-            SizedBox(height: 3.h),
+            SizedBox(height: 2.h),
             Text(
               'locker_exceeded'.tr(),
               style: TextStyle(
                 color: const Color(0xFFFECDD3),
                 fontFamily: MyString.rubikMedium,
-                fontSize: 9.sp,
+                fontSize: 8.5.sp,
               ),
             ),
           ],
-          SizedBox(height: 14.h),
+          SizedBox(height: 9.h),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -153,11 +153,11 @@ class LockerBalanceCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.84),
                     fontFamily: MyString.rubikMedium,
-                    fontSize: 9.sp,
+                    fontSize: 8.2.sp,
                   ),
                 ),
               ),
-              SizedBox(width: 8.w),
+              SizedBox(width: 6.w),
               Flexible(
                 child: Text(
                   'locker_vault_summary'.tr(
@@ -171,15 +171,15 @@ class LockerBalanceCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 9.sp,
+                    fontSize: 8.2.sp,
                   ),
                 ),
               ),
             ],
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 4.5.h),
           _HeroProgressBar(progress: progress, isNegative: isNegative),
-          SizedBox(height: 14.h),
+          SizedBox(height: 10.h),
           Row(
             children: [
               Expanded(
@@ -190,7 +190,7 @@ class LockerBalanceCard extends StatelessWidget {
                   amount: collected,
                 ),
               ),
-              SizedBox(width: 9.w),
+              SizedBox(width: 8.w),
               Expanded(
                 child: _GlassMetricCard(
                   icon: Icons.north_east_rounded,
@@ -216,7 +216,7 @@ class _FrostedHeroPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.5.h),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
@@ -226,7 +226,7 @@ class _FrostedHeroPill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           leading,
-          SizedBox(width: 5.w),
+          SizedBox(width: 4.w),
           Flexible(
             child: Text(
               label,
@@ -235,9 +235,9 @@ class _FrostedHeroPill extends StatelessWidget {
               style: TextStyle(
                 color: Colors.white,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8.2.sp,
+                fontSize: 7.8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 0.5,
+                letterSpacing: 0.45,
               ),
             ),
           ),
@@ -270,7 +270,7 @@ class _HeroProgressBar extends StatelessWidget {
                 constraints.maxWidth,
               );
         return Container(
-          height: 6.h,
+          height: 5.h,
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.16),
             borderRadius: BorderRadius.circular(999),
@@ -280,7 +280,7 @@ class _HeroProgressBar extends StatelessWidget {
             duration: const Duration(milliseconds: 280),
             curve: Curves.easeOutCubic,
             width: fillWidth,
-            height: 6.h,
+            height: 5.h,
             decoration: BoxDecoration(
               gradient: gradient,
               borderRadius: BorderRadius.circular(999),
@@ -308,25 +308,25 @@ class _GlassMetricCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 7.h),
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.11),
-        borderRadius: BorderRadius.circular(15.r),
+        borderRadius: BorderRadius.circular(13.r),
         border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
       ),
       child: Row(
         children: [
           Container(
-            width: 30.r,
-            height: 30.r,
+            width: 26.r,
+            height: 26.r,
             decoration: BoxDecoration(
               color: iconColor.withValues(alpha: 0.22),
               shape: BoxShape.circle,
               border: Border.all(color: iconColor.withValues(alpha: 0.45)),
             ),
-            child: Icon(icon, size: 15.r, color: iconColor),
+            child: Icon(icon, size: 13.5.r, color: iconColor),
           ),
-          SizedBox(width: 8.w),
+          SizedBox(width: 7.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -338,7 +338,7 @@ class _GlassMetricCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 11.5.sp,
+                    fontSize: 10.5.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -349,7 +349,7 @@ class _GlassMetricCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 8.5.sp,
+                    fontSize: 8.sp,
                   ),
                 ),
               ],

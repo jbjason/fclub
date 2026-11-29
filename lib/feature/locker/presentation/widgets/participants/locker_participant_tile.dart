@@ -31,15 +31,15 @@ class LockerParticipantTile extends StatelessWidget {
     final accent = isAdmin ? themeColors.secondary : themeColors.primary;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
+      padding: EdgeInsets.only(bottom: 7.h),
       child: LockerCardShell(
         accent: accent,
-        borderRadius: BorderRadius.circular(17.r),
-        padding: EdgeInsets.fromLTRB(11.w, 8.h, 6.w, 8.h),
+        borderRadius: BorderRadius.circular(15.r),
+        padding: EdgeInsets.fromLTRB(10.w, 7.h, 5.w, 7.h),
         child: Row(
           children: [
-            LockerParticipantAvatar(participant: participant),
-            SizedBox(width: 11.w),
+            LockerParticipantAvatar(participant: participant, size: 36),
+            SizedBox(width: 9.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,7 +51,7 @@ class LockerParticipantTile extends StatelessWidget {
                     style: TextStyle(
                       color: colors.onSurface,
                       fontFamily: MyString.poppinsMedium,
-                      fontSize: 12.sp,
+                      fontSize: 11.5.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -62,7 +62,7 @@ class LockerParticipantTile extends StatelessWidget {
                     style: TextStyle(
                       color: colors.onSurfaceVariant,
                       fontFamily: MyString.rubikRegular,
-                      fontSize: 9.sp,
+                      fontSize: 8.5.sp,
                     ),
                   ),
                 ],
@@ -71,7 +71,7 @@ class LockerParticipantTile extends StatelessWidget {
             if (isAdmin)
               Container(
                 margin: EdgeInsets.only(right: 4.w),
-                padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
                 decoration: BoxDecoration(
                   color: accent.withValues(
                     alpha: themeColors.isDark ? 0.16 : 0.10,
@@ -84,7 +84,7 @@ class LockerParticipantTile extends StatelessWidget {
                   style: TextStyle(
                     color: accent,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 7.5.sp,
+                    fontSize: 7.2.sp,
                     fontWeight: FontWeight.w700,
                     letterSpacing: 0.4,
                   ),
@@ -94,7 +94,7 @@ class LockerParticipantTile extends StatelessWidget {
               PopupMenuButton<_ParticipantAction>(
                 enabled: canManage,
                 tooltip: 'locker_participant_actions'.tr(),
-                icon: const Icon(Icons.more_horiz_rounded),
+                icon: Icon(Icons.more_horiz_rounded, size: 19.r),
                 onSelected: (action) {
                   switch (action) {
                     case _ParticipantAction.transfer:
@@ -151,7 +151,7 @@ class LockerParticipantAvatar extends StatelessWidget {
   const LockerParticipantAvatar({
     super.key,
     required this.participant,
-    this.size = 42,
+    this.size = 38,
   });
 
   final LockerParticipant participant;
@@ -179,7 +179,7 @@ class LockerParticipantAvatar extends StatelessWidget {
         ),
         border: Border.all(
           color: Theme.of(context).colorScheme.surfaceContainerLowest,
-          width: 2,
+          width: 1.5,
         ),
       ),
       child: participant.profilePic.isNotEmpty
@@ -206,7 +206,7 @@ class _AvatarInitial extends StatelessWidget {
         style: TextStyle(
           color: Colors.white,
           fontFamily: MyString.poppinsBold,
-          fontSize: 12.sp,
+          fontSize: 11.sp,
           fontWeight: FontWeight.w700,
         ),
       ),

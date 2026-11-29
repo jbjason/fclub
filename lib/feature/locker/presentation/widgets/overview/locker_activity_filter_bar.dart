@@ -8,7 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum LockerTransactionFilter { all, contribution, expense, pending }
 
-/// Native iOS segmented filter control for slicing Locker ledger entries.
+/// Compact native iOS segmented filter control for Locker ledger entries.
 class LockerActivityFilterBar extends StatelessWidget {
   const LockerActivityFilterBar({
     super.key,
@@ -51,7 +51,7 @@ class LockerActivityFilterBar extends StatelessWidget {
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12.r),
+        borderRadius: BorderRadius.circular(10.r),
         border: Border.all(
           color: colorScheme.outlineVariant.withValues(alpha: isDark ? 0.55 : 0.7),
           width: 0.7,
@@ -65,7 +65,7 @@ class LockerActivityFilterBar extends StatelessWidget {
         thumbColor: isDark
             ? MyColor.darkSurfaceContainerHigh
             : colorScheme.surfaceContainerLowest,
-        padding: EdgeInsets.all(3.r),
+        padding: EdgeInsets.all(2.5.r),
         onValueChanged: (value) {
           if (value != null) onChanged(value);
         },
@@ -91,18 +91,18 @@ class _SegmentLabel extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 6.h, horizontal: 4.w),
+      padding: EdgeInsets.symmetric(vertical: 4.5.h, horizontal: 3.w),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (dotColor != null) ...[
             Container(
-              width: 5.5.r,
-              height: 5.5.r,
+              width: 5.r,
+              height: 5.r,
               decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
             ),
-            SizedBox(width: 4.w),
+            SizedBox(width: 3.5.w),
           ],
           Flexible(
             child: Text(
@@ -116,7 +116,7 @@ class _SegmentLabel extends StatelessWidget {
                 fontFamily: selected
                     ? MyString.poppinsMedium
                     : MyString.rubikRegular,
-                fontSize: 10.sp,
+                fontSize: 9.5.sp,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
               ),
             ),

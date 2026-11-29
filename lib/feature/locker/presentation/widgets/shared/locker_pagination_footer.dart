@@ -30,7 +30,7 @@ class LockerPaginationFooter extends StatelessWidget {
         : themeColors.primary;
 
     return Padding(
-      padding: EdgeInsets.only(top: 10.h, bottom: 16.h),
+      padding: EdgeInsets.only(top: 6.h, bottom: 12.h),
       child: Column(
         children: [
           Text(
@@ -39,33 +39,33 @@ class LockerPaginationFooter extends StatelessWidget {
             ),
             style: TextStyle(
               fontFamily: MyString.rubikRegular,
-              fontSize: 10.sp,
+              fontSize: 9.sp,
               color: colorScheme.onSurfaceVariant,
             ),
           ),
           if (hasMore) ...[
-            SizedBox(height: 10.h),
+            SizedBox(height: 8.h),
             CupertinoButton(
               key: const ValueKey('locker-load-more-button'),
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 9.h),
-              minimumSize: Size(0, 36.h),
+              padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 7.h),
+              minimumSize: Size(0, 32.h),
               color: accent.withValues(alpha: themeColors.isDark ? 0.16 : 0.10),
-              borderRadius: BorderRadius.circular(24.r),
+              borderRadius: BorderRadius.circular(20.r),
               onPressed: onLoadMore,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
                     CupertinoIcons.chevron_down_circle,
-                    size: 15.r,
+                    size: 14.r,
                     color: accent,
                   ),
-                  SizedBox(width: 6.w),
+                  SizedBox(width: 5.w),
                   Text(
                     'club_load_more'.tr(),
                     style: TextStyle(
                       fontFamily: MyString.poppinsMedium,
-                      fontSize: 11.5.sp,
+                      fontSize: 11.sp,
                       fontWeight: FontWeight.w600,
                       color: accent,
                     ),

@@ -65,29 +65,29 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
           parent: AlwaysScrollableScrollPhysics(),
         ),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 28.h),
+        padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 22.h),
         children: [
           const _LockerSetupHero(),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           LockerCardShell(
             accent: themeColors.primary,
-            borderRadius: BorderRadius.circular(22.r),
-            padding: EdgeInsets.all(16.w),
+            borderRadius: BorderRadius.circular(18.r),
+            padding: EdgeInsets.all(13.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 LockerSectionTitle(title: 'locker_setup_form_title'.tr()),
-                SizedBox(height: 6.h),
+                SizedBox(height: 5.h),
                 Text(
                   'locker_setup_form_description'.tr(),
                   style: TextStyle(
                     color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 10.5.sp,
-                    height: 1.45,
+                    fontSize: 9.8.sp,
+                    height: 1.4,
                   ),
                 ),
-                SizedBox(height: 15.h),
+                SizedBox(height: 12.h),
                 TextFormField(
                   controller: _nameController,
                   decoration: InputDecoration(
@@ -100,7 +100,7 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                       ? 'locker_project_name_required'.tr()
                       : null,
                 ),
-                SizedBox(height: 16.h),
+                SizedBox(height: 13.h),
                 Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
@@ -110,14 +110,14 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                     color: provider.isSubmitting
                         ? colorScheme.surfaceContainerHighest
                         : null,
-                    borderRadius: BorderRadius.circular(16.r),
+                    borderRadius: BorderRadius.circular(14.r),
                     boxShadow: provider.isSubmitting
                         ? null
                         : [
                             BoxShadow(
-                              color: themeColors.primary.withValues(alpha: 0.24),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
+                              color: themeColors.primary.withValues(alpha: 0.22),
+                              blurRadius: 14,
+                              offset: const Offset(0, 5),
                             ),
                           ],
                   ),
@@ -126,9 +126,9 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
                       foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.r),
+                        borderRadius: BorderRadius.circular(14.r),
                       ),
                     ),
                     onPressed: provider.isSubmitting ? null : _create,
@@ -137,11 +137,12 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                             radius: 8.r,
                             color: Colors.white,
                           )
-                        : Icon(Icons.lock_open_rounded, size: 17.r),
+                        : Icon(Icons.lock_open_rounded, size: 16.r),
                     label: Text(
                       'locker_open'.tr(),
                       style: TextStyle(
                         fontFamily: MyString.poppinsMedium,
+                        fontSize: 12.5.sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -162,8 +163,8 @@ class _LockerSetupHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return LockerGradientBanner(
-      borderRadius: 24.r,
-      padding: EdgeInsets.all(18.w),
+      borderRadius: 20.r,
+      padding: EdgeInsets.all(14.w),
       child: Row(
         children: [
           Expanded(
@@ -175,40 +176,40 @@ class _LockerSetupHero extends StatelessWidget {
                   style: TextStyle(
                     color: const Color(0xFFE5C46F),
                     fontFamily: MyString.rubikMedium,
-                    fontSize: 8.5.sp,
+                    fontSize: 8.sp,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
+                    letterSpacing: 1.1,
                   ),
                 ),
-                SizedBox(height: 5.h),
+                SizedBox(height: 4.h),
                 Text(
                   'locker_setup_hero_title'.tr(),
                   style: TextStyle(
                     color: Colors.white,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 20.sp,
+                    fontSize: 17.sp,
                     fontWeight: FontWeight.w800,
                     height: 1.12,
                   ),
                 ),
-                SizedBox(height: 6.h),
+                SizedBox(height: 4.h),
                 Text(
                   'locker_setup_hero_subtitle'.tr(),
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.78),
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 10.sp,
+                    fontSize: 9.2.sp,
                     height: 1.35,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(width: 12.w),
-          LockerOrbitArtwork(
+          SizedBox(width: 10.w),
+          const LockerOrbitArtwork(
             icon: Icons.lock_outline_rounded,
             accent: Colors.white,
-            size: 76,
+            size: 58,
             onDarkBanner: true,
           ),
         ],

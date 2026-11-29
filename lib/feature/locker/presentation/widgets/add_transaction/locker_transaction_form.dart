@@ -104,18 +104,18 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
           parent: AlwaysScrollableScrollPhysics(),
         ),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 28.h),
+        padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 22.h),
         children: [
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
+            duration: const Duration(milliseconds: 240),
             child: _TransactionHero(key: ValueKey(_type), type: _type),
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           LockerSectionTitle(
             title: 'locker_choose_transaction_type'.tr(),
             accentPair: [accent, themeColors.primary],
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 8.h),
           Row(
             children: [
               Expanded(
@@ -130,7 +130,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                       setState(() => _type = LockerTransactionType.expense),
                 ),
               ),
-              SizedBox(width: 10.w),
+              SizedBox(width: 8.w),
               Expanded(
                 child: _TypeChoice(
                   key: const Key('locker-contribution-option'),
@@ -146,11 +146,11 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
               ),
             ],
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           LockerCardShell(
             accent: accent,
-            borderRadius: BorderRadius.circular(22.r),
-            padding: EdgeInsets.all(16.w),
+            borderRadius: BorderRadius.circular(18.r),
+            padding: EdgeInsets.all(13.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -158,7 +158,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                   title: 'locker_transaction_details'.tr(),
                   accentPair: [accent, themeColors.primary],
                 ),
-                SizedBox(height: 14.h),
+                SizedBox(height: 11.h),
                 if (widget.isAdmin)
                   DropdownButtonFormField<String>(
                     initialValue: _participantId,
@@ -191,7 +191,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                         widget.currentParticipant?.username ??
                         'locker_participant'.tr(),
                   ),
-                SizedBox(height: 14.h),
+                SizedBox(height: 11.h),
                 TextFormField(
                   key: const Key('locker-transaction-amount'),
                   controller: _amountController,
@@ -215,7 +215,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                         : null;
                   },
                 ),
-                SizedBox(height: 14.h),
+                SizedBox(height: 11.h),
                 TextFormField(
                   controller: _noteController,
                   minLines: 2,
@@ -224,13 +224,13 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                   decoration: InputDecoration(
                     labelText: 'locker_note_optional'.tr(),
                     alignLabelWithHint: true,
-                    prefixIcon: const Padding(
-                      padding: EdgeInsets.only(bottom: 48),
-                      child: Icon(Icons.edit_note_rounded),
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.only(bottom: 34.h),
+                      child: const Icon(Icons.edit_note_rounded),
                     ),
                   ),
                 ),
-                SizedBox(height: 10.h),
+                SizedBox(height: 8.h),
                 Container(
                   width: double.infinity,
                   decoration: BoxDecoration(
@@ -240,14 +240,14 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                     color: widget.isSubmitting
                         ? colorScheme.surfaceContainerHighest
                         : null,
-                    borderRadius: BorderRadius.circular(16.r),
+                    borderRadius: BorderRadius.circular(14.r),
                     boxShadow: widget.isSubmitting
                         ? null
                         : [
                             BoxShadow(
-                              color: accent.withValues(alpha: 0.24),
-                              blurRadius: 16,
-                              offset: const Offset(0, 6),
+                              color: accent.withValues(alpha: 0.22),
+                              blurRadius: 14,
+                              offset: const Offset(0, 5),
                             ),
                           ],
                   ),
@@ -257,9 +257,9 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                       backgroundColor: Colors.transparent,
                       shadowColor: Colors.transparent,
                       foregroundColor: Colors.white,
-                      padding: EdgeInsets.symmetric(vertical: 14.h),
+                      padding: EdgeInsets.symmetric(vertical: 12.h),
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16.r),
+                        borderRadius: BorderRadius.circular(14.r),
                       ),
                     ),
                     onPressed: widget.isSubmitting ? null : _submit,
@@ -272,6 +272,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                             widget.isAdmin
                                 ? Icons.verified_rounded
                                 : Icons.send_rounded,
+                            size: 16.r,
                           ),
                     label: Text(
                       widget.isAdmin
@@ -279,6 +280,7 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                           : 'locker_submit_review'.tr(),
                       style: TextStyle(
                         fontFamily: MyString.poppinsMedium,
+                        fontSize: 12.5.sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -317,8 +319,8 @@ class _TransactionHero extends StatelessWidget {
 
     return LockerGradientBanner(
       gradient: gradient,
-      borderRadius: 24.r,
-      padding: EdgeInsets.all(16.w),
+      borderRadius: 20.r,
+      padding: EdgeInsets.all(13.w),
       child: Row(
         children: [
           Expanded(
@@ -326,7 +328,7 @@ class _TransactionHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
-                  padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
                   decoration: BoxDecoration(
                     color: Colors.white.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(999),
@@ -342,13 +344,13 @@ class _TransactionHero extends StatelessWidget {
                     style: TextStyle(
                       color: Colors.white,
                       fontFamily: MyString.rubikMedium,
-                      fontSize: 8.sp,
+                      fontSize: 7.5.sp,
                       fontWeight: FontWeight.w700,
-                      letterSpacing: 1.0,
+                      letterSpacing: 0.9,
                     ),
                   ),
                 ),
-                SizedBox(height: 10.h),
+                SizedBox(height: 8.h),
                 Text(
                   (isExpense
                           ? 'locker_expense_headline'
@@ -357,12 +359,12 @@ class _TransactionHero extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 19.sp,
+                    fontSize: 16.5.sp,
                     fontWeight: FontWeight.w800,
                     height: 1.12,
                   ),
                 ),
-                SizedBox(height: 5.h),
+                SizedBox(height: 4.h),
                 Text(
                   (isExpense
                           ? 'locker_expense_description'
@@ -371,20 +373,20 @@ class _TransactionHero extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.78),
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 9.5.sp,
+                    fontSize: 9.sp,
                     height: 1.35,
                   ),
                 ),
               ],
             ),
           ),
-          SizedBox(width: 10.w),
+          SizedBox(width: 8.w),
           LockerOrbitArtwork(
             icon: isExpense
                 ? Icons.receipt_long_rounded
                 : Icons.savings_rounded,
             accent: Colors.white,
-            size: 72,
+            size: 58,
             onDarkBanner: true,
           ),
         ],
@@ -418,7 +420,7 @@ class _TypeChoice extends StatelessWidget {
     final baseSurface = isDark
         ? MyColor.darkSurfaceContainerHigh
         : colorScheme.surfaceContainerLowest;
-    final radius = BorderRadius.circular(18.r);
+    final radius = BorderRadius.circular(15.r);
     final selectedSurface = Color.lerp(
       baseSurface,
       accent,
@@ -432,7 +434,7 @@ class _TypeChoice extends StatelessWidget {
         borderRadius: radius,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 190),
-          padding: EdgeInsets.all(12.w),
+          padding: EdgeInsets.all(10.w),
           decoration: BoxDecoration(
             color: selected ? null : baseSurface,
             gradient: selected
@@ -447,22 +449,22 @@ class _TypeChoice extends StatelessWidget {
               color: selected
                   ? accent.withValues(alpha: isDark ? 0.65 : 0.50)
                   : colorScheme.outlineVariant.withValues(alpha: 0.45),
-              width: selected ? 1.4 : 0.9,
+              width: selected ? 1.3 : 0.9,
             ),
             boxShadow: [
               BoxShadow(
                 color: (selected ? accent : colorScheme.shadow).withValues(
-                  alpha: selected ? (isDark ? 0.18 : 0.12) : 0.04,
+                  alpha: selected ? (isDark ? 0.16 : 0.11) : 0.035,
                 ),
-                blurRadius: selected ? 16 : 10,
-                offset: Offset(0, selected ? 6 : 3),
+                blurRadius: selected ? 14 : 8,
+                offset: Offset(0, selected ? 5 : 2),
               ),
             ],
           ),
           child: Row(
             children: [
-              LockerCardIcon(icon: icon, accent: accent, size: 36),
-              SizedBox(width: 9.w),
+              LockerCardIcon(icon: icon, accent: accent, size: 32),
+              SizedBox(width: 8.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -474,7 +476,7 @@ class _TypeChoice extends StatelessWidget {
                       style: TextStyle(
                         color: selected ? accent : colorScheme.onSurface,
                         fontFamily: MyString.poppinsMedium,
-                        fontSize: 11.sp,
+                        fontSize: 10.5.sp,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
@@ -485,14 +487,14 @@ class _TypeChoice extends StatelessWidget {
                       style: TextStyle(
                         color: colorScheme.onSurfaceVariant,
                         fontFamily: MyString.rubikRegular,
-                        fontSize: 8.5.sp,
+                        fontSize: 8.sp,
                       ),
                     ),
                   ],
                 ),
               ),
               if (selected)
-                Icon(Icons.check_circle_rounded, color: accent, size: 17.r),
+                Icon(Icons.check_circle_rounded, color: accent, size: 15.r),
             ],
           ),
         ),
@@ -517,10 +519,10 @@ class _CurrentParticipantCard extends StatelessWidget {
         : themeColors.primary;
 
     return Container(
-      padding: EdgeInsets.all(12.w),
+      padding: EdgeInsets.all(10.w),
       decoration: BoxDecoration(
         color: accent.withValues(alpha: themeColors.isDark ? 0.10 : 0.06),
-        borderRadius: BorderRadius.circular(15.r),
+        borderRadius: BorderRadius.circular(13.r),
         border: Border.all(
           color: accent.withValues(alpha: themeColors.isDark ? 0.24 : 0.18),
         ),
@@ -528,8 +530,8 @@ class _CurrentParticipantCard extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            width: 38.r,
-            height: 38.r,
+            width: 34.r,
+            height: 34.r,
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: avatarGradient,
@@ -541,10 +543,10 @@ class _CurrentParticipantCard extends StatelessWidget {
             child: Icon(
               Icons.person_outline_rounded,
               color: Colors.white,
-              size: 19.r,
+              size: 17.r,
             ),
           ),
-          SizedBox(width: 10.w),
+          SizedBox(width: 9.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,7 +556,7 @@ class _CurrentParticipantCard extends StatelessWidget {
                   style: TextStyle(
                     color: colorScheme.onSurface,
                     fontFamily: MyString.poppinsMedium,
-                    fontSize: 11.5.sp,
+                    fontSize: 11.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -563,13 +565,13 @@ class _CurrentParticipantCard extends StatelessWidget {
                   style: TextStyle(
                     color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 8.5.sp,
+                    fontSize: 8.2.sp,
                   ),
                 ),
               ],
             ),
           ),
-          Icon(Icons.lock_rounded, color: accent, size: 17.r),
+          Icon(Icons.lock_rounded, color: accent, size: 15.r),
         ],
       ),
     );

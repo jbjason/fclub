@@ -3,7 +3,7 @@ import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Refined Locker card surface inspired by quran_for_all's layered card style:
+/// Compact Locker card surface inspired by quran_for_all's layered card style:
 /// crisp white or midnight card fill, restrained top-left accent wash, hairline
 /// outline border, and soft two-layer elevation shadows.
 class LockerCardShell extends StatelessWidget {
@@ -28,7 +28,7 @@ class LockerCardShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final isDark = context.appColors.isDark;
-    final radius = borderRadius ?? BorderRadius.circular(18.r);
+    final radius = borderRadius ?? BorderRadius.circular(15.r);
     final baseSurface = isDark
         ? MyColor.darkSurfaceContainerHigh
         : colorScheme.surfaceContainerLowest;
@@ -40,21 +40,21 @@ class LockerCardShell extends StatelessWidget {
         boxShadow: isDark
             ? [
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.24),
-                  blurRadius: 14,
-                  offset: const Offset(0, 5),
+                  color: Colors.black.withValues(alpha: 0.22),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
                 ),
               ]
             : [
                 BoxShadow(
-                  color: colorScheme.shadow.withValues(alpha: 0.055),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+                  color: colorScheme.shadow.withValues(alpha: 0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
                 ),
                 BoxShadow(
                   color: colorScheme.shadow.withValues(alpha: 0.025),
-                  blurRadius: 28,
-                  offset: const Offset(0, 10),
+                  blurRadius: 22,
+                  offset: const Offset(0, 8),
                 ),
               ],
       ),
@@ -66,7 +66,7 @@ class LockerCardShell extends StatelessWidget {
           onTap: onTap,
           borderRadius: radius,
           child: Container(
-            padding: padding ?? EdgeInsets.all(13.w),
+            padding: padding ?? EdgeInsets.all(11.w),
             decoration: BoxDecoration(
               borderRadius: radius,
               gradient: LinearGradient(
@@ -89,13 +89,13 @@ class LockerCardShell extends StatelessWidget {
   }
 }
 
-/// Restrained icon medallion matching quran_for_all's subtle tinted badges.
+/// Restrained compact icon medallion.
 class LockerCardIcon extends StatelessWidget {
   const LockerCardIcon({
     super.key,
     required this.icon,
     required this.accent,
-    this.size = 42,
+    this.size = 36,
   });
 
   final IconData icon;

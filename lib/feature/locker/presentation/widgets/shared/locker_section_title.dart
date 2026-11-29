@@ -3,9 +3,7 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Clean editorial section header matching quran_for_all's AppPremiumSectionTitle:
-/// a sleek vertical pill gradient bar paired with bold typography and optional
-/// trailing metadata pills.
+/// Compact editorial section header with vertical pill gradient accent bar.
 class LockerSectionTitle extends StatelessWidget {
   const LockerSectionTitle({
     super.key,
@@ -31,8 +29,8 @@ class LockerSectionTitle extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 4.w,
-          height: 20.h,
+          width: 3.5.w,
+          height: 16.h,
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: colors,
@@ -42,7 +40,7 @@ class LockerSectionTitle extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
           ),
         ),
-        SizedBox(width: 10.w),
+        SizedBox(width: 8.w),
         Expanded(
           child: Text(
             title,
@@ -51,13 +49,13 @@ class LockerSectionTitle extends StatelessWidget {
             style: TextStyle(
               color: colorScheme.onSurface,
               fontFamily: MyString.poppinsBold,
-              fontSize: 15.5.sp,
+              fontSize: 13.5.sp,
               fontWeight: FontWeight.w800,
-              letterSpacing: -0.35,
+              letterSpacing: -0.25,
             ),
           ),
         ),
-        if (trailing != null) ...[SizedBox(width: 8.w), trailing!],
+        if (trailing != null) ...[SizedBox(width: 6.w), trailing!],
       ],
     );
   }

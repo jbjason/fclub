@@ -1,9 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Luxury multi-stop hero banner matching quran_for_all's dark indigo/emerald
-/// signature aesthetic, dual-layer ambient shadow, and subtle orbital watermark.
+/// Compact multi-stop hero banner matching quran_for_all's dark indigo/emerald
+/// aesthetic, dual-layer ambient shadow, and scaled orbital watermark.
 class LockerGradientBanner extends StatelessWidget {
   const LockerGradientBanner({
     super.key,
@@ -26,7 +28,7 @@ class LockerGradientBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final themeColors = context.appColors;
     final resolvedGradient = gradient ?? defaultHeroGradient(themeColors);
-    final radius = BorderRadius.circular(borderRadius ?? 24.r);
+    final radius = BorderRadius.circular(borderRadius ?? 20.r);
     final shadowBase = shadowColor ?? resolvedGradient.colors.first;
 
     return Container(
@@ -40,14 +42,14 @@ class LockerGradientBanner extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: shadowBase.withValues(alpha: themeColors.isDark ? 0.34 : 0.24),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
+            color: shadowBase.withValues(alpha: themeColors.isDark ? 0.30 : 0.22),
+            blurRadius: 20,
+            offset: const Offset(0, 8),
           ),
           BoxShadow(
-            color: shadowBase.withValues(alpha: themeColors.isDark ? 0.16 : 0.10),
-            blurRadius: 52,
-            offset: const Offset(0, 24),
+            color: shadowBase.withValues(alpha: themeColors.isDark ? 0.14 : 0.08),
+            blurRadius: 42,
+            offset: const Offset(0, 18),
           ),
         ],
       ),
@@ -61,7 +63,7 @@ class LockerGradientBanner extends StatelessWidget {
                   child: CustomPaint(painter: const _BannerOrbitPainter()),
                 ),
               ),
-            Padding(padding: padding ?? EdgeInsets.all(16.w), child: child),
+            Padding(padding: padding ?? EdgeInsets.all(13.w), child: child),
           ],
         ),
       ),
@@ -90,24 +92,26 @@ class _BannerOrbitPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final scale = (math.min(size.width, size.height) / 170).clamp(0.65, 1.15);
     final ringPaint = Paint()
       ..color = Colors.white.withValues(alpha: 0.065)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1;
 
-    final center = Offset(size.width - 18, 18);
-    for (final radius in const [46.0, 82.0, 122.0]) {
-      canvas.drawCircle(center, radius, ringPaint);
+    final center = Offset(size.width - 14 * scale, 14 * scale);
+    for (final factor in const [38.0, 68.0, 102.0]) {
+      canvas.drawCircle(center, factor * scale, ringPaint);
     }
 
+    final glowRadius = 92 * scale;
     final glowPaint = Paint()
       ..shader = RadialGradient(
         colors: [
-          Colors.white.withValues(alpha: 0.11),
+          Colors.white.withValues(alpha: 0.10),
           Colors.white.withValues(alpha: 0),
         ],
-      ).createShader(Rect.fromCircle(center: center, radius: 110));
-    canvas.drawCircle(center, 110, glowPaint);
+      ).createShader(Rect.fromCircle(center: center, radius: glowRadius));
+    canvas.drawCircle(center, glowRadius, glowPaint);
   }
 
   @override

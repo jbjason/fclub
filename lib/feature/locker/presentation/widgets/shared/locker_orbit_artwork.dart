@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Geometric orbital ring artwork framing an accent icon medallion, matching
-/// quran_for_all's signature destination and state illustrations.
+/// Geometric orbital ring artwork framing an accent icon medallion.
 class LockerOrbitArtwork extends StatelessWidget {
   const LockerOrbitArtwork({
     super.key,
     required this.icon,
     required this.accent,
-    this.size = 76,
+    this.size = 58,
     this.onDarkBanner = false,
   });
 

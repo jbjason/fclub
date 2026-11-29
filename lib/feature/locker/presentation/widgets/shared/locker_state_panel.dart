@@ -34,7 +34,7 @@ class LockerStatePanel extends StatelessWidget {
     final body = Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 12.w,
-        vertical: compact ? 20.h : 28.h,
+        vertical: compact ? 14.h : 20.h,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -42,69 +42,69 @@ class LockerStatePanel extends StatelessWidget {
           LockerOrbitArtwork(
             icon: icon,
             accent: accent,
-            size: compact ? 74 : 88,
+            size: compact ? 54 : 66,
           ),
-          SizedBox(height: (compact ? 12 : 16).h),
+          SizedBox(height: (compact ? 10 : 12).h),
           Text(
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
               color: colorScheme.onSurface,
               fontFamily: MyString.poppinsBold,
-              fontSize: (compact ? 15 : 17).sp,
+              fontSize: (compact ? 13.5 : 15).sp,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.2,
             ),
           ),
-          SizedBox(height: 6.h),
+          SizedBox(height: 5.h),
           ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 280.w),
+            constraints: BoxConstraints(maxWidth: 270.w),
             child: Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: colorScheme.onSurfaceVariant,
                 fontFamily: MyString.rubikRegular,
-                fontSize: 11.5.sp,
-                height: 1.45,
+                fontSize: 10.5.sp,
+                height: 1.4,
               ),
             ),
           ),
           if (onAction != null && actionLabel != null) ...[
-            SizedBox(height: 18.h),
+            SizedBox(height: 14.h),
             Container(
               decoration: BoxDecoration(
                 gradient: themeColors.actionGradient,
-                borderRadius: BorderRadius.circular(24.r),
+                borderRadius: BorderRadius.circular(20.r),
                 boxShadow: [
                   BoxShadow(
                     color: themeColors.primary.withValues(
-                      alpha: themeColors.isDark ? 0.34 : 0.22,
+                      alpha: themeColors.isDark ? 0.30 : 0.20,
                     ),
-                    blurRadius: 14,
-                    offset: const Offset(0, 6),
+                    blurRadius: 12,
+                    offset: const Offset(0, 5),
                   ),
                 ],
               ),
               child: CupertinoButton(
-                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
-                minimumSize: Size(0, 38.h),
-                borderRadius: BorderRadius.circular(24.r),
+                padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 8.h),
+                minimumSize: Size(0, 34.h),
+                borderRadius: BorderRadius.circular(20.r),
                 onPressed: onAction,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       CupertinoIcons.refresh,
-                      size: 15.r,
+                      size: 14.r,
                       color: colorScheme.onPrimary,
                     ),
-                    SizedBox(width: 6.w),
+                    SizedBox(width: 5.w),
                     Text(
                       actionLabel!,
                       style: TextStyle(
                         fontFamily: MyString.poppinsMedium,
-                        fontSize: 12.sp,
+                        fontSize: 11.5.sp,
                         fontWeight: FontWeight.w600,
                         color: colorScheme.onPrimary,
                       ),

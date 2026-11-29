@@ -117,12 +117,12 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
         slivers: [
           if (widget.header != null)
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 0),
+              padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 0),
               sliver: SliverToBoxAdapter(child: widget.header),
             ),
           if (widget.transactions.isNotEmpty)
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 2.h, 12.w, 10.h),
+              padding: EdgeInsets.fromLTRB(12.w, 2.h, 12.w, 8.h),
               sliver: SliverToBoxAdapter(
                 child: LockerActivityFilterBar(
                   selected: _filter,
@@ -133,7 +133,7 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
             ),
           if (filtered.isEmpty)
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 96.h),
+              padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 84.h),
               sliver: SliverToBoxAdapter(
                 child: LockerStatePanel(
                   compact: true,
@@ -170,7 +170,7 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
               ),
             ),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 96.h),
+              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 84.h),
               sliver: SliverToBoxAdapter(
                 child: LockerPaginationFooter(
                   shownCount: visibleCount,

@@ -58,9 +58,9 @@ class _LockerScreenState extends State<LockerScreen> {
               style: TextStyle(
                 color: headerAccent,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8.sp,
+                fontSize: 7.5.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.3,
+                letterSpacing: 1.2,
               ),
             ),
           ],
@@ -82,12 +82,12 @@ class _LockerScreenState extends State<LockerScreen> {
                 child: Tooltip(
                   message: 'locker_manage_participants'.tr(),
                   child: CupertinoButton(
-                    padding: EdgeInsets.all(8.r),
-                    minimumSize: Size(36.r, 36.r),
+                    padding: EdgeInsets.all(7.r),
+                    minimumSize: Size(34.r, 34.r),
                     color: headerAccent.withValues(
                       alpha: themeColors.isDark ? 0.16 : 0.10,
                     ),
-                    borderRadius: BorderRadius.circular(12.r),
+                    borderRadius: BorderRadius.circular(11.r),
                     onPressed: () => showModalBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
@@ -98,7 +98,7 @@ class _LockerScreenState extends State<LockerScreen> {
                     ),
                     child: Icon(
                       Icons.group_add_rounded,
-                      size: 18.r,
+                      size: 17.r,
                       color: headerAccent,
                     ),
                   ),
@@ -124,10 +124,10 @@ class _LockerScreenState extends State<LockerScreen> {
                 boxShadow: [
                   BoxShadow(
                     color: themeColors.primary.withValues(
-                      alpha: themeColors.isDark ? 0.36 : 0.24,
+                      alpha: themeColors.isDark ? 0.34 : 0.22,
                     ),
-                    blurRadius: 18,
-                    offset: const Offset(0, 8),
+                    blurRadius: 16,
+                    offset: const Offset(0, 7),
                   ),
                 ],
               ),
@@ -145,12 +145,12 @@ class _LockerScreenState extends State<LockerScreen> {
                     builder: (_) => const LockerAddTransactionScreen(),
                   ),
                 ),
-                icon: Icon(Icons.add_rounded, size: 18.r),
+                icon: Icon(Icons.add_rounded, size: 17.r),
                 label: Text(
                   'locker_add_transaction'.tr(),
                   style: TextStyle(
                     fontFamily: MyString.poppinsMedium,
-                    fontSize: 12.sp,
+                    fontSize: 11.5.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -162,7 +162,7 @@ class _LockerScreenState extends State<LockerScreen> {
 
   Widget _body(LockerProvider provider) {
     if (provider.isLoading) {
-      return Center(child: CupertinoActivityIndicator(radius: 13.r));
+      return Center(child: CupertinoActivityIndicator(radius: 12.r));
     }
     if (provider.loadError != null) {
       return LockerStatePanel(
@@ -203,12 +203,12 @@ class _LockerScreenState extends State<LockerScreen> {
             pendingCount: pendingCount,
             isAdmin: provider.isAdmin,
           ),
-          SizedBox(height: 16.h),
+          SizedBox(height: 12.h),
           _ActivityHeader(
             count: provider.transactions.length,
             pendingCount: pendingCount,
           ),
-          SizedBox(height: 8.h),
+          SizedBox(height: 6.h),
         ],
       ),
     );
@@ -233,8 +233,8 @@ class _ActivityHeader extends StatelessWidget {
         children: [
           if (pendingCount > 0)
             Container(
-              margin: EdgeInsets.only(right: 6.w),
-              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
+              margin: EdgeInsets.only(right: 5.w),
+              padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
               decoration: BoxDecoration(
                 color: themeColors.warning.withValues(
                   alpha: themeColors.isDark ? 0.16 : 0.11,
@@ -248,13 +248,13 @@ class _ActivityHeader extends StatelessWidget {
                 style: TextStyle(
                   color: themeColors.warning,
                   fontFamily: MyString.rubikMedium,
-                  fontSize: 8.5.sp,
+                  fontSize: 8.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
             ),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.5.h),
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
             decoration: BoxDecoration(
               color: colorScheme.primary.withValues(
                 alpha: themeColors.isDark ? 0.16 : 0.08,
@@ -268,7 +268,7 @@ class _ActivityHeader extends StatelessWidget {
                     ? colorScheme.onSurfaceVariant
                     : colorScheme.primary,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8.5.sp,
+                fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),

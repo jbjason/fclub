@@ -60,23 +60,23 @@ class _LockerParticipantManagementSheetState
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
           color: colors.surface,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
           boxShadow: [
             BoxShadow(
               color: colors.shadow.withValues(
-                alpha: themeColors.isDark ? 0.42 : 0.14,
+                alpha: themeColors.isDark ? 0.38 : 0.12,
               ),
-              blurRadius: 28,
-              offset: const Offset(0, -6),
+              blurRadius: 24,
+              offset: const Offset(0, -5),
             ),
           ],
         ),
         child: Column(
           children: [
-            SizedBox(height: 10.h),
+            SizedBox(height: 8.h),
             Container(
-              width: 38.w,
-              height: 4.h,
+              width: 36.w,
+              height: 3.5.h,
               decoration: BoxDecoration(
                 color: colors.outlineVariant,
                 borderRadius: BorderRadius.circular(999),
@@ -98,7 +98,7 @@ class _LockerParticipantManagementSheetState
                 ),
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
+                padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 22.h),
                 children: [
                   _SectionHeader(
                     label: 'locker_current_participants'.tr(),
@@ -107,7 +107,7 @@ class _LockerParticipantManagementSheetState
                         ? themeColors.secondary
                         : themeColors.primary,
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 8.h),
                   ...provider.participants.map(
                     (participant) => LockerParticipantTile(
                       participant: participant,
@@ -119,13 +119,13 @@ class _LockerParticipantManagementSheetState
                           _confirmTransfer(context, participant),
                     ),
                   ),
-                  SizedBox(height: 18.h),
+                  SizedBox(height: 14.h),
                   _SectionHeader(
                     label: 'locker_add_from_group'.tr(),
                     count: provider.availableParticipants.length,
                     accent: themeColors.tertiary,
                   ),
-                  SizedBox(height: 10.h),
+                  SizedBox(height: 8.h),
                   TextField(
                     onChanged: (value) => setState(() => _query = value),
                     decoration: InputDecoration(
@@ -133,12 +133,12 @@ class _LockerParticipantManagementSheetState
                       prefixIcon: const Icon(Icons.search_rounded),
                     ),
                   ),
-                  SizedBox(height: 12.h),
+                  SizedBox(height: 10.h),
                   if (provider.isLoadingParticipants)
                     Padding(
-                      padding: EdgeInsets.all(30.h),
+                      padding: EdgeInsets.all(24.h),
                       child: Center(
-                        child: CupertinoActivityIndicator(radius: 12.r),
+                        child: CupertinoActivityIndicator(radius: 11.r),
                       ),
                     )
                   else if (provider.actionError != null)
@@ -297,19 +297,23 @@ class _SheetHeader extends StatelessWidget {
     final themeColors = context.appColors;
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 12.h),
+      padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 10.h),
       child: Row(
         children: [
           Container(
-            width: 44.r,
-            height: 44.r,
+            width: 38.r,
+            height: 38.r,
             decoration: BoxDecoration(
               gradient: themeColors.actionGradient,
-              borderRadius: BorderRadius.circular(14.r),
+              borderRadius: BorderRadius.circular(12.r),
             ),
-            child: const Icon(Icons.group_work_rounded, color: Colors.white),
+            child: Icon(
+              Icons.group_work_rounded,
+              color: Colors.white,
+              size: 19.r,
+            ),
           ),
-          SizedBox(width: 11.w),
+          SizedBox(width: 10.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -319,7 +323,7 @@ class _SheetHeader extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurface,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 16.sp,
+                    fontSize: 14.5.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -330,21 +334,21 @@ class _SheetHeader extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 9.5.sp,
+                    fontSize: 9.sp,
                   ),
                 ),
               ],
             ),
           ),
           CupertinoButton(
-            padding: EdgeInsets.all(6.r),
-            minimumSize: Size(34.r, 34.r),
+            padding: EdgeInsets.all(5.r),
+            minimumSize: Size(32.r, 32.r),
             color: colors.surfaceContainerHighest.withValues(alpha: 0.65),
-            borderRadius: BorderRadius.circular(12.r),
+            borderRadius: BorderRadius.circular(10.r),
             onPressed: onClose,
             child: Icon(
               Icons.close_rounded,
-              size: 18.r,
+              size: 17.r,
               color: colors.onSurfaceVariant,
             ),
           ),
@@ -371,7 +375,7 @@ class _SectionHeader extends StatelessWidget {
       title: label,
       accentPair: [accent, Theme.of(context).colorScheme.primary],
       trailing: Container(
-        padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.5.h),
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
         decoration: BoxDecoration(
           color: accent.withValues(alpha: 0.12),
           borderRadius: BorderRadius.circular(999),
@@ -381,7 +385,7 @@ class _SectionHeader extends StatelessWidget {
           style: TextStyle(
             color: accent,
             fontFamily: MyString.poppinsBold,
-            fontSize: 8.5.sp,
+            fontSize: 8.sp,
           ),
         ),
       ),
@@ -406,15 +410,15 @@ class _CandidateTile extends StatelessWidget {
     final themeColors = context.appColors;
 
     return Padding(
-      padding: EdgeInsets.only(bottom: 8.h),
+      padding: EdgeInsets.only(bottom: 7.h),
       child: LockerCardShell(
         accent: themeColors.primary,
-        borderRadius: BorderRadius.circular(17.r),
-        padding: EdgeInsets.fromLTRB(11.w, 10.h, 10.w, 10.h),
+        borderRadius: BorderRadius.circular(15.r),
+        padding: EdgeInsets.fromLTRB(9.w, 8.h, 8.w, 8.h),
         child: Row(
           children: [
-            LockerParticipantAvatar(participant: participant),
-            SizedBox(width: 10.w),
+            LockerParticipantAvatar(participant: participant, size: 36),
+            SizedBox(width: 9.w),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,7 +430,7 @@ class _CandidateTile extends StatelessWidget {
                     style: TextStyle(
                       color: colors.onSurface,
                       fontFamily: MyString.poppinsMedium,
-                      fontSize: 11.5.sp,
+                      fontSize: 11.sp,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -437,39 +441,39 @@ class _CandidateTile extends StatelessWidget {
                     style: TextStyle(
                       color: colors.onSurfaceVariant,
                       fontFamily: MyString.rubikRegular,
-                      fontSize: 9.sp,
+                      fontSize: 8.5.sp,
                     ),
                   ),
                 ],
               ),
             ),
-            SizedBox(width: 8.w),
+            SizedBox(width: 7.w),
             Container(
               decoration: BoxDecoration(
                 gradient: isSubmitting ? null : themeColors.actionGradient,
                 color: isSubmitting ? colors.surfaceContainerHighest : null,
-                borderRadius: BorderRadius.circular(20.r),
+                borderRadius: BorderRadius.circular(18.r),
               ),
               child: CupertinoButton(
-                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
-                minimumSize: Size(0, 32.h),
-                borderRadius: BorderRadius.circular(20.r),
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                minimumSize: Size(0, 29.h),
+                borderRadius: BorderRadius.circular(18.r),
                 onPressed: isSubmitting ? null : onAdd,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       Icons.person_add_alt_1_rounded,
-                      size: 14.r,
+                      size: 13.r,
                       color: Colors.white,
                     ),
-                    SizedBox(width: 5.w),
+                    SizedBox(width: 4.w),
                     Text(
                       'locker_add_member'.tr(),
                       style: TextStyle(
                         color: Colors.white,
                         fontFamily: MyString.poppinsMedium,
-                        fontSize: 10.5.sp,
+                        fontSize: 10.sp,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -498,15 +502,15 @@ class _EmptyCandidates extends StatelessWidget {
         : themeColors.primary;
 
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 22.h),
+      padding: EdgeInsets.symmetric(vertical: 18.h),
       child: Column(
         children: [
           LockerOrbitArtwork(
             icon: hasQuery ? Icons.search_off_rounded : Icons.group_rounded,
             accent: accent,
-            size: 68,
+            size: 54,
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 8.h),
           Text(
             (hasQuery ? 'locker_no_matching_members' : 'locker_everyone_added')
                 .tr(),
@@ -514,7 +518,7 @@ class _EmptyCandidates extends StatelessWidget {
             style: TextStyle(
               color: colors.onSurfaceVariant,
               fontFamily: MyString.rubikRegular,
-              fontSize: 10.5.sp,
+              fontSize: 10.sp,
             ),
           ),
         ],
@@ -534,13 +538,13 @@ class _LoadError extends StatelessWidget {
     final themeColors = context.appColors;
 
     return Container(
-      margin: EdgeInsets.symmetric(vertical: 14.h),
-      padding: EdgeInsets.all(14.w),
+      margin: EdgeInsets.symmetric(vertical: 10.h),
+      padding: EdgeInsets.all(12.w),
       decoration: BoxDecoration(
         color: themeColors.danger.withValues(
           alpha: themeColors.isDark ? 0.14 : 0.08,
         ),
-        borderRadius: BorderRadius.circular(16.r),
+        borderRadius: BorderRadius.circular(14.r),
         border: Border.all(color: themeColors.danger.withValues(alpha: 0.25)),
       ),
       child: Column(
@@ -551,31 +555,31 @@ class _LoadError extends StatelessWidget {
             style: TextStyle(
               color: themeColors.danger,
               fontFamily: MyString.rubikRegular,
-              fontSize: 10.5.sp,
+              fontSize: 10.sp,
             ),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 8.h),
           CupertinoButton(
-            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 7.h),
-            minimumSize: Size(0, 32.h),
+            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+            minimumSize: Size(0, 30.h),
             color: themeColors.danger.withValues(alpha: 0.14),
-            borderRadius: BorderRadius.circular(18.r),
+            borderRadius: BorderRadius.circular(16.r),
             onPressed: onRetry,
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
                   CupertinoIcons.refresh,
-                  size: 14.r,
+                  size: 13.r,
                   color: themeColors.danger,
                 ),
-                SizedBox(width: 5.w),
+                SizedBox(width: 4.w),
                 Text(
                   'group_retry'.tr(),
                   style: TextStyle(
                     color: themeColors.danger,
                     fontFamily: MyString.poppinsMedium,
-                    fontSize: 11.sp,
+                    fontSize: 10.5.sp,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
