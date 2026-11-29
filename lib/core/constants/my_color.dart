@@ -1,149 +1,155 @@
 import 'package:flutter/material.dart';
 
-/// Dark Luxury Color System — "Violet Reign"
-/// Primary:   Violet Blaze  (#A855F7)
-/// Secondary: Electric Cyan (#06B6D4)
-/// Tertiary:  Rose Red      (#F43F5E)
-/// Light bg:  Pale Violet   (#F8F7FC)
-/// Dark bg:   Void Black    (#09090F)
-
+/// Unified Color System inspired by quran_for_all:
+/// - Light: Cool Pearl canvas (#F6F7FC), Royal Indigo Brand (#625BF6),
+///          Electric Cyan (#08AFCB), Violet (#8B5CF6), Coral (#E94D8C)
+/// - Dark:  Midnight Navy (#070C18), Royal Indigo Lift (#5263A7),
+///          Antique Gold (#E5C46F / #B98732), Deep Emerald (#68C7B5 / #177A6B)
 class MyColor {
-  static const logBackColor = Color(0xFF0A0E27);
-  static const logGradient1Color = Color(0xFF6502FE);
-  static const logGradient2Color = Color(0xFFE71B6A);
-  static const logGradient3Color = Color(
-    0xFFFF6B35,
-  ); // Additional gradient stop
+  static const Color logBackColor = Color(0xFF070C18);
+  static const Color logGradient1Color = Color(0xFF625BF6);
+  static const Color logGradient2Color = Color(0xFF352777);
+  static const Color logGradient3Color = Color(0xFF08AFCB);
+
   // ─── Base ───────────────────────────────────────────────
   static const Color black = Color(0xFF000000);
   static const Color white = Color(0xFFFFFFFF);
 
-  // ─── Neutral Scale (cool violet-tinted) ─────────────────
-  static const Color gray25 = Color(0xFFFCFBFE);
-  static const Color gray50 = Color(0xFFF8F7FC);
-  static const Color gray100 = Color(0xFFEFEDF7);
-  static const Color gray200 = Color(0xFFDDDAEF);
-  static const Color gray300 = Color(0xFFBBB8D4);
-  static const Color gray400 = Color(0xFF8885A8);
-  static const Color gray500 = Color(0xFF5E5B7A);
-  static const Color gray600 = Color(0xFF433F5C);
-  static const Color gray700 = Color(0xFF2B2840);
-  static const Color gray800 = Color(0xFF181626);
-  static const Color gray900 = Color(0xFF0D0C18);
+  // ─── Neutral Scale (Cool Pearl → Midnight Slate) ────────
+  static const Color gray25 = Color(0xFFFCFCFF);
+  static const Color gray50 = Color(0xFFF6F7FC);
+  static const Color gray100 = Color(0xFFF0F2FA);
+  static const Color gray200 = Color(0xFFE2E5F0);
+  static const Color gray300 = Color(0xFFCCD1E0);
+  static const Color gray400 = Color(0xFF8A93AA);
+  static const Color gray500 = Color(0xFF59627A);
+  static const Color gray600 = Color(0xFF344057);
+  static const Color gray700 = Color(0xFF29364D);
+  static const Color gray800 = Color(0xFF1D2941);
+  static const Color gray900 = Color(0xFF15182B);
 
-  // ─── Semantic ────────────────────────────────────────────
-  static const Color error = Color(0xFFE53E5A);
-  static const Color errorContainer = Color(0xFFFFE8EC);
-  static const Color onErrorContainer = Color(0xFF4A0015);
+  // ─── Semantic ───────────────────────────────────────────
+  static const Color error = Color(0xFFD43D55);
+  static const Color errorContainer = Color(0xFFFFF1F1);
+  static const Color onErrorContainer = Color(0xFF5F1120);
 
-  static const Color warning = Color(0xFFD97706);
-  static const Color success = Color(0xFF10B981);
+  static const Color warning = Color(0xFFC67A05);
+  static const Color success = Color(0xFF168F68);
+  static const Color info = Color(0xFF496AA8);
 
-  // ─── Primary — Violet Blaze ──────────────────────────────
-  static const Color primary = Color(0xFFA855F7);
+  // ─── Primary — Royal Indigo Brand ───────────────────────
+  static const Color primary = Color(0xFF625BF6);
   static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color primaryContainer = Color(0xFFEDD9FF);
-  static const Color onPrimaryContainer = Color(0xFF2D0060);
-  static const Color primaryFixed = Color(0xFFF5EEFF);
-  static const Color primaryFixedDim = Color(0xFFC084FC);
-  static const Color onPrimaryFixed = Color(0xFF20004A);
-  static const Color onPrimaryFixedVariant = Color(0xFF7C3AED);
+  static const Color primaryContainer = Color(0xFFECEBFE);
+  static const Color onPrimaryContainer = Color(0xFF28227A);
+  static const Color primaryFixed = Color(0xFFF4F3FF);
+  static const Color primaryFixedDim = Color(0xFF5263A7); // Dark royal-indigo lift
+  static const Color onPrimaryFixed = Color(0xFF11163F); // Hero start
+  static const Color onPrimaryFixedVariant = Color(0xFF352777); // Hero middle
 
-  // ─── Secondary — Electric Cyan ───────────────────────────
-  static const Color secondary = Color(0xFF06B6D4);
-  static const Color onSecondary = Color(0xFF001E26);
-  static const Color secondaryContainer = Color(0xFFCCF5FC);
-  static const Color onSecondaryContainer = Color(0xFF00363F);
-  static const Color secondaryFixed = Color(0xFFE0FAFE);
-  static const Color secondaryFixedDim = Color(0xFF67E8F9);
-  static const Color onSecondaryFixed = Color(0xFF002A33);
-  static const Color onSecondaryFixedVariant = Color(0xFF0891B2);
+  // ─── Secondary — Electric Cyan (Light) / Antique Gold (Dark)
+  static const Color secondary = Color(0xFF08AFCB);
+  static const Color onSecondary = Color(0xFF001F25);
+  static const Color secondaryContainer = Color(0xFFE0F7FA);
+  static const Color onSecondaryContainer = Color(0xFF075465);
+  static const Color secondaryFixed = Color(0xFFFBF3DE);
+  static const Color secondaryFixedDim = Color(0xFFE5C46F); // Dark antique gold
+  static const Color onSecondaryFixed = Color(0xFF090F20); // Midnight dark
+  static const Color onSecondaryFixedVariant = Color(0xFFB98732); // Gold base
 
-  // ─── Tertiary — Rose Red ─────────────────────────────────
-  static const Color tertiary = Color(0xFFF43F5E);
+  // ─── Tertiary — Coral (Light) / Emerald (Dark) ──────────
+  static const Color tertiary = Color(0xFFE94D8C);
   static const Color onTertiary = Color(0xFFFFFFFF);
-  static const Color tertiaryContainer = Color(0xFFFFE4E9);
-  static const Color onTertiaryContainer = Color(0xFF4A0018);
+  static const Color tertiaryContainer = Color(0xFFFCE8F1);
+  static const Color onTertiaryContainer = Color(0xFF54102E);
 
-  // ─── Light Surface (Pale Violet White) ──────────────────
-  static const Color surface = Color(0xFFF8F7FC);
-  static const Color onSurface = Color(0xFF0D0C18);
-  static const Color surfaceDim = Color(0xFFDDDAEF);
-  static const Color surfaceBright = Color(0xFFFEFEFF);
+  static const Color emerald = Color(0xFF177A6B);
+  static const Color emeraldLight = Color(0xFF68C7B5);
+  static const Color emeraldDark = Color(0xFF0C554B);
+  static const Color emeraldSuccessDark = Color(0xFF27866F);
+
+  // ─── Light Surface (Cool Pearl) ─────────────────────────
+  static const Color surface = Color(0xFFF6F7FC);
+  static const Color onSurface = Color(0xFF15182B);
+  static const Color surfaceDim = Color(0xFFE2E5F0);
+  static const Color surfaceBright = Color(0xFFFFFFFF);
   static const Color surfaceContainerLowest = Color(0xFFFFFFFF);
-  static const Color surfaceContainerLow = Color(0xFFF3F1FA);
-  static const Color surfaceContainer = Color(0xFFECEAF5);
-  static const Color surfaceContainerHigh = Color(0xFFE4E1F0);
-  static const Color surfaceContainerHighest = Color(0xFFDDDAEF);
-  static const Color onSurfaceVariant = Color(0xFF433F5C);
+  static const Color surfaceContainerLow = Color(0xFFFCFCFF);
+  static const Color surfaceContainer = Color(0xFFF0F2FA);
+  static const Color surfaceContainerHigh = Color(0xFFE8EBF6);
+  static const Color surfaceContainerHighest = Color(0xFFE2E5F0);
+  static const Color onSurfaceVariant = Color(0xFF59627A);
 
-  // ─── Light Outline ───────────────────────────────────────
-  static const Color outline = Color(0xFF8885A8);
-  static const Color outlineVariant = Color(0xFFBBB8D4);
+  // ─── Light Outline ──────────────────────────────────────
+  static const Color outline = Color(0xFFCCD1E0);
+  static const Color outlineVariant = Color(0xFFE2E5F0);
 
-  // ─── Dark Surface (Void Black) ───────────────────────────
-  static const Color darkSurface = Color(0xFF09090F);
-  static const Color darkOnSurface = Color(0xFFECEAF5);
-  static const Color darkSurfaceDim = Color(0xFF05050A);
-  static const Color darkSurfaceBright = Color(0xFF171524);
-  static const Color darkSurfaceContainerLowest = Color(0xFF040409);
-  static const Color darkSurfaceContainerLow = Color(0xFF0E0D1A);
-  static const Color darkSurfaceContainer = Color(0xFF131220);
-  static const Color darkSurfaceContainerHigh = Color(0xFF1A1828); // cards
-  static const Color darkSurfaceContainerHighest = Color(0xFF222034);
-  static const Color darkOnSurfaceVariant = Color(0xFFADABC8);
+  // ─── Dark Surface (Midnight Ink & Warm Ivory) ───────────
+  static const Color darkSurface = Color(0xFF070C18); // darkScaffold
+  static const Color darkSurfaceMid = Color(0xFF10182A); // MyColors.darkSurface
+  static const Color darkOnSurface = Color(0xFFF5F0E7); // darkTextPrimary
+  static const Color darkSurfaceDim = Color(0xFF050912);
+  static const Color darkSurfaceBright = Color(0xFF1D2941);
+  static const Color darkSurfaceContainerLowest = Color(0xFF070C18);
+  static const Color darkSurfaceContainerLow = Color(0xFF131D31);
+  static const Color darkSurfaceContainer = Color(0xFF182339);
+  static const Color darkSurfaceContainerHigh = Color(0xFF1D2941); // darkCardFill
+  static const Color darkSurfaceContainerHighest = Color(0xFF23304A);
+  static const Color darkOnSurfaceVariant = Color(0xFFC1BAAD); // darkTextSecondary
 
-  // ─── Dark Outline ────────────────────────────────────────
-  static const Color darkOutline = Color(0xFF5E5B7A);
-  static const Color darkOutlineVariant = Color(0xFF2B2840);
+  // ─── Dark Outline ───────────────────────────────────────
+  static const Color darkOutline = Color(0xFF344057); // darkDivider
+  static const Color darkOutlineVariant = Color(0xFF29364D);
 
-  // ─── Dark Semantic ───────────────────────────────────────
-  static const Color darkError = Color(0xFFFF7090);
-  static const Color darkErrorContainer = Color(0xFF5C0018);
-  static const Color darkOnErrorContainer = Color(0xFFFFD7E1);
+  // ─── Dark Semantic ──────────────────────────────────────
+  static const Color darkError = Color(0xFFE06C7A);
+  static const Color darkErrorBase = Color(0xFFB83B4A);
+  static const Color darkErrorContainer = Color(0xFF4A1822);
+  static const Color darkOnErrorContainer = Color(0xFFFFD8DD);
 
-  // ─── Violet glow (special accent for premium UI moments) ─
-  /// Use sparingly: selected tab indicator, active border, badge highlight
-  static const Color violetGlow = Color(0xFFBF7FFF);
-  static const Color violetSubtle = Color(0xFF7C3AED);
-  static const Color violetOnDark = Color(0xFFC084FC);
-  static const Color cyanGlow = Color(0xFF22D3EE);
+  // ─── Accent Glows ───────────────────────────────────────
+  static const Color violetGlow = Color(0xFF8B5CF6);
+  static const Color violetSubtle = Color(0xFF625BF6);
+  static const Color violetOnDark = Color(0xFFE5C46F); // Antique gold on dark
+  static const Color cyanGlow = Color(0xFF08AFCB);
 
-  // ─── MaterialColor for primary ───────────────────────────
+  // ─── MaterialColor for primary ──────────────────────────
   static const MaterialColor primaryMaterial =
       MaterialColor(_primaryValue, <int, Color>{
-        50: Color(0xFFF5EEFF),
-        100: Color(0xFFEDD9FF),
-        200: Color(0xFFC084FC),
-        300: Color(0xFFB670F8),
-        400: Color(0xFFA855F7),
+        50: Color(0xFFF4F3FF),
+        100: Color(0xFFECEBFE),
+        200: Color(0xFFC7C4FD),
+        300: Color(0xFFA29DFB),
+        400: Color(0xFF817BF8),
         500: Color(_primaryValue),
-        600: Color(0xFF9333EA),
-        700: Color(0xFF7C3AED),
-        800: Color(0xFF5B21B6),
-        900: Color(0xFF20004A),
+        600: Color(0xFF4F46E5),
+        700: Color(0xFF3E35C4),
+        800: Color(0xFF352777),
+        900: Color(0xFF11163F),
       });
-  static const int _primaryValue = 0xFFA855F7;
+  static const int _primaryValue = 0xFF625BF6;
 
   static const MaterialColor primaryAccent =
       MaterialColor(_primaryAccentValue, <int, Color>{
-        100: Color(0xFFC084FC),
+        100: Color(0xFFC4B5FD),
         200: Color(_primaryAccentValue),
-        400: Color(0xFFA040F0),
-        700: Color(0xFF7C3AED),
+        400: Color(0xFF7C3AED),
+        700: Color(0xFF352777),
       });
-  static const int _primaryAccentValue = 0xFFB670F8;
+  static const int _primaryAccentValue = 0xFF8B5CF6;
 
-  // ─── Convenience getters (theme-aware) ───────────────────
+  // ─── Convenience getters (theme-aware) ──────────────────
   static Color adaptiveSurface(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.dark ? darkSurface : surface;
+      Theme.of(context).brightness == Brightness.dark
+      ? darkSurface
+      : surface;
 
   static Color adaptiveOnSurface(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
       ? darkOnSurface
       : onSurface;
 
-  /// Violet accent adjusted for readability in both modes
+  /// Primary accent adjusted for readability in both modes
   static Color adaptiveViolet(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
       ? violetOnDark

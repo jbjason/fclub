@@ -1,8 +1,9 @@
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 
-/// Centralized theme tokens extending [ThemeData] so every feature shares
-/// the same light and dark palette as [SettingsScreen].
+/// Centralized theme tokens aligned with quran_for_all's dual palette:
+/// - Light: Cool Pearl canvas with Royal Indigo, Violet, Cyan, and Coral accents
+/// - Dark: Midnight Navy surfaces with Royal Indigo, Antique Gold, and Emerald accents
 @immutable
 class AppThemeColors extends ThemeExtension<AppThemeColors> {
   const AppThemeColors({
@@ -34,38 +35,38 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     success: MyColor.success,
     warning: MyColor.warning,
     danger: MyColor.error,
-    violetAccent: MyColor.violetSubtle,
-    heroStart: MyColor.primary.withValues(alpha: 0.12),
-    heroEnd: MyColor.secondary.withValues(alpha: 0.05),
-    heroBorder: MyColor.primary.withValues(alpha: 0.18),
-    heroOrbPrimary: MyColor.primary.withValues(alpha: 0.08),
-    heroOrbSecondary: MyColor.secondary.withValues(alpha: 0.06),
-    heroInnerSurface: MyColor.surfaceContainerLowest.withValues(alpha: 0.85),
-    heroInnerBorder: MyColor.outlineVariant.withValues(alpha: 0.55),
-    heroPillBackground: MyColor.primary.withValues(alpha: 0.12),
-    heroPillBorder: MyColor.primary.withValues(alpha: 0.22),
+    violetAccent: MyColor.violetGlow,
+    heroStart: MyColor.primary.withValues(alpha: 0.13),
+    heroEnd: MyColor.secondary.withValues(alpha: 0.06),
+    heroBorder: MyColor.primary.withValues(alpha: 0.20),
+    heroOrbPrimary: MyColor.violetGlow.withValues(alpha: 0.10),
+    heroOrbSecondary: MyColor.secondary.withValues(alpha: 0.08),
+    heroInnerSurface: MyColor.surfaceContainerLow.withValues(alpha: 0.90),
+    heroInnerBorder: MyColor.outlineVariant,
+    heroPillBackground: MyColor.primary.withValues(alpha: 0.11),
+    heroPillBorder: MyColor.primary.withValues(alpha: 0.24),
     heroTrackBackground: MyColor.primary.withValues(alpha: 0.14),
   );
 
   factory AppThemeColors.dark() => AppThemeColors(
     isDark: true,
-    primary: MyColor.primary,
-    secondary: MyColor.secondaryFixedDim,
-    tertiary: MyColor.tertiary,
-    success: MyColor.success,
-    warning: MyColor.warning,
+    primary: MyColor.primaryFixedDim, // #5263A7 Royal Indigo Lift
+    secondary: MyColor.secondaryFixedDim, // #E5C46F Antique Gold
+    tertiary: MyColor.emeraldLight, // #68C7B5 Emerald Light
+    success: MyColor.emeraldLight, // #68C7B5 readable emerald on midnight
+    warning: MyColor.secondaryFixedDim, // #E5C46F Antique Gold
     danger: MyColor.darkError,
-    violetAccent: MyColor.violetOnDark,
-    heroStart: MyColor.primary.withValues(alpha: 0.24),
-    heroEnd: MyColor.secondary.withValues(alpha: 0.10),
-    heroBorder: MyColor.primary.withValues(alpha: 0.34),
-    heroOrbPrimary: MyColor.primary.withValues(alpha: 0.12),
-    heroOrbSecondary: MyColor.secondary.withValues(alpha: 0.10),
-    heroInnerSurface: MyColor.darkSurfaceContainerHigh.withValues(alpha: 0.78),
+    violetAccent: MyColor.violetOnDark, // #E5C46F Antique Gold accent
+    heroStart: MyColor.primaryFixedDim.withValues(alpha: 0.28),
+    heroEnd: MyColor.emerald.withValues(alpha: 0.16),
+    heroBorder: MyColor.primaryFixedDim.withValues(alpha: 0.42),
+    heroOrbPrimary: MyColor.primaryFixedDim.withValues(alpha: 0.16),
+    heroOrbSecondary: MyColor.secondaryFixedDim.withValues(alpha: 0.11),
+    heroInnerSurface: MyColor.darkSurfaceContainerHigh.withValues(alpha: 0.84),
     heroInnerBorder: MyColor.darkOutlineVariant,
-    heroPillBackground: MyColor.primary.withValues(alpha: 0.22),
-    heroPillBorder: MyColor.primary.withValues(alpha: 0.34),
-    heroTrackBackground: MyColor.primary.withValues(alpha: 0.24),
+    heroPillBackground: MyColor.primaryFixedDim.withValues(alpha: 0.24),
+    heroPillBorder: MyColor.primaryFixedDim.withValues(alpha: 0.38),
+    heroTrackBackground: MyColor.primaryFixedDim.withValues(alpha: 0.26),
   );
 
   final bool isDark;
@@ -93,8 +94,10 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
     end: Alignment.bottomRight,
   );
 
-  LinearGradient get actionGradient => const LinearGradient(
-    colors: [MyColor.primary, MyColor.onPrimaryFixedVariant],
+  LinearGradient get actionGradient => LinearGradient(
+    colors: isDark
+        ? const [Color(0xFF18223D), Color(0xFF5263A7)]
+        : const [Color(0xFF352777), Color(0xFF625BF6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -106,11 +109,11 @@ class AppThemeColors extends ThemeExtension<AppThemeColors> {
   );
 
   static const List<List<Color>> avatarGradients = [
-    [MyColor.primary, MyColor.onPrimaryFixedVariant],
-    [MyColor.secondary, MyColor.onSecondaryFixedVariant],
+    [Color(0xFF352777), MyColor.primary],
+    [MyColor.secondary, MyColor.onSecondaryContainer],
+    [MyColor.emeraldLight, MyColor.emerald],
+    [MyColor.secondaryFixedDim, MyColor.onSecondaryFixedVariant],
     [MyColor.tertiary, MyColor.error],
-    [MyColor.success, MyColor.onSecondaryFixedVariant],
-    [MyColor.warning, MyColor.tertiary],
   ];
 
   static AppThemeColors of(BuildContext context) {
