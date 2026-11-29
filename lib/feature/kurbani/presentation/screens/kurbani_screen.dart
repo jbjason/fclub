@@ -152,7 +152,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
           ),
           slivers: [
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
+              padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -205,7 +205,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
             ),
             if (completed.isEmpty)
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 96.h),
+                padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 96.h),
                 sliver: SliverToBoxAdapter(
                   child: Text(
                     'kurbani_no_history'.tr(),
@@ -220,7 +220,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
               )
             else ...[
               SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
                 sliver: SliverList.builder(
                   itemCount: pagedHistory.length,
                   itemBuilder: (context, index) {
@@ -238,7 +238,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
                 ),
               ),
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 96.h),
+                padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 96.h),
                 sliver: SliverToBoxAdapter(
                   child: KurbaniPaginationFooter(
                     shownCount: shownHistoryCount,

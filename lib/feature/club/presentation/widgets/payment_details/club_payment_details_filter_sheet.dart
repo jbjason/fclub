@@ -38,7 +38,7 @@ class _ClubPaymentDetailsFilterSheetState
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 10.h, 20.w, 24.h),
+      padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 24.h),
       decoration: BoxDecoration(
         color: colors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),

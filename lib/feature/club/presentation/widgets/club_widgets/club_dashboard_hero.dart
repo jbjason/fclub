@@ -29,7 +29,7 @@ class ClubDashboardHero extends StatelessWidget {
         : MyColor.onSecondaryFixedVariant;
 
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 8.h),
+      margin: EdgeInsets.fromLTRB(12.w, 6.h, 12.w, 8.h),
       decoration: BoxDecoration(
         borderRadius: radius,
         boxShadow: [

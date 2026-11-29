@@ -5,6 +5,7 @@ import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
 import 'package:fclub/feature/locker/presentation/widgets/locker_card_shell.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -32,11 +33,11 @@ class LockerTransactionTile extends StatelessWidget {
         transaction.type == LockerTransactionType.contribution;
     final accent = isContribution ? MyColor.success : MyColor.error;
     return Padding(
-      padding: EdgeInsets.only(bottom: 10.h),
+      padding: EdgeInsets.only(bottom: 8.h),
       child: LockerCardShell(
         accent: accent,
-        borderRadius: BorderRadius.circular(18.r),
-        padding: EdgeInsets.all(13.w),
+        borderRadius: BorderRadius.circular(16.r),
+        padding: EdgeInsets.all(11.w),
         child: Column(
           children: [
             Row(
@@ -46,9 +47,9 @@ class LockerTransactionTile extends StatelessWidget {
                       ? Icons.south_west_rounded
                       : Icons.north_east_rounded,
                   accent: accent,
-                  size: 40,
+                  size: 36,
                 ),
-                const SizedBox(width: 12),
+                SizedBox(width: 10.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,34 +60,37 @@ class LockerTransactionTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: MyString.poppinsMedium,
-                          fontSize: 12.5.sp,
+                          fontSize: 12.sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                       Text(
                         '${(isContribution ? 'locker_transaction_contribution' : 'locker_transaction_expense').tr()} · ${DateFormat('d MMM yyyy', context.locale.toString()).format(transaction.submittedAt)}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikRegular,
-                          fontSize: 9.5.sp,
+                          fontSize: 9.sp,
                         ),
                       ),
                       if (transaction.note != null)
                         Padding(
-                          padding: EdgeInsets.only(top: 4.h),
+                          padding: EdgeInsets.only(top: 3.h),
                           child: Text(
                             transaction.note!,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontFamily: MyString.rubikRegular,
-                              fontSize: 9.5.sp,
+                              fontSize: 9.sp,
                             ),
                           ),
                         ),
                     ],
                   ),
                 ),
+                SizedBox(width: 8.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
@@ -94,7 +98,7 @@ class LockerTransactionTile extends StatelessWidget {
                       '${isContribution ? '+' : '-'}${CurrencyFormatter.format(transaction.amount)}',
                       style: TextStyle(
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 12.sp,
+                        fontSize: 11.5.sp,
                         fontWeight: FontWeight.w800,
                         color: accent,
                       ),
@@ -106,18 +110,46 @@ class LockerTransactionTile extends StatelessWidget {
             ),
             if (canReview &&
                 transaction.status == LockerTransactionStatus.pending) ...[
-              Divider(height: 20.h),
+              Divider(height: 16.h),
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  TextButton(
+                  CupertinoButton(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 12.w,
+                      vertical: 6.h,
+                    ),
+                    minimumSize: Size(0, 30.h),
                     onPressed: isSubmitting ? null : onReject,
-                    child: Text('locker_reject'.tr()),
+                    child: Text(
+                      'locker_reject'.tr(),
+                      style: TextStyle(
+                        fontFamily: MyString.poppinsMedium,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w600,
+                        color: MyColor.error,
+                      ),
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  FilledButton(
+                  SizedBox(width: 8.w),
+                  CupertinoButton(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 14.w,
+                      vertical: 6.h,
+                    ),
+                    minimumSize: Size(0, 30.h),
+                    color: MyColor.secondary,
+                    borderRadius: BorderRadius.circular(16.r),
                     onPressed: isSubmitting ? null : onApprove,
-                    child: Text('locker_approve'.tr()),
+                    child: Text(
+                      'locker_approve'.tr(),
+                      style: TextStyle(
+                        fontFamily: MyString.poppinsMedium,
+                        fontSize: 11.sp,
+                        fontWeight: FontWeight.w600,
+                        color: MyColor.onSecondary,
+                      ),
+                    ),
                   ),
                 ],
               ),

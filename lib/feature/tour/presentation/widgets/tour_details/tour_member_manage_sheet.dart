@@ -67,8 +67,8 @@ class _TourMemberManageSheetState extends State<TourMemberManageSheet> {
             ),
           ),
           Container(
-            margin: EdgeInsets.all(16.w),
-            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
+            margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 14.h),
+            padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [MyColor.primary, MyColor.tertiary],
@@ -110,7 +110,7 @@ class _TourMemberManageSheetState extends State<TourMemberManageSheet> {
           Flexible(
             child: ListView(
               shrinkWrap: true,
-              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 32.h),
+              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 32.h),
               children: [
                 _SectionLabel(
                   icon: Icons.check_circle_rounded,

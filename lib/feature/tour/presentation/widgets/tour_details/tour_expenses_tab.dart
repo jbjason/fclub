@@ -111,7 +111,7 @@ class _TourExpensesTabState extends State<TourExpensesTab> {
 
     return Scrollbar(
       child: ListView(
-        padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 100.h),
+        padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 100.h),
         children: [
           TourSpendingOverview(
             sharedTotal: sharedTotal,

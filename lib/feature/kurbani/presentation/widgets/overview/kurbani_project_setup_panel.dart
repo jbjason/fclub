@@ -58,7 +58,7 @@ class _KurbaniProjectSetupPanelState extends State<KurbaniProjectSetupPanel> {
         physics: const BouncingScrollPhysics(
           parent: AlwaysScrollableScrollPhysics(),
         ),
-        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
+        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 32.h),
         children: [
           Container(
             padding: EdgeInsets.all(16.w),

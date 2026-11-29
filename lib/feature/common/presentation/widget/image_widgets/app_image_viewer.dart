@@ -193,7 +193,7 @@ class _AppImageViewerState extends State<AppImageViewer>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
                   child: Row(
                     children: [
                       if (widget.images.length > 1)

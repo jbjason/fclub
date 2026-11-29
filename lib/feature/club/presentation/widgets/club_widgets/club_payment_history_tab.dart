@@ -108,7 +108,7 @@ class _ClubPaymentHistoryTabState extends State<ClubPaymentHistoryTab> {
               )
             else ...[
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 2.h, 16.w, 8.h),
+                padding: EdgeInsets.fromLTRB(12.w, 2.h, 12.w, 8.h),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final payment = paged[index];
@@ -140,7 +140,7 @@ class _ClubPaymentHistoryTabState extends State<ClubPaymentHistoryTab> {
                 ),
               ),
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 92.h),
+                padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 92.h),
                 sliver: SliverToBoxAdapter(
                   child: ClubPaginationFooter(
                     shownCount: paged.length,

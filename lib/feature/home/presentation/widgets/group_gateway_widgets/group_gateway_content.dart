@@ -34,7 +34,7 @@ class GroupGatewayContent extends StatelessWidget {
       builder: (context, constraints) {
         final compact = MediaQuery.sizeOf(context).height < 720;
         final maxContentWidth = constraints.maxWidth >= 920 ? 900.0 : 720.0;
-        final horizontalPadding = constraints.maxWidth < 360 ? 14.w : 20.w;
+        final horizontalPadding = 12.w;
         final majorGap = compact ? 18.h : 24.h;
 
         return SingleChildScrollView(

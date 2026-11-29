@@ -127,7 +127,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
               slivers: [
                 SliverToBoxAdapter(child: _buildHeader(context)),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+                  padding: const EdgeInsets.fromLTRB(12, 18, 12, 8),
                   sliver: SliverList.list(
                     children: [
                       TextFormField(
@@ -282,7 +282,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
     final colors = context.appColors;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 10, 14, 18),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
       decoration: BoxDecoration(
         gradient: colors.heroGradient,
         border: Border(bottom: BorderSide(color: colors.heroBorder)),

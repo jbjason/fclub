@@ -31,7 +31,7 @@ class ClubPaymentFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 6.h),
+      padding: EdgeInsets.fromLTRB(12.w, 6.h, 12.w, 6.h),
       child: Row(
         children: [
           Expanded(

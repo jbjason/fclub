@@ -31,7 +31,7 @@ class ClubSegmentedTabHeaderDelegate extends SliverPersistentHeaderDelegate {
 
     return Container(
       height: preferredHeight,
-      padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 8.h),
+      padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 8.h),
       decoration: BoxDecoration(
         color: colors.surface.withValues(alpha: overlapsContent ? .96 : .88),
         border: Border(

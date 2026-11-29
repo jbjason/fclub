@@ -5,6 +5,7 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:fclub/feature/locker/presentation/widgets/locker_card_shell.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -55,14 +56,18 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 40.h),
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 28.h),
         children: [
           const _LockerSetupHero(),
-          SizedBox(height: 18.h),
+          SizedBox(height: 14.h),
           LockerCardShell(
             accent: MyColor.secondary,
-            borderRadius: BorderRadius.circular(24.r),
-            padding: EdgeInsets.all(18.w),
+            borderRadius: BorderRadius.circular(20.r),
+            padding: EdgeInsets.all(15.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -70,7 +75,7 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                   'locker_setup_form_title'.tr(),
                   style: TextStyle(
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 15.sp,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -80,11 +85,11 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 10.5.sp,
+                    fontSize: 10.sp,
                     height: 1.4,
                   ),
                 ),
-                SizedBox(height: 18.h),
+                SizedBox(height: 14.h),
                 TextFormField(
                   controller: _nameController,
                   decoration: InputDecoration(
@@ -97,17 +102,14 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                       ? 'locker_project_name_required'.tr()
                       : null,
                 ),
-                SizedBox(height: 20.h),
+                SizedBox(height: 16.h),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
                     onPressed: provider.isSubmitting ? null : _create,
                     icon: provider.isSubmitting
-                        ? const SizedBox.square(
-                            dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const Icon(Icons.lock_open_rounded),
+                        ? CupertinoActivityIndicator(radius: 8.r)
+                        : Icon(Icons.lock_open_rounded, size: 17.r),
                     label: Text('locker_open'.tr()),
                   ),
                 ),
@@ -129,25 +131,25 @@ class _LockerSetupHero extends StatelessWidget {
     final colors = context.appColors;
 
     return Container(
-      padding: EdgeInsets.all(22.w),
-      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(28.r)),
+      padding: EdgeInsets.all(16.w),
+      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(22.r)),
       child: Row(
         children: [
           Container(
-            width: 58.r,
-            height: 58.r,
+            width: 50.r,
+            height: 50.r,
             decoration: BoxDecoration(
               color: colors.heroPillBackground,
-              borderRadius: BorderRadius.circular(19.r),
+              borderRadius: BorderRadius.circular(16.r),
               border: Border.all(color: colors.heroPillBorder),
             ),
             child: Icon(
               Icons.lock_outline_rounded,
               color: colorScheme.primary,
-              size: 28.r,
+              size: 24.r,
             ),
           ),
-          SizedBox(width: 15.w),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -157,23 +159,23 @@ class _LockerSetupHero extends StatelessWidget {
                   style: TextStyle(
                     color: colorScheme.primary,
                     fontFamily: MyString.rubikMedium,
-                    fontSize: 8.5.sp,
+                    fontSize: 8.sp,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
+                    letterSpacing: 1.1,
                   ),
                 ),
-                SizedBox(height: 4.h),
+                SizedBox(height: 3.h),
                 Text(
                   'locker_setup_hero_title'.tr(),
                   style: TextStyle(
                     color: colorScheme.onSurface,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 20.sp,
+                    fontSize: 18.sp,
                     fontWeight: FontWeight.w800,
-                    height: 1.12,
+                    height: 1.15,
                   ),
                 ),
-                SizedBox(height: 5.h),
+                SizedBox(height: 4.h),
                 Text(
                   'locker_setup_hero_subtitle'.tr(),
                   style: TextStyle(

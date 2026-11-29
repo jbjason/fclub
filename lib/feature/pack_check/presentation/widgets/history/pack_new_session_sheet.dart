@@ -55,7 +55,7 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.fromLTRB(20, 10, 12, 20),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 20),
                 decoration: BoxDecoration(
                   gradient: context.appColors.heroGradient,
                   border: Border(
@@ -127,7 +127,7 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 24),
+                padding: const EdgeInsets.fromLTRB(12, 22, 12, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

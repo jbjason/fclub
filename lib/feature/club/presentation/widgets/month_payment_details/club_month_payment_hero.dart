@@ -25,7 +25,7 @@ class ClubMonthPaymentHero extends StatelessWidget {
     ).formatMonthYear(summary.month);
 
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 10.h),
+      margin: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 10.h),
       padding: EdgeInsets.all(15.w),
       decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(22.r)),
       child: Column(

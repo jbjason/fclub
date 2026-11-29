@@ -33,7 +33,7 @@ class TourCostActionSheet extends StatelessWidget {
         color: colors.surface,
         borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
       ),
-      padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 18.h),
+      padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 18.h),
       child: Scrollbar(
         child: SingleChildScrollView(
           child: Column(

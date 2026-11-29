@@ -22,7 +22,7 @@ class TourNewTourStepOne extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 24.h),
+      padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 24.h),
       child: Form(
         key: formKey,
         child: Column(

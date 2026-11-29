@@ -85,7 +85,7 @@ class _LockerParticipantManagementSheetState
                 controller: scrollController,
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: EdgeInsets.fromLTRB(18.w, 15.h, 18.w, 32.h),
+                padding: EdgeInsets.fromLTRB(12.w, 15.h, 12.w, 32.h),
                 children: [
                   _SectionHeader(
                     label: 'locker_current_participants'.tr(),

@@ -29,7 +29,7 @@ class SettingsSheetShell extends StatelessWidget {
         child: Container(
           width: double.infinity,
           constraints: const BoxConstraints(maxWidth: 640),
-          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+          padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 24.h),
           decoration: BoxDecoration(
             color: colorScheme.surfaceContainerLowest,
             borderRadius: BorderRadius.vertical(top: Radius.circular(28.r)),

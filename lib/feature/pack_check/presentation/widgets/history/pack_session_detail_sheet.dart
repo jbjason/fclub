@@ -40,7 +40,7 @@ class PackSessionDetailSheet extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              padding: const EdgeInsets.fromLTRB(20, 10, 12, 18),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
               decoration: BoxDecoration(
                 gradient: appColors.heroGradient,
                 border: Border(bottom: BorderSide(color: appColors.heroBorder)),
@@ -128,7 +128,10 @@ class PackSessionDetailSheet extends StatelessWidget {
                       ),
                     )
                   : GridView.builder(
-                      padding: const EdgeInsets.all(18),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 16,
+                      ),
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,

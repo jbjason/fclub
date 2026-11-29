@@ -107,7 +107,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
       headerSliverBuilder: (context, _) => [
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 8.h),
+            padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 8.h),
             child: Row(
               children: [
                 TourStatCard(
@@ -138,7 +138,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 14.h),
+            padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 14.h),
             child: TourBudgetMeter(
               budget: provider.decidedBudget,
               spent: summary.totalSpent,

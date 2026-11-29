@@ -162,7 +162,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(16.w, 18.h, 16.w, 8.h),
+            padding: EdgeInsets.fromLTRB(12.w, 18.h, 12.w, 8.h),
             sliver: SliverToBoxAdapter(
               child: TourOverviewHeader(
                 projectName: provider.projectName,
@@ -173,7 +173,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
           ),
           if (active != null)
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 14.h),
+              padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 14.h),
               sliver: SliverToBoxAdapter(
                 child: TourActiveSessionCard(
                   event: active,
@@ -185,7 +185,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
               ),
             ),
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(18.w, 4.h, 18.w, 10.h),
+            padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 10.h),
             sliver: SliverToBoxAdapter(
               child: Row(
                 children: [
@@ -216,7 +216,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
             )
           else
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 100.h),
+              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 100.h),
               sliver: SliverList.builder(
                 itemCount: history.length,
                 itemBuilder: (_, index) {

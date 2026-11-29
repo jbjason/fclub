@@ -85,7 +85,7 @@ class _ClubOverviewTabState extends State<ClubOverviewTab> {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
                   children: [
                     ChoiceChip(
                       label: Text('club_filter_all_years'.tr()),
@@ -119,7 +119,7 @@ class _ClubOverviewTabState extends State<ClubOverviewTab> {
               )
             else ...[
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 4.h, 16.w, 8.h),
+                padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 8.h),
                 sliver: SliverList(
                   delegate: SliverChildBuilderDelegate((context, index) {
                     final summary = paged[index];
@@ -138,7 +138,7 @@ class _ClubOverviewTabState extends State<ClubOverviewTab> {
                 ),
               ),
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 92.h),
+                padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 92.h),
                 sliver: SliverToBoxAdapter(
                   child: ClubPaginationFooter(
                     shownCount: paged.length,

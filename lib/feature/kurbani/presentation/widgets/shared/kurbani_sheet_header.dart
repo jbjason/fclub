@@ -25,7 +25,7 @@ class KurbaniSheetHeader extends StatelessWidget {
     final colors = context.appColors;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 10, 12, 18),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
       decoration: BoxDecoration(
         gradient: colors.heroGradient,
         border: Border(bottom: BorderSide(color: colors.heroBorder)),

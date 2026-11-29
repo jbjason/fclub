@@ -34,7 +34,7 @@ class AuthScreen extends StatelessWidget {
                 clipper: AuthClipper(),
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
+                    horizontal: 12,
                     vertical: 20,
                   ),
                   decoration: BoxDecoration(color: MyColor.logBackColor),
@@ -45,7 +45,7 @@ class AuthScreen extends StatelessWidget {
           ),
           Positioned(
             top: MediaQuery.of(context).padding.top + 12,
-            right: 16,
+            right: 12,
             child: const _LanguageToggleButton(),
           ),
         ],

@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
           thumbVisibility: true,
           child: SingleChildScrollView(
             controller: _scrollController,
-            padding: EdgeInsets.fromLTRB(16.w, 16.h, 16.w, 32.h),
+            padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

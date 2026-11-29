@@ -64,7 +64,7 @@ class _GroupCreateScreenState extends State<GroupCreateScreen> {
                       return SingleChildScrollView(
                         keyboardDismissBehavior:
                             ScrollViewKeyboardDismissBehavior.onDrag,
-                        padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
+                        padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 24.h),
                         child: Align(
                           alignment: Alignment.topCenter,
                           child: SizedBox(

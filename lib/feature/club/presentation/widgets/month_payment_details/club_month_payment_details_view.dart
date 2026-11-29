@@ -158,7 +158,7 @@ class _ClubMonthPaymentDetailsViewState
                         ),
                   ),
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                    padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 24.h),
                     sliver: SliverToBoxAdapter(
                       child: ClubPaginationFooter(
                         shownCount: paged.length,

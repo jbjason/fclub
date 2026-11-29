@@ -48,7 +48,7 @@ class PackItemsGrid extends StatelessWidget {
     }
 
     return GridView.builder(
-      padding: EdgeInsets.fromLTRB(16.w, 5.h, 16.w, 108.h),
+      padding: EdgeInsets.fromLTRB(12.w, 5.h, 12.w, 108.h),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4,
         crossAxisSpacing: 10.w,

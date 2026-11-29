@@ -75,7 +75,7 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(18.w, 15.h, 10.w, 8.h),
+              padding: EdgeInsets.fromLTRB(12.w, 15.h, 12.w, 8.h),
               child: Row(
                 children: [
                   Container(
@@ -127,7 +127,7 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
             Expanded(
               child: ListView(
                 controller: scrollController,
-                padding: EdgeInsets.fromLTRB(18.w, 4.h, 18.w, 28.h),
+                padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 28.h),
                 children: [
                   _SectionTitle('club_current_members'.tr()),
                   SizedBox(height: 5.h),

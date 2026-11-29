@@ -5,6 +5,7 @@ import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:fclub/feature/locker/presentation/widgets/add_transaction/locker_transaction_form.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class LockerAddTransactionScreen extends StatelessWidget {
@@ -29,9 +30,9 @@ class LockerAddTransactionScreen extends StatelessWidget {
               style: TextStyle(
                 color: MyColor.secondary,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8,
+                fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+                letterSpacing: 1.4,
               ),
             ),
           ],

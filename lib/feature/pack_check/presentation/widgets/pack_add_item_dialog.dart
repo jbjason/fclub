@@ -77,7 +77,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                padding: const EdgeInsets.fromLTRB(20, 10, 12, 18),
+                padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
                 decoration: BoxDecoration(
                   gradient: context.appColors.heroGradient,
                   border: Border(
@@ -135,7 +135,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 24),
+                padding: const EdgeInsets.fromLTRB(12, 20, 12, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [

@@ -84,7 +84,7 @@ class KurbaniStatePanel extends StatelessWidget {
 
     return Center(
       child: SingleChildScrollView(
-        padding: EdgeInsets.all(20.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 20.h),
         child: card,
       ),
     );

@@ -141,7 +141,7 @@ class _AddExpenseBottomSheetState extends State<AddExpenseBottomSheet> {
           color: theme.cardColor,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
-        padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
+        padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 24.h),
         child: Scrollbar(
           child: SingleChildScrollView(
             child: Column(

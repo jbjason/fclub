@@ -36,7 +36,7 @@ class TourPaymentsTab extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
         itemCount: payments.length,
         itemBuilder: (context, index) {
           final payment = payments[index];

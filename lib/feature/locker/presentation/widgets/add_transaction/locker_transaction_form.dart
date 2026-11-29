@@ -80,14 +80,17 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
     return Form(
       key: _formKey,
       child: ListView(
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 34.h),
+        padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 28.h),
         children: [
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 260),
             child: _TransactionHero(key: ValueKey(_type), type: _type),
           ),
-          SizedBox(height: 19.h),
+          SizedBox(height: 14.h),
           _SectionLabel(
             label: 'locker_choose_transaction_type'.tr(),
             accent: _accent,
@@ -264,9 +267,9 @@ class _TransactionHero extends StatelessWidget {
     final accent = isExpense ? colors.tertiary : colors.success;
 
     return Container(
-      padding: EdgeInsets.all(20.w),
+      padding: EdgeInsets.all(15.w),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(27.r),
+        borderRadius: BorderRadius.circular(22.r),
         gradient: LinearGradient(
           colors: [
             accent.withValues(alpha: colors.isDark ? .24 : .14),
@@ -281,9 +284,9 @@ class _TransactionHero extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: accent.withValues(alpha: colors.isDark ? .16 : .10),
-            blurRadius: 22,
+            blurRadius: 18,
             spreadRadius: -8,
-            offset: const Offset(0, 10),
+            offset: const Offset(0, 8),
           ),
         ],
       ),
@@ -291,11 +294,11 @@ class _TransactionHero extends StatelessWidget {
         children: [
           PositionedDirectional(
             end: -2.w,
-            bottom: -16.h,
+            bottom: -14.h,
             child: Icon(
               isExpense ? Icons.receipt_long_rounded : Icons.savings_rounded,
               color: accent.withValues(alpha: colors.isDark ? .14 : .08),
-              size: 94.r,
+              size: 80.r,
             ),
           ),
           Column(
@@ -322,7 +325,7 @@ class _TransactionHero extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 13.h),
+              SizedBox(height: 10.h),
               Text(
                 (isExpense
                         ? 'locker_expense_headline'
@@ -331,14 +334,14 @@ class _TransactionHero extends StatelessWidget {
                 style: TextStyle(
                   color: colorScheme.onSurface,
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 21.sp,
+                  fontSize: 19.sp,
                   fontWeight: FontWeight.w800,
                   height: 1.15,
                 ),
               ),
               SizedBox(height: 4.h),
-              SizedBox(
-                width: 245.w,
+              Padding(
+                padding: EdgeInsetsDirectional.only(end: 44.w),
                 child: Text(
                   (isExpense
                           ? 'locker_expense_description'

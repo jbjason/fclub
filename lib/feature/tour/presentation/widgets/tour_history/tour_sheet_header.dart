@@ -13,7 +13,7 @@ class TourSheetHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Padding(
-      padding: EdgeInsets.fromLTRB(20.w, 8.h, 20.w, 16.h),
+      padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 16.h),
       child: Row(
         children: [
           if (onBack != null) ...[

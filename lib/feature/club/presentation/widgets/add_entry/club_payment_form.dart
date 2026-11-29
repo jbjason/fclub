@@ -128,7 +128,7 @@ class _ClubPaymentFormState extends State<ClubPaymentForm> {
       key: _formKey,
       child: ListView(
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 32.h),
+        padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 32.h),
         children: [
           ClubCardShell(
             accent: widget.isAdmin ? MyColor.success : MyColor.warning,

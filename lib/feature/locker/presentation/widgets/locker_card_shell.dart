@@ -88,7 +88,7 @@ class LockerCardIcon extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(size * 0.32),
+        borderRadius: BorderRadius.circular((size * 0.32).r),
         border: Border.all(color: accent.withValues(alpha: 0.30), width: 1),
       ),
       child: Icon(icon, color: accent, size: (size * 0.45).r),

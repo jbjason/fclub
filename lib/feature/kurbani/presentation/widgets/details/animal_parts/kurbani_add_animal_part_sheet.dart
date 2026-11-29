@@ -93,7 +93,7 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
               child: SingleChildScrollView(
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.fromLTRB(18, 18, 18, 28),
+                padding: const EdgeInsets.fromLTRB(12, 18, 12, 28),
                 child: Form(
                   key: _formKey,
                   child: Column(

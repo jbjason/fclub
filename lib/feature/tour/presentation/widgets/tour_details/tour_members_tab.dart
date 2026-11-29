@@ -28,7 +28,7 @@ class TourMembersTab extends StatelessWidget {
 
     return Scrollbar(
       child: ListView.builder(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
         itemCount: members.length,
         itemBuilder: (context, index) {
           final member = members[index];

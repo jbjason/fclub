@@ -748,6 +748,7 @@
   "kurbani_error_unknown": "কিছু সমস্যা হয়েছে। আবার চেষ্টা করুন।",
   "kurbani_error_event_missing": "এই কোরবানি ইভেন্টটি আর নেই।",
   "kurbani_showing_count": "মোট {total}টির মধ্যে {shown}টি দেখাচ্ছে",
+  "locker_showing_count": "মোট {total}টির মধ্যে {shown}টি দেখাচ্ছে",
 
   "club_payment_image_section": "পেমেন্টের প্রমাণ (ঐচ্ছিক)",
   "club_payment_image_hint": "অ্যাডমিনের যাচাইয়ের জন্য রসিদ বা স্ক্রিনশট যোগ করুন।",

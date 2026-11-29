@@ -40,7 +40,7 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
     final colors = Theme.of(context).colorScheme;
     return Center(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 20),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: TourCardShell(

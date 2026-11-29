@@ -24,7 +24,7 @@ class ClubStatePanel extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(28.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 24.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [

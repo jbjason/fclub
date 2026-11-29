@@ -75,7 +75,7 @@ class _KurbaniPaginatedTabViewState extends State<KurbaniPaginatedTabView> {
                 ),
               ),
             SliverPadding(
-              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
+              padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 0),
               sliver: SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,12 +92,12 @@ class _KurbaniPaginatedTabViewState extends State<KurbaniPaginatedTabView> {
             ),
             if (totalCount == 0)
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 96.h),
+                padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 96.h),
                 sliver: SliverToBoxAdapter(child: widget.emptyWidget),
               )
             else ...[
               SliverPadding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
                 sliver: SliverList.builder(
                   itemCount: shownCount,
                   itemBuilder: (context, index) => Padding(
@@ -107,7 +107,7 @@ class _KurbaniPaginatedTabViewState extends State<KurbaniPaginatedTabView> {
                 ),
               ),
               SliverPadding(
-                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 96.h),
+                padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 96.h),
                 sliver: SliverToBoxAdapter(
                   child: KurbaniPaginationFooter(
                     shownCount: shownCount,

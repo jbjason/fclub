@@ -70,7 +70,7 @@ class TourSummaryScreen extends StatelessWidget {
       backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(title: Text('settlement_summary'.tr())),
       body: ListView(
-        padding: EdgeInsets.all(16.w),
+        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
         children: [
           TourBalanceHero(
             balance: summary.balance,

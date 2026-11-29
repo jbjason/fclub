@@ -10,7 +10,9 @@ import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transa
 import 'package:fclub/feature/locker/presentation/widgets/participants/locker_participant_management_sheet.dart';
 import 'package:fclub/feature/locker/presentation/widgets/project_setup/locker_project_setup_panel.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class LockerScreen extends StatefulWidget {
@@ -32,11 +34,11 @@ class _LockerScreenState extends State<LockerScreen> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LockerProvider>();
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(
-          context,
-        ).colorScheme.surface.withValues(alpha: .92),
+        backgroundColor: colorScheme.surface.withValues(alpha: .92),
         title: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,31 +53,48 @@ class _LockerScreenState extends State<LockerScreen> {
               style: TextStyle(
                 color: MyColor.secondary,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8,
+                fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+                letterSpacing: 1.4,
               ),
             ),
           ],
         ),
         actions: [
           if (provider.canManageParticipants && provider.project != null)
-            IconButton.filledTonal(
-              tooltip: 'locker_manage_participants'.tr(),
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                isScrollControlled: true,
-                useSafeArea: true,
-                backgroundColor: Colors.transparent,
-                barrierColor: Colors.black.withValues(alpha: .58),
-                builder: (_) => const LockerParticipantManagementSheet(),
+            Padding(
+              padding: EdgeInsets.only(right: 12.w),
+              child: Semantics(
+                button: true,
+                label: 'locker_manage_participants'.tr(),
+                child: Tooltip(
+                  message: 'locker_manage_participants'.tr(),
+                  child: CupertinoButton(
+                    padding: EdgeInsets.all(8.r),
+                    minimumSize: Size(36.r, 36.r),
+                    color: MyColor.secondary.withValues(alpha: .14),
+                    borderRadius: BorderRadius.circular(12.r),
+                    onPressed: () => showModalBottomSheet<void>(
+                      context: context,
+                      isScrollControlled: true,
+                      useSafeArea: true,
+                      backgroundColor: Colors.transparent,
+                      barrierColor: Colors.black.withValues(alpha: .58),
+                      builder: (_) => const LockerParticipantManagementSheet(),
+                    ),
+                    child: Icon(
+                      Icons.group_add_rounded,
+                      size: 18.r,
+                      color: MyColor.secondary,
+                    ),
+                  ),
+                ),
               ),
-              icon: const Icon(Icons.group_add_rounded),
             ),
-          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
+        bottom: false,
         child: FeatureAmbientBackground(
           accent: MyColor.secondary,
           secondaryAccent: MyColor.primary,
@@ -85,16 +104,24 @@ class _LockerScreenState extends State<LockerScreen> {
       floatingActionButton:
           provider.project != null && provider.canAccessProject
           ? FloatingActionButton.extended(
+              shape: const StadiumBorder(),
               backgroundColor: MyColor.secondary,
               foregroundColor: MyColor.onSecondary,
               onPressed: () => Navigator.push<void>(
                 context,
-                MaterialPageRoute(
+                CupertinoPageRoute(
                   builder: (_) => const LockerAddTransactionScreen(),
                 ),
               ),
-              icon: const Icon(Icons.add_rounded),
-              label: Text('locker_add_transaction'.tr()),
+              icon: Icon(Icons.add_rounded, size: 18.r),
+              label: Text(
+                'locker_add_transaction'.tr(),
+                style: TextStyle(
+                  fontFamily: MyString.poppinsMedium,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             )
           : null,
     );
@@ -102,7 +129,7 @@ class _LockerScreenState extends State<LockerScreen> {
 
   Widget _body(LockerProvider provider) {
     if (provider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return Center(child: CupertinoActivityIndicator(radius: 13.r));
     }
     if (provider.loadError != null) {
       return LockerStatePanel(
@@ -121,43 +148,36 @@ class _LockerScreenState extends State<LockerScreen> {
         message: 'locker_access_required_message'.tr(),
       );
     }
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          child: LockerBalanceCard(
+
+    final pendingCount = provider.transactions
+        .where(
+          (transaction) => transaction.status == LockerTransactionStatus.pending,
+        )
+        .length;
+
+    return LockerTransactionList(
+      transactions: provider.transactions,
+      participants: provider.participants,
+      onRefresh: () => provider.initialize(force: true),
+      header: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LockerBalanceCard(
             currentCash: provider.currentCash,
             collected: provider.totalContributions,
             spent: provider.totalExpenses,
             participantCount: provider.participants.length,
-            pendingCount: provider.transactions
-                .where(
-                  (transaction) =>
-                      transaction.status == LockerTransactionStatus.pending,
-                )
-                .length,
+            pendingCount: pendingCount,
             isAdmin: provider.isAdmin,
           ),
-        ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-          child: _ActivityHeader(
+          SizedBox(height: 12.h),
+          _ActivityHeader(
             count: provider.transactions.length,
-            pendingCount: provider.transactions
-                .where(
-                  (transaction) =>
-                      transaction.status == LockerTransactionStatus.pending,
-                )
-                .length,
+            pendingCount: pendingCount,
           ),
-        ),
-        Expanded(
-          child: LockerTransactionList(
-            transactions: provider.transactions,
-            participants: provider.participants,
-          ),
-        ),
-      ],
+          SizedBox(height: 8.h),
+        ],
+      ),
     );
   }
 }
@@ -174,44 +194,47 @@ class _ActivityHeader extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 3,
-          height: 20,
+          width: 3.w,
+          height: 18.h,
           decoration: BoxDecoration(
             gradient: const LinearGradient(
               colors: [MyColor.secondary, MyColor.primary],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(4.r),
           ),
         ),
-        const SizedBox(width: 9),
-        Text(
-          'locker_recent_activity'.tr(),
-          style: TextStyle(
-            color: colors.onSurface,
-            fontFamily: MyString.poppinsBold,
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
+        SizedBox(width: 8.w),
+        Expanded(
+          child: Text(
+            'locker_recent_activity'.tr(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: colors.onSurface,
+              fontFamily: MyString.poppinsBold,
+              fontSize: 14.sp,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
-        const Spacer(),
         if (pendingCount > 0)
           Container(
-            margin: const EdgeInsets.only(right: 7),
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            margin: EdgeInsets.only(right: 7.w),
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
             decoration: BoxDecoration(
               color: MyColor.warning.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(20.r),
             ),
             child: Text(
               'locker_pending_count'.tr(
                 namedArgs: {'count': pendingCount.toString()},
               ),
-              style: const TextStyle(
+              style: TextStyle(
                 color: MyColor.warning,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 9,
+                fontSize: 8.5.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -221,7 +244,7 @@ class _ActivityHeader extends StatelessWidget {
           style: TextStyle(
             color: colors.onSurfaceVariant,
             fontFamily: MyString.rubikRegular,
-            fontSize: 10,
+            fontSize: 9.5.sp,
           ),
         ),
       ],

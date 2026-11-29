@@ -27,7 +27,7 @@ class KurbaniEventHero extends StatelessWidget {
     final balanceColor = summary.isDeficit ? colors.danger : colors.success;
 
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 8.h),
+      margin: EdgeInsets.fromLTRB(12.w, 6.h, 12.w, 8.h),
       padding: EdgeInsets.all(14.w),
       decoration: colors.heroDecoration(
         borderRadius: BorderRadius.circular(24.r),

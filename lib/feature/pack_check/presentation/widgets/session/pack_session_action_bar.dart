@@ -29,7 +29,7 @@ class PackSessionActionBar extends StatelessWidget {
     final glow = completed ? MyColor.success : MyColor.primary;
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 9, 16, 14),
+      padding: const EdgeInsets.fromLTRB(12, 9, 12, 14),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
         border: Border(

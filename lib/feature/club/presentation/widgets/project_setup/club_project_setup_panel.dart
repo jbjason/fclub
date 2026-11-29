@@ -58,7 +58,7 @@ class _ClubProjectSetupPanelState extends State<ClubProjectSetupPanel> {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: EdgeInsets.fromLTRB(20.w, 18.h, 20.w, 40.h),
+        padding: EdgeInsets.fromLTRB(12.w, 18.h, 12.w, 40.h),
         children: [
           const _ClubSetupHero(),
           SizedBox(height: 18.h),

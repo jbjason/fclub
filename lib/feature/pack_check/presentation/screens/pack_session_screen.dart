@@ -161,7 +161,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
                 : Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
                         child: PackSessionHero(
                           session: session,
                           isCheckMode: provider.isCheckMode,
@@ -170,7 +170,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 13, 16, 7),
+                        padding: const EdgeInsets.fromLTRB(12, 13, 12, 7),
                         child: PackInstructionCard(
                           isCheckMode: provider.isCheckMode,
                         ),

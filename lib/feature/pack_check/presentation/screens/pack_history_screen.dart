@@ -124,7 +124,7 @@ class PackHistoryScreen extends StatelessWidget {
       secondaryAccent: MyColor.secondary,
       child: Consumer<PackCheckProvider>(
         builder: (context, provider, child) => Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
           child: Column(
             children: [
               PackHistoryHero(

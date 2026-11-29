@@ -26,7 +26,7 @@ class ClubMonthPaymentList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SliverPadding(
-      padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
+      padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 8.h),
       sliver: SliverList(
         delegate: SliverChildBuilderDelegate((context, index) {
           final payment = payments[index];

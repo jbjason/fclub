@@ -154,7 +154,7 @@ class _ClubPaymentDetailsViewState extends State<ClubPaymentDetailsView> {
                   )
                 else ...[
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 8.h),
+                    padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 8.h),
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
                         return Padding(
@@ -165,7 +165,7 @@ class _ClubPaymentDetailsViewState extends State<ClubPaymentDetailsView> {
                     ),
                   ),
                   SliverPadding(
-                    padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 24.h),
+                    padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 24.h),
                     sliver: SliverToBoxAdapter(
                       child: ClubPaginationFooter(
                         shownCount: paged.length,

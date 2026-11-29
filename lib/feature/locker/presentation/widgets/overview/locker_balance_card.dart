@@ -31,7 +31,7 @@ class LockerBalanceCard extends StatelessWidget {
     final progress = collected <= 0
         ? 0.0
         : (spent / collected).clamp(0, 1.0).toDouble();
-    final radius = BorderRadius.circular(28.r);
+    final radius = BorderRadius.circular(22.r);
     final healthColor = isNegative ? colors.danger : colors.success;
     final healthLabel =
         (isNegative
@@ -47,9 +47,9 @@ class LockerBalanceCard extends StatelessWidget {
         boxShadow: [
           BoxShadow(
             color: colors.primary.withValues(alpha: colors.isDark ? .18 : .10),
-            blurRadius: 24,
+            blurRadius: 20,
             spreadRadius: -8,
-            offset: const Offset(0, 12),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -63,24 +63,24 @@ class LockerBalanceCard extends StatelessWidget {
               ),
             ),
             Positioned(
-              top: -54.r,
-              right: -36.r,
-              child: _GlowOrb(size: 170.r, color: colors.heroOrbSecondary),
+              top: -46.r,
+              right: -30.r,
+              child: _GlowOrb(size: 145.r, color: colors.heroOrbSecondary),
             ),
             Positioned(
-              left: -46.r,
-              bottom: -72.r,
-              child: _GlowOrb(size: 160.r, color: colors.heroOrbPrimary),
+              left: -40.r,
+              bottom: -62.r,
+              child: _GlowOrb(size: 135.r, color: colors.heroOrbPrimary),
             ),
             Positioned(
-              right: 18.w,
-              top: 54.h,
+              right: 14.w,
+              top: 44.h,
               child: Icon(
                 Icons.account_balance_wallet_rounded,
                 color: colors.primary.withValues(
                   alpha: colors.isDark ? .12 : .07,
                 ),
-                size: 86.r,
+                size: 72.r,
               ),
             ),
             Container(
@@ -88,7 +88,7 @@ class LockerBalanceCard extends StatelessWidget {
                 borderRadius: radius,
                 border: Border.all(color: colors.heroBorder),
               ),
-              padding: EdgeInsets.all(20.w),
+              padding: EdgeInsets.all(14.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -96,8 +96,8 @@ class LockerBalanceCard extends StatelessWidget {
                     children: [
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 5.h,
+                          horizontal: 9.w,
+                          vertical: 4.h,
                         ),
                         decoration: BoxDecoration(
                           color: colors.heroPillBackground,
@@ -115,13 +115,13 @@ class LockerBalanceCard extends StatelessWidget {
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            SizedBox(width: 6.w),
+                            SizedBox(width: 5.w),
                             Text(
                               healthLabel.toUpperCase(),
                               style: TextStyle(
                                 color: colorScheme.onSurface,
                                 fontFamily: MyString.rubikMedium,
-                                fontSize: 8.5.sp,
+                                fontSize: 8.sp,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: .8,
                               ),
@@ -135,38 +135,46 @@ class LockerBalanceCard extends StatelessWidget {
                             ? Icons.verified_user_rounded
                             : Icons.shield_outlined,
                         color: colorScheme.primary,
-                        size: 17.r,
+                        size: 15.r,
                       ),
-                      SizedBox(width: 5.w),
-                      Text(
-                        (isAdmin ? 'locker_admin_vault' : 'locker_member_vault')
-                            .tr(),
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                          fontFamily: MyString.rubikMedium,
-                          fontSize: 9.sp,
+                      SizedBox(width: 4.w),
+                      Flexible(
+                        child: Text(
+                          (isAdmin ? 'locker_admin_vault' : 'locker_member_vault')
+                              .tr(),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: colorScheme.onSurfaceVariant,
+                            fontFamily: MyString.rubikMedium,
+                            fontSize: 8.5.sp,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 18.h),
+                  SizedBox(height: 11.h),
                   Text(
                     'locker_current_cash'.tr(),
                     style: TextStyle(
                       color: colorScheme.onSurfaceVariant,
                       fontFamily: MyString.rubikRegular,
-                      fontSize: 11.sp,
+                      fontSize: 10.sp,
                     ),
                   ),
-                  SizedBox(height: 3.h),
-                  Text(
-                    CurrencyFormatter.format(currentCash),
-                    style: TextStyle(
-                      color: isNegative ? colors.danger : colorScheme.onSurface,
-                      fontFamily: MyString.poppinsBold,
-                      fontSize: 30.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -.7,
+                  SizedBox(height: 2.h),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      CurrencyFormatter.format(currentCash),
+                      style: TextStyle(
+                        color: isNegative ? colors.danger : colorScheme.onSurface,
+                        fontFamily: MyString.poppinsBold,
+                        fontSize: 25.sp,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -.6,
+                      ),
                     ),
                   ),
                   if (isNegative)
@@ -175,10 +183,10 @@ class LockerBalanceCard extends StatelessWidget {
                       style: TextStyle(
                         color: colors.danger,
                         fontFamily: MyString.rubikMedium,
-                        fontSize: 9.sp,
+                        fontSize: 8.5.sp,
                       ),
                     ),
-                  SizedBox(height: 17.h),
+                  SizedBox(height: 11.h),
                   Row(
                     children: [
                       Text(
@@ -188,7 +196,7 @@ class LockerBalanceCard extends StatelessWidget {
                         style: TextStyle(
                           color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikMedium,
-                          fontSize: 9.sp,
+                          fontSize: 8.5.sp,
                         ),
                       ),
                       const Spacer(),
@@ -207,19 +215,19 @@ class LockerBalanceCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  SizedBox(height: 7.h),
+                  SizedBox(height: 6.h),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12.r),
                     child: LinearProgressIndicator(
                       value: progress,
-                      minHeight: 7.h,
+                      minHeight: 6.h,
                       backgroundColor: colors.heroTrackBackground,
                       valueColor: AlwaysStoppedAnimation(
                         isNegative ? colors.danger : colors.primary,
                       ),
                     ),
                   ),
-                  SizedBox(height: 17.h),
+                  SizedBox(height: 12.h),
                   Row(
                     children: [
                       Expanded(
@@ -231,9 +239,9 @@ class LockerBalanceCard extends StatelessWidget {
                         ),
                       ),
                       Container(
-                        height: 34.h,
+                        height: 28.h,
                         width: 1,
-                        margin: EdgeInsets.symmetric(horizontal: 14.w),
+                        margin: EdgeInsets.symmetric(horizontal: 10.w),
                         color: colors.heroInnerBorder,
                       ),
                       Expanded(
@@ -295,16 +303,16 @@ class _BalanceMetric extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 31.r,
-          height: 31.r,
+          width: 28.r,
+          height: 28.r,
           decoration: BoxDecoration(
             color: color.withValues(alpha: .13),
-            borderRadius: BorderRadius.circular(10.r),
+            borderRadius: BorderRadius.circular(9.r),
             border: Border.all(color: color.withValues(alpha: .18)),
           ),
-          child: Icon(icon, size: 15.r, color: color),
+          child: Icon(icon, size: 14.r, color: color),
         ),
-        SizedBox(width: 8.w),
+        SizedBox(width: 7.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +324,7 @@ class _BalanceMetric extends StatelessWidget {
                 style: TextStyle(
                   color: color,
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 11.sp,
+                  fontSize: 10.5.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),

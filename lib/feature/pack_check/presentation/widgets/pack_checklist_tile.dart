@@ -31,7 +31,7 @@ class PackChecklistTile extends StatelessWidget {
       onTap: onToggle,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 220),
-        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.h),
+        margin: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
         padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 12.h),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14.r),

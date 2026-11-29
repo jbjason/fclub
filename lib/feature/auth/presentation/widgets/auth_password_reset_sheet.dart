@@ -52,7 +52,7 @@ class _AuthPasswordResetSheetState extends State<AuthPasswordResetSheet> {
       child: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(24, 14, 24, bottomInset + 24),
+          padding: EdgeInsets.fromLTRB(12, 14, 12, bottomInset + 24),
           child: Form(
             key: _formKey,
             child: Column(

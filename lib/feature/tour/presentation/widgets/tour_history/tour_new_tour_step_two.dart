@@ -38,7 +38,7 @@ class TourNewTourStepTwo extends StatelessWidget {
           constraints: BoxConstraints(maxHeight: 350.h),
           child: ListView.builder(
             shrinkWrap: true,
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            padding: EdgeInsets.symmetric(horizontal: 12.w),
             itemCount: members.length,
             itemBuilder: (_, index) {
               final member = members[index];
@@ -124,7 +124,7 @@ class TourNewTourStepTwo extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsets.fromLTRB(20.w, 12.h, 20.w, 24.h),
+          padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 24.h),
           child: SizedBox(
             width: double.infinity,
             child: FilledButton.icon(

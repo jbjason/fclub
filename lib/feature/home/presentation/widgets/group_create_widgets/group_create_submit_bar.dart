@@ -26,7 +26,7 @@ class GroupCreateSubmitBar extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Container(
-      padding: EdgeInsets.fromLTRB(20.w, 11.h, 20.w, 12.h),
+      padding: EdgeInsets.fromLTRB(12.w, 11.h, 12.w, 12.h),
       decoration: BoxDecoration(
         color: colorScheme.surface.withValues(alpha: isDark ? 0.96 : 0.94),
         border: Border(

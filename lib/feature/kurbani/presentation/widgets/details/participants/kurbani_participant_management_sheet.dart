@@ -77,7 +77,7 @@ class _KurbaniParticipantManagementSheetState
                 controller: scrollController,
                 keyboardDismissBehavior:
                     ScrollViewKeyboardDismissBehavior.onDrag,
-                padding: const EdgeInsets.fromLTRB(18, 17, 18, 32),
+                padding: const EdgeInsets.fromLTRB(12, 17, 12, 32),
                 children: [
                   KurbaniSectionHeader(
                     title: 'kurbani_current_participants'.tr(),

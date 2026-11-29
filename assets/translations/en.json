@@ -748,6 +748,7 @@
   "kurbani_error_unknown": "Something went wrong. Please try again.",
   "kurbani_error_event_missing": "This Kurbani event no longer exists.",
   "kurbani_showing_count": "Showing {shown} of {total}",
+  "locker_showing_count": "Showing {shown} of {total}",
 
   "club_payment_image_section": "PAYMENT PROOF (OPTIONAL)",
   "club_payment_image_hint": "Attach a receipt or screenshot so admin can verify.",
