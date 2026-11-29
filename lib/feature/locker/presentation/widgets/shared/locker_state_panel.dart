@@ -1,5 +1,6 @@
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/feature/locker/presentation/widgets/shared/locker_orbit_artwork.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -24,85 +25,92 @@ class LockerStatePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+    final accent = themeColors.isDark
+        ? themeColors.secondary
+        : themeColors.primary;
+
     final body = Padding(
       padding: EdgeInsets.symmetric(
         horizontal: 12.w,
-        vertical: compact ? 18.h : 24.h,
+        vertical: compact ? 20.h : 28.h,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: (compact ? 52 : 60).r,
-            height: (compact ? 52 : 60).r,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              gradient: LinearGradient(
-                colors: [
-                  MyColor.secondary.withValues(alpha: .2),
-                  MyColor.primary.withValues(alpha: .08),
-                ],
-              ),
-              border: Border.all(
-                color: MyColor.secondary.withValues(alpha: .16),
-              ),
-            ),
-            child: Icon(
-              icon,
-              size: (compact ? 24 : 28).r,
-              color: MyColor.secondary,
-            ),
+          LockerOrbitArtwork(
+            icon: icon,
+            accent: accent,
+            size: compact ? 74 : 88,
           ),
-          SizedBox(height: (compact ? 12 : 14).h),
+          SizedBox(height: (compact ? 12 : 16).h),
           Text(
             title,
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: colors.onSurface,
+              color: colorScheme.onSurface,
               fontFamily: MyString.poppinsBold,
-              fontSize: (compact ? 15 : 16).sp,
+              fontSize: (compact ? 15 : 17).sp,
               fontWeight: FontWeight.w700,
+              letterSpacing: -0.2,
             ),
           ),
           SizedBox(height: 6.h),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: colors.onSurfaceVariant,
-              fontFamily: MyString.rubikRegular,
-              fontSize: 11.sp,
-              height: 1.4,
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 280.w),
+            child: Text(
+              message,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: colorScheme.onSurfaceVariant,
+                fontFamily: MyString.rubikRegular,
+                fontSize: 11.5.sp,
+                height: 1.45,
+              ),
             ),
           ),
           if (onAction != null && actionLabel != null) ...[
-            SizedBox(height: 14.h),
-            CupertinoButton(
-              padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 9.h),
-              minimumSize: Size(0, 36.h),
-              color: MyColor.secondary.withValues(alpha: .14),
-              borderRadius: BorderRadius.circular(20.r),
-              onPressed: onAction,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    CupertinoIcons.refresh,
-                    size: 15.r,
-                    color: MyColor.secondary,
-                  ),
-                  SizedBox(width: 6.w),
-                  Text(
-                    actionLabel!,
-                    style: TextStyle(
-                      fontFamily: MyString.poppinsMedium,
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w600,
-                      color: MyColor.secondary,
+            SizedBox(height: 18.h),
+            Container(
+              decoration: BoxDecoration(
+                gradient: themeColors.actionGradient,
+                borderRadius: BorderRadius.circular(24.r),
+                boxShadow: [
+                  BoxShadow(
+                    color: themeColors.primary.withValues(
+                      alpha: themeColors.isDark ? 0.34 : 0.22,
                     ),
+                    blurRadius: 14,
+                    offset: const Offset(0, 6),
                   ),
                 ],
+              ),
+              child: CupertinoButton(
+                padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
+                minimumSize: Size(0, 38.h),
+                borderRadius: BorderRadius.circular(24.r),
+                onPressed: onAction,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      CupertinoIcons.refresh,
+                      size: 15.r,
+                      color: colorScheme.onPrimary,
+                    ),
+                    SizedBox(width: 6.w),
+                    Text(
+                      actionLabel!,
+                      style: TextStyle(
+                        fontFamily: MyString.poppinsMedium,
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w600,
+                        color: colorScheme.onPrimary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

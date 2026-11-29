@@ -1,10 +1,11 @@
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Reusable Locker-feature card chrome mirroring the Home dashboard's glass
-/// card language: a subtle accent gradient bleeding from the top-left, a
-/// thin accent border on a [ColorScheme.surfaceContainerLowest] base, and
-/// an ink ripple for tappable cards.
+/// Refined Locker card surface inspired by quran_for_all's layered card style:
+/// crisp white or midnight card fill, restrained top-left accent wash, hairline
+/// outline border, and soft two-layer elevation shadows.
 class LockerCardShell extends StatelessWidget {
   const LockerCardShell({
     super.key,
@@ -26,33 +27,60 @@ class LockerCardShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final radius = borderRadius ?? BorderRadius.circular(16.r);
+    final isDark = context.appColors.isDark;
+    final radius = borderRadius ?? BorderRadius.circular(18.r);
+    final baseSurface = isDark
+        ? MyColor.darkSurfaceContainerHigh
+        : colorScheme.surfaceContainerLowest;
+    final tintedStart = Color.lerp(baseSurface, accent, isDark ? 0.11 : 0.055)!;
 
-    final card = Material(
-      color: colorScheme.surfaceContainerLowest,
-      borderRadius: radius,
-      child: InkWell(
-        onTap: onTap,
+    final card = Container(
+      decoration: BoxDecoration(
         borderRadius: radius,
-        child: Container(
-          padding: padding ?? EdgeInsets.all(12.w),
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            gradient: LinearGradient(
-              colors: [
-                accent.withValues(alpha: isDark ? 0.14 : 0.06),
-                Colors.transparent,
+        boxShadow: isDark
+            ? [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.24),
+                  blurRadius: 14,
+                  offset: const Offset(0, 5),
+                ),
+              ]
+            : [
+                BoxShadow(
+                  color: colorScheme.shadow.withValues(alpha: 0.055),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+                BoxShadow(
+                  color: colorScheme.shadow.withValues(alpha: 0.025),
+                  blurRadius: 28,
+                  offset: const Offset(0, 10),
+                ),
               ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+      ),
+      child: Material(
+        color: baseSurface,
+        borderRadius: radius,
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Container(
+            padding: padding ?? EdgeInsets.all(13.w),
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              gradient: LinearGradient(
+                colors: [tintedStart, baseSurface],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              border: Border.all(
+                color: accent.withValues(alpha: isDark ? 0.24 : 0.16),
+                width: 0.9,
+              ),
             ),
-            border: Border.all(
-              color: accent.withValues(alpha: isDark ? 0.32 : 0.20),
-              width: 1,
-            ),
+            child: child,
           ),
-          child: child,
         ),
       ),
     );
@@ -61,13 +89,13 @@ class LockerCardShell extends StatelessWidget {
   }
 }
 
-/// Accent-tinted square icon container matching Home's stat-card icon style.
+/// Restrained icon medallion matching quran_for_all's subtle tinted badges.
 class LockerCardIcon extends StatelessWidget {
   const LockerCardIcon({
     super.key,
     required this.icon,
     required this.accent,
-    this.size = 44,
+    this.size = 42,
   });
 
   final IconData icon;
@@ -76,22 +104,19 @@ class LockerCardIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = context.appColors.isDark;
     return Container(
       width: size.r,
       height: size.r,
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [
-            accent.withValues(alpha: 0.28),
-            accent.withValues(alpha: 0.10),
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+        color: accent.withValues(alpha: isDark ? 0.16 : 0.11),
+        borderRadius: BorderRadius.circular((size * 0.34).r),
+        border: Border.all(
+          color: accent.withValues(alpha: isDark ? 0.28 : 0.22),
+          width: 0.9,
         ),
-        borderRadius: BorderRadius.circular((size * 0.32).r),
-        border: Border.all(color: accent.withValues(alpha: 0.30), width: 1),
       ),
-      child: Icon(icon, color: accent, size: (size * 0.45).r),
+      child: Icon(icon, color: accent, size: (size * 0.46).r),
     );
   }
 }

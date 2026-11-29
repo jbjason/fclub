@@ -5,6 +5,7 @@ import 'package:fclub/feature/locker/data/models/locker_project.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:fclub/feature/locker/presentation/screens/locker_screen.dart';
+import 'package:fclub/feature/locker/presentation/widgets/overview/locker_activity_filter_bar.dart';
 import 'package:fclub/feature/locker/presentation/widgets/overview/locker_balance_card.dart';
 import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transaction_list.dart';
 import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transaction_tile.dart';
@@ -219,6 +220,79 @@ void main() {
 
       expect(find.byType(LockerTransactionList), findsOneWidget);
       expect(find.byType(LockerStatePanel), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'LockerActivityFilterBar filters contributions, expenses, and pending cleanly',
+    (tester) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      final fakeProvider = _FakeLockerProvider(
+        project: const LockerProject(
+          id: 'locker',
+          name: 'Treasury Club',
+          adminId: 'u1',
+        ),
+        participants: sampleParticipants(),
+        transactions: [
+          LockerTransaction(
+            id: 'tx-c1',
+            type: LockerTransactionType.contribution,
+            amount: 1500,
+            userId: 'u1',
+            note: 'Deposit Note',
+            status: LockerTransactionStatus.approved,
+            submittedAt: DateTime(2026, 8, 12),
+            submittedBy: 'u1',
+          ),
+          LockerTransaction(
+            id: 'tx-e1',
+            type: LockerTransactionType.expense,
+            amount: 450,
+            userId: 'u2',
+            note: 'Expense Note',
+            status: LockerTransactionStatus.pending,
+            submittedAt: DateTime(2026, 8, 13),
+            submittedBy: 'u2',
+          ),
+        ],
+        isAdmin: true,
+        canAccessProject: true,
+        canManageParticipants: true,
+      );
+
+      await _pumpLockerTest(
+        tester,
+        provider: fakeProvider,
+        useDark: false,
+        readyFinder: find.byType(LockerActivityFilterBar),
+      );
+
+      expect(find.byType(LockerTransactionTile), findsNWidgets(2));
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(LockerActivityFilterBar),
+          matching: find.text('Contribution'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Deposit Note'), findsOneWidget);
+      expect(find.text('Expense Note'), findsNothing);
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(LockerActivityFilterBar),
+          matching: find.text('Pending'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Expense Note'), findsOneWidget);
+      expect(find.text('Deposit Note'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

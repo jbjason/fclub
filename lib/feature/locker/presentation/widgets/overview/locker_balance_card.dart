@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
+import 'package:fclub/feature/locker/presentation/widgets/shared/locker_gradient_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -25,321 +26,337 @@ class LockerBalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final colors = context.appColors;
     final isNegative = currentCash < 0;
     final progress = collected <= 0
         ? 0.0
         : (spent / collected).clamp(0, 1.0).toDouble();
-    final radius = BorderRadius.circular(22.r);
-    final healthColor = isNegative ? colors.danger : colors.success;
+
+    final healthColor = isNegative
+        ? const Color(0xFFFB7185)
+        : progress >= 0.8
+        ? const Color(0xFFFBBF24)
+        : const Color(0xFF34D399);
     final healthLabel =
         (isNegative
                 ? 'locker_health_overdrawn'
-                : progress >= .8
+                : progress >= 0.8
                 ? 'locker_health_low'
                 : 'locker_health_healthy')
             .tr();
 
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: radius,
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withValues(alpha: colors.isDark ? .18 : .10),
-            blurRadius: 20,
-            spreadRadius: -8,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: radius,
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(gradient: colors.heroGradient),
-              ),
-            ),
-            Positioned(
-              top: -46.r,
-              right: -30.r,
-              child: _GlowOrb(size: 145.r, color: colors.heroOrbSecondary),
-            ),
-            Positioned(
-              left: -40.r,
-              bottom: -62.r,
-              child: _GlowOrb(size: 135.r, color: colors.heroOrbPrimary),
-            ),
-            Positioned(
-              right: 14.w,
-              top: 44.h,
-              child: Icon(
-                Icons.account_balance_wallet_rounded,
-                color: colors.primary.withValues(
-                  alpha: colors.isDark ? .12 : .07,
-                ),
-                size: 72.r,
-              ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: radius,
-                border: Border.all(color: colors.heroBorder),
-              ),
-              padding: EdgeInsets.all(14.w),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 9.w,
-                          vertical: 4.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: colors.heroPillBackground,
-                          borderRadius: BorderRadius.circular(30.r),
-                          border: Border.all(color: colors.heroPillBorder),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Container(
-                              width: 6.r,
-                              height: 6.r,
-                              decoration: BoxDecoration(
-                                color: healthColor,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                            SizedBox(width: 5.w),
-                            Text(
-                              healthLabel.toUpperCase(),
-                              style: TextStyle(
-                                color: colorScheme.onSurface,
-                                fontFamily: MyString.rubikMedium,
-                                fontSize: 8.sp,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: .8,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                      Icon(
-                        isAdmin
-                            ? Icons.verified_user_rounded
-                            : Icons.shield_outlined,
-                        color: colorScheme.primary,
-                        size: 15.r,
-                      ),
-                      SizedBox(width: 4.w),
-                      Flexible(
-                        child: Text(
-                          (isAdmin ? 'locker_admin_vault' : 'locker_member_vault')
-                              .tr(),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: colorScheme.onSurfaceVariant,
-                            fontFamily: MyString.rubikMedium,
-                            fontSize: 8.5.sp,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 11.h),
-                  Text(
-                    'locker_current_cash'.tr(),
-                    style: TextStyle(
-                      color: colorScheme.onSurfaceVariant,
-                      fontFamily: MyString.rubikRegular,
-                      fontSize: 10.sp,
-                    ),
-                  ),
-                  SizedBox(height: 2.h),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      CurrencyFormatter.format(currentCash),
-                      style: TextStyle(
-                        color: isNegative ? colors.danger : colorScheme.onSurface,
-                        fontFamily: MyString.poppinsBold,
-                        fontSize: 25.sp,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -.6,
-                      ),
-                    ),
-                  ),
-                  if (isNegative)
-                    Text(
-                      'locker_exceeded'.tr(),
-                      style: TextStyle(
-                        color: colors.danger,
-                        fontFamily: MyString.rubikMedium,
-                        fontSize: 8.5.sp,
-                      ),
-                    ),
-                  SizedBox(height: 11.h),
-                  Row(
-                    children: [
-                      Text(
-                        'locker_used_percent'.tr(
-                          namedArgs: {'percent': '${(progress * 100).round()}'},
-                        ),
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                          fontFamily: MyString.rubikMedium,
-                          fontSize: 8.5.sp,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        'locker_vault_summary'.tr(
-                          namedArgs: {
-                            'members': '$participantCount',
-                            'pending': '$pendingCount',
-                          },
-                        ),
-                        style: TextStyle(
-                          color: colorScheme.onSurfaceVariant,
-                          fontFamily: MyString.rubikRegular,
-                          fontSize: 8.5.sp,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: 6.h),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12.r),
-                    child: LinearProgressIndicator(
-                      value: progress,
-                      minHeight: 6.h,
-                      backgroundColor: colors.heroTrackBackground,
-                      valueColor: AlwaysStoppedAnimation(
-                        isNegative ? colors.danger : colors.primary,
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 12.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _BalanceMetric(
-                          icon: Icons.south_west_rounded,
-                          label: 'collected'.tr(),
-                          amount: collected,
-                          color: colors.success,
-                        ),
-                      ),
-                      Container(
-                        height: 28.h,
-                        width: 1,
-                        margin: EdgeInsets.symmetric(horizontal: 10.w),
-                        color: colors.heroInnerBorder,
-                      ),
-                      Expanded(
-                        child: _BalanceMetric(
-                          icon: Icons.north_east_rounded,
-                          label: 'spent'.tr(),
-                          amount: spent,
-                          color: colors.danger,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _GlowOrb extends StatelessWidget {
-  const _GlowOrb({required this.size, required this.color});
-
-  final double size;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
-      ),
-    );
-  }
-}
-
-class _BalanceMetric extends StatelessWidget {
-  const _BalanceMetric({
-    required this.icon,
-    required this.label,
-    required this.amount,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final double amount;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
-    return Row(
-      children: [
-        Container(
-          width: 28.r,
-          height: 28.r,
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: .13),
-            borderRadius: BorderRadius.circular(9.r),
-            border: Border.all(color: color.withValues(alpha: .18)),
-          ),
-          child: Icon(icon, size: 14.r, color: color),
-        ),
-        SizedBox(width: 7.w),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+    return LockerGradientBanner(
+      gradient: isNegative
+          ? const LinearGradient(
+              colors: [Color(0xFF281022), Color(0xFF4C152B), Color(0xFF881337)],
+              stops: [0.0, 0.55, 1.0],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            )
+          : LockerGradientBanner.defaultHeroGradient(colors),
+      padding: EdgeInsets.all(16.w),
+      borderRadius: 24.r,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                CurrencyFormatter.format(amount),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: color,
-                  fontFamily: MyString.poppinsBold,
-                  fontSize: 10.5.sp,
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: _FrostedHeroPill(
+                  leading: Container(
+                    width: 7.r,
+                    height: 7.r,
+                    decoration: BoxDecoration(
+                      color: healthColor,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: healthColor.withValues(alpha: 0.75),
+                          blurRadius: 6,
+                        ),
+                      ],
+                    ),
+                  ),
+                  label: healthLabel.toUpperCase(),
                 ),
               ),
-              Text(
-                label,
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontFamily: MyString.rubikRegular,
-                  fontSize: 8.5.sp,
+              SizedBox(width: 8.w),
+              Flexible(
+                child: _FrostedHeroPill(
+                  leading: Icon(
+                    isAdmin
+                        ? Icons.verified_user_rounded
+                        : Icons.shield_outlined,
+                    color: colors.isDark
+                        ? colors.secondary
+                        : const Color(0xFFE5C46F),
+                    size: 13.r,
+                  ),
+                  label: (isAdmin
+                          ? 'locker_admin_vault'
+                          : 'locker_member_vault')
+                      .tr(),
                 ),
               ),
             ],
           ),
-        ),
-      ],
+          SizedBox(height: 16.h),
+          Text(
+            'locker_current_cash'.tr().toUpperCase(),
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.72),
+              fontFamily: MyString.rubikMedium,
+              fontSize: 9.sp,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 1.2,
+            ),
+          ),
+          SizedBox(height: 3.h),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: Text(
+              CurrencyFormatter.format(currentCash),
+              style: TextStyle(
+                color: isNegative ? const Color(0xFFFDA4AF) : Colors.white,
+                fontFamily: MyString.poppinsBold,
+                fontSize: 28.sp,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.7,
+                height: 1.08,
+              ),
+            ),
+          ),
+          if (isNegative) ...[
+            SizedBox(height: 3.h),
+            Text(
+              'locker_exceeded'.tr(),
+              style: TextStyle(
+                color: const Color(0xFFFECDD3),
+                fontFamily: MyString.rubikMedium,
+                fontSize: 9.sp,
+              ),
+            ),
+          ],
+          SizedBox(height: 14.h),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Flexible(
+                child: Text(
+                  'locker_used_percent'.tr(
+                    namedArgs: {'percent': '${(progress * 100).round()}'},
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.84),
+                    fontFamily: MyString.rubikMedium,
+                    fontSize: 9.sp,
+                  ),
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Flexible(
+                child: Text(
+                  'locker_vault_summary'.tr(
+                    namedArgs: {
+                      'members': '$participantCount',
+                      'pending': '$pendingCount',
+                    },
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.72),
+                    fontFamily: MyString.rubikRegular,
+                    fontSize: 9.sp,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 6.h),
+          _HeroProgressBar(progress: progress, isNegative: isNegative),
+          SizedBox(height: 14.h),
+          Row(
+            children: [
+              Expanded(
+                child: _GlassMetricCard(
+                  icon: Icons.south_west_rounded,
+                  iconColor: const Color(0xFF34D399),
+                  label: 'collected'.tr(),
+                  amount: collected,
+                ),
+              ),
+              SizedBox(width: 9.w),
+              Expanded(
+                child: _GlassMetricCard(
+                  icon: Icons.north_east_rounded,
+                  iconColor: const Color(0xFFFB7185),
+                  label: 'spent'.tr(),
+                  amount: spent,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FrostedHeroPill extends StatelessWidget {
+  const _FrostedHeroPill({required this.leading, required this.label});
+
+  final Widget leading;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.5.h),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          leading,
+          SizedBox(width: 5.w),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: MyString.rubikMedium,
+                fontSize: 8.2.sp,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 0.5,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroProgressBar extends StatelessWidget {
+  const _HeroProgressBar({required this.progress, required this.isNegative});
+
+  final double progress;
+  final bool isNegative;
+
+  @override
+  Widget build(BuildContext context) {
+    final gradient = LinearGradient(
+      colors: isNegative
+          ? const [Color(0xFFFB7185), Color(0xFFFDA4AF)]
+          : const [Color(0xFF34D399), Color(0xFFE5C46F)],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final fillWidth = progress <= 0
+            ? 0.0
+            : (constraints.maxWidth * progress).clamp(
+                8.0,
+                constraints.maxWidth,
+              );
+        return Container(
+          height: 6.h,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          alignment: AlignmentDirectional.centerStart,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic,
+            width: fillWidth,
+            height: 6.h,
+            decoration: BoxDecoration(
+              gradient: gradient,
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _GlassMetricCard extends StatelessWidget {
+  const _GlassMetricCard({
+    required this.icon,
+    required this.iconColor,
+    required this.label,
+    required this.amount,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+  final double amount;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.11),
+        borderRadius: BorderRadius.circular(15.r),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 30.r,
+            height: 30.r,
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.22),
+              shape: BoxShape.circle,
+              border: Border.all(color: iconColor.withValues(alpha: 0.45)),
+            ),
+            child: Icon(icon, size: 15.r, color: iconColor),
+          ),
+          SizedBox(width: 8.w),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  CurrencyFormatter.format(amount),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontFamily: MyString.poppinsBold,
+                    fontSize: 11.5.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.72),
+                    fontFamily: MyString.rubikRegular,
+                    fontSize: 8.5.sp,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

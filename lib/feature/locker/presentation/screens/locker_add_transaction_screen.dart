@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
@@ -14,12 +14,16 @@ class LockerAddTransactionScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LockerProvider>();
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+    final accent = themeColors.isDark
+        ? themeColors.secondary
+        : themeColors.primary;
+
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: colorScheme.surface,
       appBar: AppBar(
-        backgroundColor: Theme.of(
-          context,
-        ).colorScheme.surface.withValues(alpha: .92),
+        backgroundColor: colorScheme.surface.withValues(alpha: 0.90),
         title: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -28,20 +32,27 @@ class LockerAddTransactionScreen extends StatelessWidget {
             Text(
               'locker_ledger_kicker'.tr(),
               style: TextStyle(
-                color: MyColor.secondary,
+                color: accent,
                 fontFamily: MyString.rubikMedium,
                 fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.4,
+                letterSpacing: 1.3,
               ),
             ),
           ],
         ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(
+            height: 1,
+            color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+          ),
+        ),
       ),
       body: SafeArea(
         child: FeatureAmbientBackground(
-          accent: MyColor.secondary,
-          secondaryAccent: MyColor.primary,
+          accent: themeColors.secondary,
+          secondaryAccent: themeColors.primary,
           child: LockerTransactionForm(
             participants: provider.participants,
             currentParticipant: provider.currentParticipant,

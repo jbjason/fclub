@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
+import 'package:fclub/feature/locker/presentation/widgets/overview/locker_activity_filter_bar.dart';
 import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transaction_tile.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_pagination_footer.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
@@ -33,6 +34,7 @@ class LockerTransactionList extends StatefulWidget {
 
 class _LockerTransactionListState extends State<LockerTransactionList> {
   late int _visibleCount;
+  LockerTransactionFilter _filter = LockerTransactionFilter.all;
 
   @override
   void initState() {
@@ -49,19 +51,40 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
     }
   }
 
-  void _loadMore() {
-    if (_visibleCount >= widget.transactions.length) return;
+  List<LockerTransaction> get _filteredTransactions {
+    return switch (_filter) {
+      LockerTransactionFilter.all => widget.transactions,
+      LockerTransactionFilter.contribution => widget.transactions
+          .where((item) => item.type == LockerTransactionType.contribution)
+          .toList(growable: false),
+      LockerTransactionFilter.expense => widget.transactions
+          .where((item) => item.type == LockerTransactionType.expense)
+          .toList(growable: false),
+      LockerTransactionFilter.pending => widget.transactions
+          .where((item) => item.status == LockerTransactionStatus.pending)
+          .toList(growable: false),
+    };
+  }
+
+  void _selectFilter(LockerTransactionFilter next) {
+    if (next == _filter) return;
     setState(() {
-      _visibleCount = math.min(
-        _visibleCount + widget.pageSize,
-        widget.transactions.length,
-      );
+      _filter = next;
+      _visibleCount = widget.pageSize;
+    });
+  }
+
+  void _loadMore() {
+    final total = _filteredTransactions.length;
+    if (_visibleCount >= total) return;
+    setState(() {
+      _visibleCount = math.min(_visibleCount + widget.pageSize, total);
     });
   }
 
   bool _onScrollNotification(ScrollNotification notification) {
-    if (notification.metrics.extentAfter <= 32 &&
-        _visibleCount < widget.transactions.length) {
+    final total = _filteredTransactions.length;
+    if (notification.metrics.extentAfter <= 32 && _visibleCount < total) {
       _loadMore();
     }
     return false;
@@ -77,7 +100,11 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<LockerProvider>();
-    final total = widget.transactions.length;
+    final pendingCount = widget.transactions
+        .where((item) => item.status == LockerTransactionStatus.pending)
+        .length;
+    final filtered = _filteredTransactions;
+    final total = filtered.length;
     final visibleCount = math.min(_visibleCount, total);
 
     final scrollView = NotificationListener<ScrollNotification>(
@@ -93,7 +120,18 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
               padding: EdgeInsets.fromLTRB(12.w, 10.h, 12.w, 0),
               sliver: SliverToBoxAdapter(child: widget.header),
             ),
-          if (widget.transactions.isEmpty)
+          if (widget.transactions.isNotEmpty)
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(12.w, 2.h, 12.w, 10.h),
+              sliver: SliverToBoxAdapter(
+                child: LockerActivityFilterBar(
+                  selected: _filter,
+                  pendingCount: pendingCount,
+                  onChanged: _selectFilter,
+                ),
+              ),
+            ),
+          if (filtered.isEmpty)
             SliverPadding(
               padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 96.h),
               sliver: SliverToBoxAdapter(
@@ -111,7 +149,7 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
               sliver: SliverList.builder(
                 itemCount: visibleCount,
                 itemBuilder: (context, index) {
-                  final transaction = widget.transactions[index];
+                  final transaction = filtered[index];
                   return LockerTransactionTile(
                     transaction: transaction,
                     participant: _findParticipant(transaction.userId),

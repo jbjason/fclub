@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
-import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
+import 'package:fclub/feature/locker/presentation/widgets/locker_card_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,73 +27,71 @@ class LockerParticipantTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      margin: EdgeInsets.only(bottom: 8.h),
-      decoration: BoxDecoration(
-        color: colors.surfaceContainerLowest.withValues(alpha: .88),
+    final themeColors = context.appColors;
+    final accent = isAdmin ? themeColors.secondary : themeColors.primary;
+
+    return Padding(
+      padding: EdgeInsets.only(bottom: 8.h),
+      child: LockerCardShell(
+        accent: accent,
         borderRadius: BorderRadius.circular(17.r),
-        border: Border.all(
-          color: isAdmin
-              ? MyColor.secondary.withValues(alpha: .34)
-              : colors.outlineVariant.withValues(alpha: .42),
-        ),
-        gradient: LinearGradient(
-          colors: [
-            (isAdmin ? MyColor.secondary : MyColor.primary).withValues(
-              alpha: .055,
-            ),
-            Colors.transparent,
-          ],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-      ),
-      child: ListTile(
-        contentPadding: EdgeInsets.fromLTRB(10.w, 4.h, 5.w, 4.h),
-        leading: LockerParticipantAvatar(participant: participant),
-        title: Text(
-          participant.username,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: colors.onSurface,
-            fontFamily: MyString.poppinsMedium,
-            fontSize: 12.sp,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        subtitle: Text(
-          participant.email,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            color: colors.onSurfaceVariant,
-            fontFamily: MyString.rubikRegular,
-            fontSize: 9.sp,
-          ),
-        ),
-        trailing: isAdmin
-            ? Container(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  color: MyColor.secondary.withValues(alpha: .11),
-                  borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: MyColor.secondary.withValues(alpha: .18),
+        padding: EdgeInsets.fromLTRB(11.w, 8.h, 6.w, 8.h),
+        child: Row(
+          children: [
+            LockerParticipantAvatar(participant: participant),
+            SizedBox(width: 11.w),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    participant.username,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.onSurface,
+                      fontFamily: MyString.poppinsMedium,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
+                  Text(
+                    participant.email,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: colors.onSurfaceVariant,
+                      fontFamily: MyString.rubikRegular,
+                      fontSize: 9.sp,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (isAdmin)
+              Container(
+                margin: EdgeInsets.only(right: 4.w),
+                padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  color: accent.withValues(
+                    alpha: themeColors.isDark ? 0.16 : 0.10,
+                  ),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(color: accent.withValues(alpha: 0.25)),
                 ),
                 child: Text(
                   'locker_admin_badge'.tr(),
                   style: TextStyle(
-                    color: MyColor.secondary,
+                    color: accent,
                     fontFamily: MyString.poppinsBold,
                     fontSize: 7.5.sp,
                     fontWeight: FontWeight.w700,
-                    letterSpacing: .4,
+                    letterSpacing: 0.4,
                   ),
                 ),
               )
-            : PopupMenuButton<_ParticipantAction>(
+            else
+              PopupMenuButton<_ParticipantAction>(
                 enabled: canManage,
                 tooltip: 'locker_participant_actions'.tr(),
                 icon: const Icon(Icons.more_horiz_rounded),
@@ -111,9 +109,9 @@ class LockerParticipantTile extends StatelessWidget {
                       value: _ParticipantAction.transfer,
                       child: Row(
                         children: [
-                          const Icon(
+                          Icon(
                             Icons.admin_panel_settings_rounded,
-                            color: MyColor.secondary,
+                            color: themeColors.secondary,
                           ),
                           SizedBox(width: 10.w),
                           Expanded(
@@ -126,15 +124,15 @@ class LockerParticipantTile extends StatelessWidget {
                     value: _ParticipantAction.remove,
                     child: Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.person_remove_alt_1_rounded,
-                          color: MyColor.error,
+                          color: themeColors.danger,
                         ),
                         SizedBox(width: 10.w),
                         Expanded(
                           child: Text(
                             'locker_remove_participant'.tr(),
-                            style: const TextStyle(color: MyColor.error),
+                            style: TextStyle(color: themeColors.danger),
                           ),
                         ),
                       ],
@@ -142,6 +140,8 @@ class LockerParticipantTile extends StatelessWidget {
                   ),
                 ],
               ),
+          ],
+        ),
       ),
     );
   }

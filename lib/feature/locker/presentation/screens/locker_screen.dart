@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
@@ -9,6 +9,7 @@ import 'package:fclub/feature/locker/presentation/widgets/overview/locker_balanc
 import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transaction_list.dart';
 import 'package:fclub/feature/locker/presentation/widgets/participants/locker_participant_management_sheet.dart';
 import 'package:fclub/feature/locker/presentation/widgets/project_setup/locker_project_setup_panel.dart';
+import 'package:fclub/feature/locker/presentation/widgets/shared/locker_section_title.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -35,10 +36,14 @@ class _LockerScreenState extends State<LockerScreen> {
   Widget build(BuildContext context) {
     final provider = context.watch<LockerProvider>();
     final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+    final headerAccent = themeColors.isDark
+        ? themeColors.secondary
+        : themeColors.primary;
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: colorScheme.surface.withValues(alpha: .92),
+        backgroundColor: colorScheme.surface.withValues(alpha: 0.90),
         title: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,14 +56,21 @@ class _LockerScreenState extends State<LockerScreen> {
             Text(
               'locker_page_kicker'.tr(),
               style: TextStyle(
-                color: MyColor.secondary,
+                color: headerAccent,
                 fontFamily: MyString.rubikMedium,
                 fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.4,
+                letterSpacing: 1.3,
               ),
             ),
           ],
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(
+            height: 1,
+            color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+          ),
         ),
         actions: [
           if (provider.canManageParticipants && provider.project != null)
@@ -72,20 +84,22 @@ class _LockerScreenState extends State<LockerScreen> {
                   child: CupertinoButton(
                     padding: EdgeInsets.all(8.r),
                     minimumSize: Size(36.r, 36.r),
-                    color: MyColor.secondary.withValues(alpha: .14),
+                    color: headerAccent.withValues(
+                      alpha: themeColors.isDark ? 0.16 : 0.10,
+                    ),
                     borderRadius: BorderRadius.circular(12.r),
                     onPressed: () => showModalBottomSheet<void>(
                       context: context,
                       isScrollControlled: true,
                       useSafeArea: true,
                       backgroundColor: Colors.transparent,
-                      barrierColor: Colors.black.withValues(alpha: .58),
+                      barrierColor: Colors.black.withValues(alpha: 0.56),
                       builder: (_) => const LockerParticipantManagementSheet(),
                     ),
                     child: Icon(
                       Icons.group_add_rounded,
                       size: 18.r,
-                      color: MyColor.secondary,
+                      color: headerAccent,
                     ),
                   ),
                 ),
@@ -96,30 +110,49 @@ class _LockerScreenState extends State<LockerScreen> {
       body: SafeArea(
         bottom: false,
         child: FeatureAmbientBackground(
-          accent: MyColor.secondary,
-          secondaryAccent: MyColor.primary,
+          accent: themeColors.secondary,
+          secondaryAccent: themeColors.primary,
           child: _body(provider),
         ),
       ),
       floatingActionButton:
           provider.project != null && provider.canAccessProject
-          ? FloatingActionButton.extended(
-              shape: const StadiumBorder(),
-              backgroundColor: MyColor.secondary,
-              foregroundColor: MyColor.onSecondary,
-              onPressed: () => Navigator.push<void>(
-                context,
-                CupertinoPageRoute(
-                  builder: (_) => const LockerAddTransactionScreen(),
-                ),
+          ? Container(
+              decoration: BoxDecoration(
+                gradient: themeColors.actionGradient,
+                borderRadius: BorderRadius.circular(999),
+                boxShadow: [
+                  BoxShadow(
+                    color: themeColors.primary.withValues(
+                      alpha: themeColors.isDark ? 0.36 : 0.24,
+                    ),
+                    blurRadius: 18,
+                    offset: const Offset(0, 8),
+                  ),
+                ],
               ),
-              icon: Icon(Icons.add_rounded, size: 18.r),
-              label: Text(
-                'locker_add_transaction'.tr(),
-                style: TextStyle(
-                  fontFamily: MyString.poppinsMedium,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.w600,
+              child: FloatingActionButton.extended(
+                elevation: 0,
+                focusElevation: 0,
+                hoverElevation: 0,
+                highlightElevation: 0,
+                shape: const StadiumBorder(),
+                backgroundColor: Colors.transparent,
+                foregroundColor: Colors.white,
+                onPressed: () => Navigator.push<void>(
+                  context,
+                  CupertinoPageRoute(
+                    builder: (_) => const LockerAddTransactionScreen(),
+                  ),
+                ),
+                icon: Icon(Icons.add_rounded, size: 18.r),
+                label: Text(
+                  'locker_add_transaction'.tr(),
+                  style: TextStyle(
+                    fontFamily: MyString.poppinsMedium,
+                    fontSize: 12.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             )
@@ -170,7 +203,7 @@ class _LockerScreenState extends State<LockerScreen> {
             pendingCount: pendingCount,
             isAdmin: provider.isAdmin,
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 16.h),
           _ActivityHeader(
             count: provider.transactions.length,
             pendingCount: pendingCount,
@@ -190,64 +223,58 @@ class _ActivityHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Row(
-      children: [
-        Container(
-          width: 3.w,
-          height: 18.h,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [MyColor.secondary, MyColor.primary],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+
+    return LockerSectionTitle(
+      title: 'locker_recent_activity'.tr(),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (pendingCount > 0)
+            Container(
+              margin: EdgeInsets.only(right: 6.w),
+              padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.5.h),
+              decoration: BoxDecoration(
+                color: themeColors.warning.withValues(
+                  alpha: themeColors.isDark ? 0.16 : 0.11,
+                ),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Text(
+                'locker_pending_count'.tr(
+                  namedArgs: {'count': pendingCount.toString()},
+                ),
+                style: TextStyle(
+                  color: themeColors.warning,
+                  fontFamily: MyString.rubikMedium,
+                  fontSize: 8.5.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
-            borderRadius: BorderRadius.circular(4.r),
-          ),
-        ),
-        SizedBox(width: 8.w),
-        Expanded(
-          child: Text(
-            'locker_recent_activity'.tr(),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: colors.onSurface,
-              fontFamily: MyString.poppinsBold,
-              fontSize: 14.sp,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ),
-        if (pendingCount > 0)
           Container(
-            margin: EdgeInsets.only(right: 7.w),
-            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 3.h),
+            padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 3.5.h),
             decoration: BoxDecoration(
-              color: MyColor.warning.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(20.r),
+              color: colorScheme.primary.withValues(
+                alpha: themeColors.isDark ? 0.16 : 0.08,
+              ),
+              borderRadius: BorderRadius.circular(999),
             ),
             child: Text(
-              'locker_pending_count'.tr(
-                namedArgs: {'count': pendingCount.toString()},
-              ),
+              'locker_total_count'.tr(namedArgs: {'count': count.toString()}),
               style: TextStyle(
-                color: MyColor.warning,
+                color: themeColors.isDark
+                    ? colorScheme.onSurfaceVariant
+                    : colorScheme.primary,
                 fontFamily: MyString.rubikMedium,
                 fontSize: 8.5.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),
           ),
-        Text(
-          'locker_total_count'.tr(namedArgs: {'count': count.toString()}),
-          style: TextStyle(
-            color: colors.onSurfaceVariant,
-            fontFamily: MyString.rubikRegular,
-            fontSize: 9.5.sp,
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
