@@ -5,6 +5,12 @@ class MyApiUrl {
       "https://op-media-backend.up.railway.app";
   static const String version = "v1";
 
+  // Remote image storage
+  static const String imageStorageBaseUrl = "https://filemanager.deshiomart.com";
+  static const String imageStorageVersion = "api";
+  static const String storageToken =
+      "2|eCLHvFg9b7M9cVM209IYrDD0uLIqnjETNgEKoXUT63d36614";
+
   static const String me = "me";
   static const String deleteAccount = "auth/me";
   static const String clients = "clients";

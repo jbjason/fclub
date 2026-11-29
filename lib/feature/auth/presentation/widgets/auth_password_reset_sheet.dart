@@ -120,8 +120,8 @@ class _AuthPasswordResetSheetState extends State<AuthPasswordResetSheet> {
                   Text(
                     _errorMessage!,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFFFF8BA7),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                     ),

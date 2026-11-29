@@ -6,12 +6,10 @@ import 'package:fclub/feature/auth/presentation/provider/auth_session_provider.d
 import 'package:fclub/feature/home/data/models/group_failure.dart';
 import 'package:fclub/feature/home/data/models/group_user.dart';
 import 'package:fclub/feature/home/data/models/joined_group.dart';
-import 'package:fclub/feature/home/data/models/user_group.dart';
 import 'package:fclub/feature/home/data/repositories/group_repository.dart';
 import 'package:fclub/feature/home/presentation/group_failure_localization.dart';
 import 'package:fclub/feature/home/presentation/provider/group_join_provider.dart';
 import 'package:fclub/feature/home/presentation/provider/group_session_provider.dart';
-import 'package:fclub/feature/home/presentation/provider/user_groups_provider.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_backdrop.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_content.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_join_result_dialog.dart';
@@ -43,7 +41,6 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
   final _pinController = TextEditingController();
   final _pinFocusNode = FocusNode();
   GroupJoinProvider? _joinProvider;
-  UserGroupsProvider? _userGroupsProvider;
   GroupUser? _resolvedUser;
   bool _isSigningOut = false;
 
@@ -54,10 +51,6 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
       final repository = context.read<GroupRepository>();
       _resolvedUser = widget.currentUser ?? _firebaseGroupUser();
       _joinProvider = GroupJoinProvider(repository);
-      if (_resolvedUser!.id.isNotEmpty) {
-        _userGroupsProvider = UserGroupsProvider(repository)
-          ..load(userId: _resolvedUser!.id);
-      }
     }
   }
 
@@ -66,35 +59,22 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
     _pinController.dispose();
     _pinFocusNode.dispose();
     _joinProvider?.dispose();
-    _userGroupsProvider?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final provider = _joinProvider;
-    if (provider == null) return _buildUserGroupsListener(isJoining: false);
+    if (provider == null) return _buildGateway(isJoining: false);
 
     return ListenableBuilder(
       listenable: provider,
-      builder: (context, _) =>
-          _buildUserGroupsListener(isJoining: provider.isJoining),
-    );
-  }
-
-  Widget _buildUserGroupsListener({required bool isJoining}) {
-    final provider = _userGroupsProvider;
-    if (provider == null) return _buildGateway(isJoining: isJoining);
-
-    return ListenableBuilder(
-      listenable: provider,
-      builder: (context, _) => _buildGateway(isJoining: isJoining),
+      builder: (context, _) => _buildGateway(isJoining: provider.isJoining),
     );
   }
 
   Widget _buildGateway({required bool isJoining}) {
     final colorScheme = Theme.of(context).colorScheme;
-    final groupsProvider = _userGroupsProvider;
 
     return Scaffold(
       backgroundColor: colorScheme.surface,
@@ -111,13 +91,6 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
               onCreate:
                   widget.onCreateGroup ??
                   () => Navigator.pushNamed(context, AppRouteName.groupCreate),
-              showUserGroups: groupsProvider != null,
-              groups: groupsProvider?.groups ?? const [],
-              isLoadingGroups: groupsProvider?.isLoading ?? false,
-              hasGroupsError: groupsProvider?.loadFailure != null,
-              selectingGroupId: groupsProvider?.selectingGroupId,
-              onSelectGroup: _selectGroup,
-              onRetryGroups: _loadUserGroups,
               isSigningOut: _isSigningOut,
               onSignOut: _signOut,
             ),
@@ -190,46 +163,6 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
     } on ProviderNotFoundException {
       // Widget previews and focused tests can render the gateway in isolation.
     }
-  }
-
-  Future<void> _selectGroup(UserGroup group) async {
-    final provider = _userGroupsProvider;
-    final user = _resolvedUser;
-    if (provider == null || user == null) return;
-
-    final selected = await provider.select(userId: user.id, groupId: group.id);
-    if (!mounted) return;
-    if (selected == null) {
-      final failure = provider.selectionFailure;
-      final message = failure?.code == GroupFailureCode.groupNotFound
-          ? 'group_membership_missing'.tr()
-          : (failure ?? const GroupFailure(GroupFailureCode.unknown))
-                .localizationKey
-                .tr();
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(message)));
-      return;
-    }
-
-    try {
-      await context.read<GroupSessionProvider>().activateMembership(
-        group: selected,
-        userId: user.id,
-      );
-    } on ProviderNotFoundException {
-      // Widget previews and focused tests can render the gateway in isolation.
-    }
-    if (!mounted) return;
-    Navigator.of(
-      context,
-    ).pushNamedAndRemoveUntil(AppRouteName.home, (_) => false);
-  }
-
-  void _loadUserGroups() {
-    final userId = _resolvedUser?.id;
-    if (userId == null || userId.isEmpty) return;
-    _userGroupsProvider?.load(userId: userId);
   }
 
   GroupUser _firebaseGroupUser() {

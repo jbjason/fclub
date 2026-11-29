@@ -1,5 +1,6 @@
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniEmptyState extends StatelessWidget {
   const KurbaniEmptyState({
@@ -18,29 +19,29 @@ class KurbaniEmptyState extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(30),
+        padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 22.h),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: colors.outlineVariant),
-            const SizedBox(height: 13),
+            Icon(icon, size: 42.r, color: colors.outlineVariant),
+            SizedBox(height: 10.h),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontFamily: MyString.poppinsBold,
-                fontSize: 15,
+                fontSize: 13.5.sp,
               ),
             ),
-            const SizedBox(height: 5),
+            SizedBox(height: 4.h),
             Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: colors.onSurfaceVariant,
                 fontFamily: MyString.rubikRegular,
-                fontSize: 11,
-                height: 1.45,
+                fontSize: 10.5.sp,
+                height: 1.4,
               ),
             ),
           ],

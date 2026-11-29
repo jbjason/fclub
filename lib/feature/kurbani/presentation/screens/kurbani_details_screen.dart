@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
@@ -10,9 +11,10 @@ import 'package:fclub/feature/kurbani/presentation/widgets/details/kurbani_event
 import 'package:fclub/feature/kurbani/presentation/widgets/details/kurbani_event_tab_bar.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/participants/kurbani_participant_management_sheet.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/settlement/kurbani_settlement_tab.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_state_panel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class KurbaniDetailsScreen extends StatefulWidget {
@@ -72,10 +74,10 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
             ),
             Text(
               'kurbani_event_kicker'.tr(),
-              style: const TextStyle(
-                color: KurbaniPalette.gold,
+              style: TextStyle(
+                color: MyColor.primary,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8,
+                fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
                 letterSpacing: 1.4,
               ),
@@ -84,37 +86,50 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
         ),
         actions: [
           if (provider.canEdit)
-            IconButton.filledTonal(
-              tooltip: 'kurbani_manage_participants'.tr(),
-              onPressed: _openParticipants,
-              icon: const Icon(Icons.group_add_rounded),
+            Padding(
+              padding: EdgeInsets.only(right: 10.w),
+              child: CupertinoButton(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
+                minimumSize: Size(36.r, 36.r),
+                color: MyColor.primary.withValues(alpha: .12),
+                borderRadius: BorderRadius.circular(12.r),
+                onPressed: _openParticipants,
+                child: Icon(
+                  CupertinoIcons.person_badge_plus_fill,
+                  size: 18.r,
+                  color: MyColor.primary,
+                  semanticLabel: 'kurbani_manage_participants'.tr(),
+                ),
+              ),
             ),
-          const SizedBox(width: 8),
         ],
       ),
       body: SafeArea(
+        bottom: false,
         child: FeatureAmbientBackground(
-          accent: KurbaniPalette.emerald,
-          secondaryAccent: KurbaniPalette.violet,
+          accent: MyColor.primary,
+          secondaryAccent: MyColor.secondary,
           child: _body(provider),
         ),
       ),
       floatingActionButton: provider.canEdit && _tabIndex != 1
           ? FloatingActionButton.extended(
-              backgroundColor: _tabIndex == 0
-                  ? KurbaniPalette.cyan
-                  : KurbaniPalette.gold,
-              foregroundColor: _tabIndex == 0
-                  ? Colors.white
-                  : KurbaniPalette.midnight,
+              backgroundColor: MyColor.primary,
+              foregroundColor: MyColor.onPrimary,
+              shape: const StadiumBorder(),
               onPressed: provider.isSubmitting
                   ? null
                   : _tabIndex == 0
                   ? _openExpense
                   : _openAnimalPart,
-              icon: const Icon(Icons.add_rounded),
+              icon: Icon(CupertinoIcons.add_circled_solid, size: 19.r),
               label: Text(
                 _tabIndex == 0 ? 'add_expense'.tr() : 'kurbani_add_part'.tr(),
+                style: TextStyle(
+                  fontFamily: MyString.poppinsMedium,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             )
           : null,
@@ -123,7 +138,7 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
 
   Widget _body(KurbaniEventProvider provider) {
     if (provider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CupertinoActivityIndicator());
     }
     if (provider.loadError != null) {
       return KurbaniStatePanel(
@@ -141,29 +156,39 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
         message: 'kurbani_access_required_message'.tr(),
       );
     }
-    return Column(
-      children: [
-        KurbaniEventHero(
-          event: provider.event,
-          summary: provider.summary,
-          participantCount: provider.participants.length,
+    return NestedScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
+      headerSliverBuilder: (context, _) => [
+        SliverToBoxAdapter(
+          child: KurbaniEventHero(
+            event: provider.event,
+            summary: provider.summary,
+            participantCount: provider.participants.length,
+          ),
         ),
-        KurbaniEventTabBar(controller: _tabController),
-        const SizedBox(height: 4),
-        Expanded(
-          child: TabBarView(
-            controller: _tabController,
-            children: [
-              KurbaniExpenseTab(provider: provider, onDelete: _deleteExpense),
-              KurbaniSettlementTab(provider: provider),
-              KurbaniAnimalPartsTab(
-                provider: provider,
-                onDelete: _deleteAnimalPart,
-              ),
-            ],
+        SliverOverlapAbsorber(
+          handle: NestedScrollView.sliverOverlapAbsorberHandleFor(context),
+          sliver: SliverPersistentHeader(
+            pinned: true,
+            delegate: KurbaniSegmentedTabHeaderDelegate(
+              controller: _tabController,
+            ),
           ),
         ),
       ],
+      body: TabBarView(
+        controller: _tabController,
+        children: [
+          KurbaniExpenseTab(provider: provider, onDelete: _deleteExpense),
+          KurbaniSettlementTab(provider: provider),
+          KurbaniAnimalPartsTab(
+            provider: provider,
+            onDelete: _deleteAnimalPart,
+          ),
+        ],
+      ),
     );
   }
 

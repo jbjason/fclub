@@ -1,12 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_member_balance.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniBalanceTile extends StatelessWidget {
   const KurbaniBalanceTile({
@@ -22,10 +23,10 @@ class KurbaniBalanceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final accent = balance.isOwedByGroup
-        ? KurbaniPalette.emerald
+        ? MyColor.success
         : balance.owesGroup
-        ? KurbaniPalette.rose
-        : KurbaniPalette.gold;
+        ? MyColor.error
+        : MyColor.warning;
     final label = balance.isOwedByGroup
         ? 'kurbani_gets'.tr(
             namedArgs: {'amount': CurrencyFormatter.format(balance.net)},
@@ -37,16 +38,17 @@ class KurbaniBalanceTile extends StatelessWidget {
         : 'kurbani_settled'.tr();
     return KurbaniCardShell(
       accent: accent,
-      padding: const EdgeInsets.all(14),
+      borderRadius: BorderRadius.circular(18.r),
+      padding: EdgeInsets.all(11.w),
       child: Row(
         children: [
           KurbaniAvatar(
             id: balance.memberId,
             name: balance.memberName,
             photoUrl: participant?.profilePic ?? '',
-            size: 44,
+            size: 38.r,
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 10.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -55,12 +57,12 @@ class KurbaniBalanceTile extends StatelessWidget {
                   balance.memberName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 12.5,
+                    fontSize: 12.sp,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: 2.h),
                 Text(
                   'kurbani_member_credit'.tr(
                     namedArgs: {
@@ -77,25 +79,25 @@ class KurbaniBalanceTile extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 9,
+                    fontSize: 8.5.sp,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8.w),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+            padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 5.h),
             decoration: BoxDecoration(
               color: accent.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(30.r),
             ),
             child: Text(
               label,
               style: TextStyle(
                 color: accent,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 9,
+                fontSize: 8.5.sp,
                 fontWeight: FontWeight.w700,
               ),
             ),

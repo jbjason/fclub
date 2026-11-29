@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_summary.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniSettlementOverview extends StatelessWidget {
   const KurbaniSettlementOverview({super.key, required this.summary});
@@ -12,36 +13,44 @@ class KurbaniSettlementOverview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = summary.isDeficit
-        ? KurbaniPalette.rose
-        : KurbaniPalette.emerald;
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+    final accent = summary.isDeficit ? colors.danger : colors.success;
+
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(14.w),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [KurbaniPalette.midnight, accent.withValues(alpha: .78)],
+          colors: [
+            accent.withValues(alpha: colors.isDark ? .22 : .12),
+            colors.heroEnd,
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(20.r),
+        border: Border.all(
+          color: accent.withValues(alpha: colors.isDark ? .34 : .22),
+        ),
       ),
       child: Row(
         children: [
           Container(
-            width: 52,
-            height: 52,
+            width: 42.r,
+            height: 42.r,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(18),
+              color: accent.withValues(alpha: .15),
+              borderRadius: BorderRadius.circular(14.r),
             ),
             child: Icon(
               summary.isDeficit
                   ? Icons.south_east_rounded
                   : Icons.north_east_rounded,
-              color: Colors.white,
+              color: accent,
+              size: 20.r,
             ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: 12.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,28 +60,28 @@ class KurbaniSettlementOverview extends StatelessWidget {
                       ? 'kurbani_pool_deficit'.tr()
                       : 'kurbani_pool_surplus'.tr(),
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: .68),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikMedium,
-                    fontSize: 10,
+                    fontSize: 9.5.sp,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: 2.h),
                 Text(
                   CurrencyFormatter.format(summary.balance.abs()),
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: accent,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 22,
+                    fontSize: 19.sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: 2.h),
                 Text(
                   'kurbani_settlement_explainer'.tr(),
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: .58),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 8.5,
+                    fontSize: 8.5.sp,
                   ),
                 ),
               ],

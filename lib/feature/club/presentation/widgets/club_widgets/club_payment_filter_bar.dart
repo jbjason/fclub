@@ -1,12 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
 import 'package:fclub/feature/club/data/model/club_payment_filter.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
 import 'package:fclub/feature/club/presentation/extensions/payment_display_extension.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 class ClubPaymentFilterBar extends StatelessWidget {
   const ClubPaymentFilterBar({
@@ -30,12 +31,12 @@ class ClubPaymentFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 8.h),
+      padding: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 6.h),
       child: Row(
         children: [
           Expanded(
             child: InkWell(
-              borderRadius: BorderRadius.circular(16.r),
+              borderRadius: BorderRadius.circular(14.r),
               onTap: () async {
                 final selected = await showModalBottomSheet<ClubPaymentFilter>(
                   context: context,
@@ -47,10 +48,10 @@ class ClubPaymentFilterBar extends StatelessWidget {
                 if (selected != null) onChanged(selected);
               },
               child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 11.h),
+                padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 9.h),
                 decoration: BoxDecoration(
                   color: MyColor.primary.withValues(alpha: .08),
-                  borderRadius: BorderRadius.circular(16.r),
+                  borderRadius: BorderRadius.circular(14.r),
                   border: Border.all(
                     color: MyColor.primary.withValues(alpha: .2),
                   ),
@@ -58,25 +59,27 @@ class ClubPaymentFilterBar extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      Icons.tune_rounded,
-                      size: 18.r,
+                      CupertinoIcons.slider_horizontal_3,
+                      size: 16.r,
                       color: MyColor.primary,
                     ),
-                    SizedBox(width: 9.w),
+                    SizedBox(width: 8.w),
                     Text(
                       _activeCount == 0
-                          ? 'Filter payments'
-                          : '$_activeCount filters active',
+                          ? 'club_filter_payments'.tr()
+                          : 'club_filters_active'.tr(
+                              namedArgs: {'count': '$_activeCount'},
+                            ),
                       style: TextStyle(
                         fontFamily: MyString.poppinsMedium,
-                        fontSize: 12.sp,
+                        fontSize: 11.5.sp,
                         color: MyColor.primary,
                       ),
                     ),
                     const Spacer(),
                     Icon(
-                      Icons.keyboard_arrow_down_rounded,
-                      size: 20.r,
+                      CupertinoIcons.chevron_down,
+                      size: 15.r,
                       color: MyColor.primary,
                     ),
                   ],
@@ -87,9 +90,10 @@ class ClubPaymentFilterBar extends StatelessWidget {
           if (_activeCount > 0) ...[
             SizedBox(width: 8.w),
             IconButton.filledTonal(
-              tooltip: 'Clear filters',
+              tooltip: 'club_clear_filters'.tr(),
+              visualDensity: VisualDensity.compact,
               onPressed: () => onChanged(const ClubPaymentFilter()),
-              icon: const Icon(Icons.filter_alt_off_rounded),
+              icon: Icon(Icons.filter_alt_off_rounded, size: 18.r),
             ),
           ],
         ],

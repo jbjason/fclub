@@ -26,20 +26,22 @@ class TourMembersTab extends StatelessWidget {
       );
     }
 
-    return ListView.builder(
-      padding: EdgeInsets.all(16.w),
-      itemCount: members.length,
-      itemBuilder: (context, index) {
-        final member = members[index];
-        final balance = summary.memberBalances.firstWhere(
-          (b) => b.memberId == member.id,
-        );
-        return TourMemberCard(
-          member: member,
-          balance: balance,
-          onTap: () => onEditPaidToManager(member),
-        );
-      },
+    return Scrollbar(
+      child: ListView.builder(
+        padding: EdgeInsets.all(16.w),
+        itemCount: members.length,
+        itemBuilder: (context, index) {
+          final member = members[index];
+          final balance = summary.memberBalances.firstWhere(
+            (b) => b.memberId == member.id,
+          );
+          return TourMemberCard(
+            member: member,
+            balance: balance,
+            onTap: () => onEditPaidToManager(member),
+          );
+        },
+      ),
     );
   }
 }

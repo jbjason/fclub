@@ -8,6 +8,8 @@ import 'package:fclub/feature/club/presentation/extensions/payment_display_exten
 import 'package:fclub/feature/club/presentation/widgets/club_card_shell.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_member_avatar.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_status_badge.dart';
+import 'package:fclub/feature/club/presentation/widgets/shared/club_payment_image_preview.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -36,8 +38,8 @@ class ClubPaymentCard extends StatelessWidget {
     return ClubCardShell(
       accent: payment.status.color,
       onTap: onTap,
-      margin: EdgeInsets.only(bottom: 11.h),
-      padding: EdgeInsets.all(14.w),
+      margin: EdgeInsets.only(bottom: 9.h),
+      padding: EdgeInsets.all(12.w),
       child: Column(
         children: [
           Row(
@@ -45,9 +47,9 @@ class ClubPaymentCard extends StatelessWidget {
               ClubMemberAvatar(
                 name: member?.name ?? payment.userId,
                 colorIndex: payment.userId.hashCode.abs(),
-                radius: 21.r,
+                radius: 19.r,
               ),
-              SizedBox(width: 11.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +60,7 @@ class ClubPaymentCard extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 13.sp,
+                        fontSize: 12.5.sp,
                         color: colors.onSurface,
                       ),
                     ),
@@ -66,7 +68,7 @@ class ClubPaymentCard extends StatelessWidget {
                       localizations.formatMonthYear(payment.monthDate),
                       style: TextStyle(
                         fontFamily: MyString.rubikRegular,
-                        fontSize: 10.sp,
+                        fontSize: 9.5.sp,
                         color: colors.onSurfaceVariant,
                       ),
                     ),
@@ -80,11 +82,11 @@ class ClubPaymentCard extends StatelessWidget {
                     CurrencyFormatter.format(payment.amount),
                     style: TextStyle(
                       fontFamily: MyString.poppinsBold,
-                      fontSize: 14.sp,
+                      fontSize: 13.5.sp,
                       color: colors.onSurface,
                     ),
                   ),
-                  SizedBox(height: 4.h),
+                  SizedBox(height: 3.h),
                   ClubStatusBadge(status: payment.status),
                 ],
               ),
@@ -133,30 +135,30 @@ class ClubPaymentCard extends StatelessWidget {
               ],
             ],
           ),
-          SizedBox(height: 11.h),
+          SizedBox(height: 8.h),
           Divider(
             height: 1,
             color: payment.status.color.withValues(alpha: .14),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 8.h),
           Row(
             children: [
               _InfoPill(
                 icon: payment.paymentMethod.icon,
                 label: payment.paymentMethod.localizedLabel(context),
               ),
-              SizedBox(width: 7.w),
+              SizedBox(width: 6.w),
               _InfoPill(
-                icon: Icons.schedule_rounded,
+                icon: CupertinoIcons.clock,
                 label:
                     '${localizations.formatShortDate(payment.submittedAt)} · '
                     '${localizations.formatTimeOfDay(TimeOfDay.fromDateTime(payment.submittedAt))}',
               ),
               if (onTap != null) ...[
-                SizedBox(width: 3.w),
+                const Spacer(),
                 Icon(
-                  Icons.chevron_right_rounded,
-                  size: 19.r,
+                  CupertinoIcons.chevron_right,
+                  size: 16.r,
                   color: colors.onSurfaceVariant,
                 ),
               ],
@@ -175,6 +177,13 @@ class ClubPaymentCard extends StatelessWidget {
                   fontStyle: FontStyle.italic,
                 ),
               ),
+            ),
+          ],
+          if (payment.hasImage) ...[
+            SizedBox(height: 10.h),
+            ClubPaymentImagePreview(
+              imageUrl: payment.imageUrl!,
+              title: member?.name,
             ),
           ],
           if (isAdmin && payment.status == PaymentStatus.pending) ...[

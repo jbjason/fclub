@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/participants/kurbani_candidate_tile.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/participants/kurbani_contribution_dialog.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/participants/kurbani_participant_tile.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_section_header.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_sheet_header.dart';
 import 'package:flutter/material.dart';
@@ -60,7 +60,7 @@ class _KurbaniParticipantManagementSheetState
           borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
           border: Border(
             top: BorderSide(
-              color: KurbaniPalette.emerald.withValues(alpha: .28),
+              color: MyColor.primary.withValues(alpha: .28),
             ),
           ),
         ),
@@ -70,7 +70,7 @@ class _KurbaniParticipantManagementSheetState
               kicker: 'kurbani_participants_kicker'.tr(),
               title: 'kurbani_manage_participants'.tr(),
               icon: Icons.groups_rounded,
-              accent: KurbaniPalette.emerald,
+              accent: MyColor.primary,
             ),
             Expanded(
               child: ListView(
@@ -85,7 +85,7 @@ class _KurbaniParticipantManagementSheetState
                       namedArgs: {'count': '${provider.participants.length}'},
                     ),
                     icon: Icons.people_alt_rounded,
-                    accent: KurbaniPalette.emerald,
+                    accent: MyColor.success,
                   ),
                   const SizedBox(height: 11),
                   ...provider.participants.map(
@@ -104,7 +104,7 @@ class _KurbaniParticipantManagementSheetState
                     title: 'kurbani_add_from_group'.tr(),
                     subtitle: 'kurbani_add_from_group_hint'.tr(),
                     icon: Icons.person_add_alt_1_rounded,
-                    accent: KurbaniPalette.violet,
+                    accent: MyColor.primary,
                   ),
                   const SizedBox(height: 11),
                   TextField(
@@ -195,7 +195,7 @@ class _KurbaniParticipantManagementSheetState
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(
           Icons.person_remove_alt_1_rounded,
-          color: KurbaniPalette.rose,
+          color: MyColor.error,
         ),
         title: Text(
           'kurbani_remove_title'.tr(namedArgs: {'name': participant.username}),
@@ -207,7 +207,7 @@ class _KurbaniParticipantManagementSheetState
             child: Text('cancel'.tr()),
           ),
           FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: KurbaniPalette.rose),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
             onPressed: () => Navigator.pop(dialogContext, true),
             child: Text('kurbani_remove_participant'.tr()),
           ),

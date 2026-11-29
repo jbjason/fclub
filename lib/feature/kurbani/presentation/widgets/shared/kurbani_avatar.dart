@@ -1,5 +1,5 @@
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniAvatar extends StatelessWidget {
@@ -16,16 +16,11 @@ class KurbaniAvatar extends StatelessWidget {
   final String photoUrl;
   final double size;
 
-  static const _gradients = <List<Color>>[
-    [KurbaniPalette.emerald, KurbaniPalette.cyan],
-    [KurbaniPalette.violet, KurbaniPalette.rose],
-    [KurbaniPalette.gold, KurbaniPalette.rose],
-    [Color(0xFF2563EB), KurbaniPalette.violet],
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final gradient = _gradients[id.hashCode.abs() % _gradients.length];
+    const gradients = AppThemeColors.avatarGradients;
+    final gradient = gradients[id.hashCode.abs() % gradients.length];
+    final colorScheme = Theme.of(context).colorScheme;
     return Container(
       width: size,
       height: size,
@@ -33,7 +28,7 @@ class KurbaniAvatar extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: LinearGradient(colors: gradient),
-        border: Border.all(color: Colors.white.withValues(alpha: .3)),
+        border: Border.all(color: colorScheme.outlineVariant),
       ),
       child: photoUrl.isEmpty
           ? Center(

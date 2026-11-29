@@ -1,7 +1,7 @@
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/tour/data/models/tour_event.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,7 +25,7 @@ class TourHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final isCancelled = event.status == TourEventStatus.cancelled;
-    final accent = isCancelled ? colors.outline : TourPalette.lagoon;
+    final accent = isCancelled ? colors.outline : MyColor.success;
     return TourCardShell(
       accent: accent,
       onTap: onOpen,
@@ -91,7 +91,7 @@ class TourHistoryCard extends StatelessWidget {
               icon: const Icon(Icons.delete_outline_rounded, size: 19),
             )
           else
-            const TourCardArrow(accent: TourPalette.ocean),
+            const TourCardArrow(accent: MyColor.primary),
         ],
       ),
     );

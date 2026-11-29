@@ -46,6 +46,7 @@ class ClubPayment {
     this.reviewedBy,
     this.reviewedAt,
     this.note,
+    this.imageUrl,
   });
 
   final String id;
@@ -61,6 +62,9 @@ class ClubPayment {
   final String? reviewedBy;
   final DateTime? reviewedAt;
   final String? note;
+  final String? imageUrl;
+
+  bool get hasImage => imageUrl != null && imageUrl!.trim().isNotEmpty;
 
   DateTime get monthDate {
     final parts = month.split('-');
@@ -75,6 +79,7 @@ class ClubPayment {
     PaymentStatus? status,
     String? reviewedBy,
     DateTime? reviewedAt,
+    String? imageUrl,
   }) {
     return ClubPayment(
       id: id,
@@ -88,6 +93,7 @@ class ClubPayment {
       reviewedBy: reviewedBy ?? this.reviewedBy,
       reviewedAt: reviewedAt ?? this.reviewedAt,
       note: note,
+      imageUrl: imageUrl ?? this.imageUrl,
     );
   }
 }

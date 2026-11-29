@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_provider.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -44,7 +44,7 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: TourCardShell(
-            accent: TourPalette.ocean,
+            accent: MyColor.primary,
             glow: true,
             padding: const EdgeInsets.all(22),
             child: Column(
@@ -55,7 +55,7 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
                   children: [
                     const TourCardIcon(
                       icon: Icons.travel_explore_rounded,
-                      accent: TourPalette.sunset,
+                      accent: MyColor.secondary,
                       size: 56,
                     ),
                     const SizedBox(width: 14),

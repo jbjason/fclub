@@ -1,11 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/feature/home/data/models/user_group.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_actions.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_header.dart';
-import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_hero.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_gateway_section_label.dart';
 import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/group_privacy_note.dart';
-import 'package:fclub/feature/home/presentation/widgets/group_gateway_widgets/user_groups_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -18,13 +15,6 @@ class GroupGatewayContent extends StatelessWidget {
     required this.onPinChanged,
     required this.onJoin,
     required this.onCreate,
-    required this.showUserGroups,
-    required this.groups,
-    required this.isLoadingGroups,
-    required this.hasGroupsError,
-    required this.selectingGroupId,
-    required this.onSelectGroup,
-    required this.onRetryGroups,
     required this.isSigningOut,
     required this.onSignOut,
   });
@@ -35,13 +25,6 @@ class GroupGatewayContent extends StatelessWidget {
   final ValueChanged<String> onPinChanged;
   final VoidCallback onJoin;
   final VoidCallback onCreate;
-  final bool showUserGroups;
-  final List<UserGroup> groups;
-  final bool isLoadingGroups;
-  final bool hasGroupsError;
-  final String? selectingGroupId;
-  final ValueChanged<UserGroup> onSelectGroup;
-  final VoidCallback onRetryGroups;
   final bool isSigningOut;
   final VoidCallback onSignOut;
 
@@ -73,19 +56,6 @@ class GroupGatewayContent extends StatelessWidget {
                     isSigningOut: isSigningOut,
                     onSignOut: onSignOut,
                   ),
-                  SizedBox(height: majorGap),
-                  const GroupGatewayHero(),
-                  if (showUserGroups) ...[
-                    SizedBox(height: majorGap),
-                    UserGroupsSection(
-                      groups: groups,
-                      isLoading: isLoadingGroups,
-                      hasError: hasGroupsError,
-                      selectingGroupId: selectingGroupId,
-                      onSelect: onSelectGroup,
-                      onRetry: onRetryGroups,
-                    ),
-                  ],
                   SizedBox(height: majorGap),
                   GroupGatewaySectionLabel(
                     label: 'group_gateway_choose_path'.tr(),

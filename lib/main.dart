@@ -13,6 +13,10 @@ import 'package:fclub/core/services/contacts/global_contacts_provider.dart';
 import 'package:fclub/feature/club/data/repositories/firestore_club_repository.dart';
 import 'package:fclub/feature/club/data/repositories/club_repository.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
+import 'package:fclub/feature/common/data/repository/attachment_repository.dart';
+import 'package:fclub/feature/common/data/repository/image_storage_repository.dart';
+import 'package:fclub/feature/common/data/repository/native_attachment_repository.dart';
+import 'package:fclub/feature/common/presentation/provider/image_storage_provider.dart';
 import 'package:fclub/feature/home/data/repositories/firestore_group_repository.dart';
 import 'package:fclub/feature/home/data/repositories/group_repository.dart';
 import 'package:fclub/feature/home/data/datasources/group_selection_local_data_source.dart';
@@ -78,6 +82,16 @@ class MyApp extends StatelessWidget {
           ),
           Provider<GroupRepository>(create: (_) => FirestoreGroupRepository()),
           Provider<ClubRepository>(create: (_) => FirestoreClubRepository()),
+          Provider<AttachmentRepository>(
+            create: (_) => NativeAttachmentRepository(),
+          ),
+          Provider<ImageStorageRepository>(
+            create: (_) => ApiImageStorageRepository(),
+          ),
+          ChangeNotifierProvider<ImageStorageProvider>(
+            create: (context) =>
+                ImageStorageProvider(context.read<ImageStorageRepository>()),
+          ),
           Provider<LockerRepository>(
             create: (_) => FirestoreLockerRepository(),
           ),

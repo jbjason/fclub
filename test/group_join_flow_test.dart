@@ -79,9 +79,6 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Your groups'), findsOneWidget);
-    expect(find.text('Existing Circle'), findsOneWidget);
-
     await tester.enterText(
       find.byKey(const Key('group-secret-code-field')),
       'wrong-1',
@@ -148,11 +145,4 @@ class _GatewayJoinRepository implements GroupRepository {
     required String userId,
     required String groupId,
   }) async => null;
-
-  @override
-  Future<List<UserGroup>> getUserGroups({
-    required String userId,
-  }) async => const [
-    UserGroup(id: 'existing-group', name: 'Existing Circle', isAdmin: false),
-  ];
 }

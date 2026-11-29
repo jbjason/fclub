@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 
 class TourHistoryAppBar extends StatelessWidget implements PreferredSizeWidget {
@@ -35,7 +35,7 @@ class TourHistoryAppBar extends StatelessWidget implements PreferredSizeWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: TourPalette.ocean,
+              color: MyColor.primary,
               fontFamily: MyString.rubikMedium,
               fontSize: 8,
               fontWeight: FontWeight.w700,

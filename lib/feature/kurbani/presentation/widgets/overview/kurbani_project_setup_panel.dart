@@ -1,10 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_state_panel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class KurbaniProjectSetupPanel extends StatefulWidget {
@@ -53,70 +55,65 @@ class _KurbaniProjectSetupPanelState extends State<KurbaniProjectSetupPanel> {
     return Form(
       key: _formKey,
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 40),
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 32.h),
         children: [
           Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: KurbaniPalette.heroGradient,
-              borderRadius: BorderRadius.circular(30),
-              boxShadow: [
-                BoxShadow(
-                  color: KurbaniPalette.emerald.withValues(alpha: .22),
-                  blurRadius: 30,
-                  spreadRadius: -8,
-                  offset: const Offset(0, 14),
-                ),
-              ],
+            padding: EdgeInsets.all(16.w),
+            decoration: context.appColors.heroDecoration(
+              borderRadius: BorderRadius.circular(24.r),
             ),
             child: Row(
               children: [
                 Container(
-                  width: 62,
-                  height: 62,
+                  width: 50.r,
+                  height: 50.r,
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: .12),
-                    borderRadius: BorderRadius.circular(21),
+                    color: context.appColors.heroPillBackground,
+                    borderRadius: BorderRadius.circular(16.r),
+                    border: Border.all(color: context.appColors.heroPillBorder),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.nightlight_round,
-                    color: KurbaniPalette.gold,
-                    size: 31,
+                    color: Theme.of(context).colorScheme.primary,
+                    size: 26.r,
                   ),
                 ),
-                const SizedBox(width: 16),
+                SizedBox(width: 12.w),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         'kurbani_setup_kicker'.tr(),
-                        style: const TextStyle(
-                          color: KurbaniPalette.gold,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.primary,
                           fontFamily: MyString.rubikMedium,
-                          fontSize: 9,
+                          fontSize: 8.5.sp,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 1.2,
+                          letterSpacing: 1.1,
                         ),
                       ),
-                      const SizedBox(height: 5),
+                      SizedBox(height: 3.h),
                       Text(
                         'kurbani_setup_title'.tr(),
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.onSurface,
                           fontFamily: MyString.poppinsBold,
-                          fontSize: 20,
+                          fontSize: 17.sp,
                           fontWeight: FontWeight.w800,
                           height: 1.15,
                         ),
                       ),
-                      const SizedBox(height: 5),
+                      SizedBox(height: 3.h),
                       Text(
                         'kurbani_setup_subtitle'.tr(),
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .68),
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikRegular,
-                          fontSize: 10,
+                          fontSize: 9.5.sp,
                         ),
                       ),
                     ],
@@ -125,21 +122,22 @@ class _KurbaniProjectSetupPanelState extends State<KurbaniProjectSetupPanel> {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: 14.h),
           KurbaniCardShell(
-            accent: KurbaniPalette.gold,
-            padding: const EdgeInsets.all(18),
+            accent: MyColor.primary,
+            borderRadius: BorderRadius.circular(20.r),
+            padding: EdgeInsets.all(15.w),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'kurbani_project_details'.tr(),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 15,
+                    fontSize: 13.5.sp,
                   ),
                 ),
-                const SizedBox(height: 5),
+                SizedBox(height: 4.h),
                 Text(
                   'kurbani_project_details_hint'.tr(),
                   style: TextStyle(

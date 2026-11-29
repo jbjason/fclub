@@ -248,6 +248,7 @@ class FirestoreClubRepository implements ClubRepository {
     required PaymentMethod paymentMethod,
     required String submittedBy,
     String? note,
+    String? imageUrl,
   }) async {
     try {
       final document = _transactions(groupId, projectId).doc();
@@ -263,6 +264,7 @@ class FirestoreClubRepository implements ClubRepository {
         'reviewedBy': null,
         'reviewedAt': null,
         'note': _cleanNote(note),
+        'imageUrl': _cleanImageUrl(imageUrl),
       });
     } on FirebaseException catch (error) {
       throw _failure(error);
@@ -397,6 +399,8 @@ class FirestoreClubRepository implements ClubRepository {
     final value = note?.trim();
     return value == null || value.isEmpty ? null : value;
   }
+
+  String _cleanImageUrl(String? imageUrl) => imageUrl?.trim() ?? '';
 
   String _normalizedEmail(Object? email) {
     return email is String ? email.trim().toLowerCase() : '';

@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +9,6 @@ import '../../data/model/pack_item.dart';
 import '../provider/pack_check_provider.dart';
 import 'pack_item_card.dart';
 import 'shared/pack_card_shell.dart';
-import 'shared/pack_palette.dart';
 
 class PackItemsGrid extends StatelessWidget {
   const PackItemsGrid({super.key});
@@ -22,14 +22,14 @@ class PackItemsGrid extends StatelessWidget {
     if (session.items.isEmpty) {
       return Center(
         child: PackCardShell(
-          accent: PackPalette.violet,
+          accent: MyColor.primary,
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
                 Icons.inventory_2_outlined,
-                color: PackPalette.violet,
+                color: MyColor.primary,
                 size: 42,
               ),
               const SizedBox(height: 10),
@@ -77,7 +77,7 @@ class PackItemsGrid extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.delete_outline_rounded, color: PackPalette.rose),
+        icon: const Icon(Icons.delete_outline_rounded, color: MyColor.error),
         title: Text(
           'pack_remove_item_title'.tr(namedArgs: {'name': item.name}),
           style: const TextStyle(fontFamily: MyString.poppinsBold),
@@ -96,7 +96,7 @@ class PackItemsGrid extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: PackPalette.rose),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
             child: Text('delete'.tr()),
           ),
         ],

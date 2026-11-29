@@ -9,7 +9,6 @@ import 'package:fclub/feature/tour/data/repositories/tour_repository.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_event_provider.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_provider.dart';
 import 'package:fclub/feature/tour/presentation/screens/tour_details_screen.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:fclub/feature/tour/presentation/widgets/shared/tour_state_panel.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_active_session_card.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_empty_history_state.dart';
@@ -114,8 +113,8 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
       ),
       body: SafeArea(
         child: FeatureAmbientBackground(
-          accent: TourPalette.ocean,
-          secondaryAccent: TourPalette.sunset,
+          accent: MyColor.primary,
+          secondaryAccent: MyColor.secondary,
           child: _body(provider),
         ),
       ),
@@ -128,8 +127,8 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
               onPressed: provider.isSubmitting
                   ? null
                   : () => _startNewTour(provider),
-              backgroundColor: TourPalette.sunset,
-              foregroundColor: Colors.white,
+              backgroundColor: MyColor.primary,
+              foregroundColor: MyColor.onPrimary,
               icon: const Icon(Icons.flight_takeoff_rounded),
               label: Text(
                 'tour_start'.tr(),
@@ -192,7 +191,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
                 children: [
                   const Icon(
                     Icons.auto_awesome_rounded,
-                    color: TourPalette.sunset,
+                    color: MyColor.primary,
                     size: 18,
                   ),
                   SizedBox(width: 8.w),
@@ -263,7 +262,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
     builder: (dialogContext) => AlertDialog(
       icon: Icon(
         destructive ? Icons.delete_outline_rounded : Icons.task_alt_rounded,
-        color: destructive ? MyColor.error : TourPalette.lagoon,
+        color: destructive ? MyColor.error : MyColor.success,
       ),
       title: Text(title),
       content: Text(message),
@@ -274,7 +273,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: destructive ? MyColor.error : TourPalette.lagoon,
+            backgroundColor: destructive ? MyColor.error : MyColor.success,
           ),
           onPressed: () => Navigator.pop(dialogContext, true),
           child: Text(confirmLabel),

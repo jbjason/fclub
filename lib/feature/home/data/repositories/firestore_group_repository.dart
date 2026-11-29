@@ -19,53 +19,6 @@ class FirestoreGroupRepository implements GroupRepository {
   final FirebaseFirestore _firestore;
 
   @override
-  Future<List<UserGroup>> getUserGroups({required String userId}) async {
-    if (userId.trim().isEmpty) {
-      throw const GroupFailure(GroupFailureCode.unauthenticated);
-    }
-
-    try {
-      final memberships = await _firestore
-          .collectionGroup(_membersCollection)
-          .where(FieldPath.documentId, isEqualTo: userId)
-          .get();
-      final groupsById = <String, UserGroup>{};
-
-      await Future.wait(
-        memberships.docs.map((membership) async {
-          final groupReference = membership.reference.parent.parent;
-          if (groupReference == null ||
-              groupReference.parent.id != _groupsCollection) {
-            return;
-          }
-
-          final group = await groupReference.get();
-          if (!group.exists || group.data() == null) return;
-          final data = group.data()!;
-          groupsById[group.id] = UserGroup(
-            id: group.id,
-            name: _stringValue(data['name'], fallback: 'Fundora Group'),
-            isAdmin: _stringValue(data['createdBy'], fallback: '') == userId,
-          );
-        }),
-      );
-
-      final groups = groupsById.values.toList(growable: false)
-        ..sort(
-          (first, second) =>
-              first.name.toLowerCase().compareTo(second.name.toLowerCase()),
-        );
-      return groups;
-    } on GroupFailure {
-      rethrow;
-    } on FirebaseException catch (error) {
-      throw _mapFirebaseFailure(error, loadingGroups: true);
-    } catch (error) {
-      throw GroupFailure(GroupFailureCode.groupsLoadFailed, error);
-    }
-  }
-
-  @override
   Future<UserGroup?> getUserGroup({
     required String userId,
     required String groupId,

@@ -7,7 +7,6 @@ import 'package:fclub/feature/home/data/models/user_group.dart';
 import 'package:fclub/feature/home/data/repositories/group_repository.dart';
 import 'package:fclub/feature/home/presentation/provider/group_bootstrap_provider.dart';
 import 'package:fclub/feature/home/presentation/provider/group_session_provider.dart';
-import 'package:fclub/feature/home/presentation/provider/user_groups_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -73,24 +72,6 @@ void main() {
       expect(local.groupId, isNull);
     },
   );
-
-  test('group list loads and revalidates the selected membership', () async {
-    final repository = _MembershipRepository(
-      membership: membership,
-      memberships: const [membership],
-    );
-    final provider = UserGroupsProvider(repository);
-
-    await provider.load(userId: 'user-1');
-    final selected = await provider.select(
-      userId: 'user-1',
-      groupId: 'group-1',
-    );
-
-    expect(provider.groups, const [membership]);
-    expect(selected, membership);
-    expect(repository.validatedGroupId, 'group-1');
-  });
 }
 
 class _MemoryGroupSelection implements GroupSelectionLocalDataSource {
@@ -124,10 +105,9 @@ class _MemoryGroupSelection implements GroupSelectionLocalDataSource {
 }
 
 class _MembershipRepository implements GroupRepository {
-  _MembershipRepository({this.membership, this.memberships = const []});
+  _MembershipRepository({this.membership});
 
   final UserGroup? membership;
-  final List<UserGroup> memberships;
   String? validatedGroupId;
   String? validatedUserId;
 
@@ -139,11 +119,6 @@ class _MembershipRepository implements GroupRepository {
     validatedUserId = userId;
     validatedGroupId = groupId;
     return membership?.id == groupId ? membership : null;
-  }
-
-  @override
-  Future<List<UserGroup>> getUserGroups({required String userId}) async {
-    return memberships;
   }
 
   @override

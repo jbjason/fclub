@@ -4,10 +4,10 @@ import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_event_provider.dart';
 import 'package:fclub/feature/tour/presentation/screens/tour_summary_screen.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:fclub/feature/tour/presentation/widgets/shared/tour_state_panel.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_add_expense_sheet.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_add_extra_payment_sheet.dart';
+import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_add_personal_expense_sheet.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_budget_dialog.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_budget_meter.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_cost_manage_fab.dart';
@@ -64,14 +64,17 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
       ),
       body: SafeArea(
         child: FeatureAmbientBackground(
-          accent: TourPalette.ocean,
-          secondaryAccent: TourPalette.orchid,
+          accent: MyColor.secondary,
+          secondaryAccent: MyColor.primary,
           child: _body(provider),
         ),
       ),
-      floatingActionButton: provider.canEdit && !provider.isLoading
+      floatingActionButton:
+          provider.canAddPersonalExpense && !provider.isLoading
           ? TourCostManageFab(
+              canManageShared: provider.canEdit,
               onAddExpense: () => showAddExpenseSheet(context),
+              onAddPersonalExpense: () => showAddPersonalExpenseSheet(context),
               onAddExtraPayment: () => showAddExtraPaymentSheet(context),
             )
           : null,
@@ -111,14 +114,14 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
                   label: 'collected'.tr(),
                   amount: summary.totalCollected,
                   icon: Icons.savings_rounded,
-                  color: TourPalette.lagoon,
+                  color: MyColor.success,
                 ),
                 SizedBox(width: 9.w),
                 TourStatCard(
                   label: 'spent'.tr(),
                   amount: summary.totalSpent,
                   icon: Icons.local_activity_rounded,
-                  color: TourPalette.sunset,
+                  color: MyColor.warning,
                 ),
                 SizedBox(width: 9.w),
                 TourStatCard(
@@ -126,7 +129,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
                   amount: summary.balance,
                   icon: Icons.account_balance_wallet_rounded,
                   color: summary.balance >= 0
-                      ? TourPalette.ocean
+                      ? MyColor.secondary
                       : MyColor.error,
                 ),
               ],
@@ -149,9 +152,9 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
           delegate: TourTabBarHeaderDelegate(
             TabBar(
               controller: _tabController,
-              labelColor: TourPalette.ocean,
+              labelColor: Theme.of(context).colorScheme.primary,
               unselectedLabelColor: Theme.of(context).colorScheme.outline,
-              indicatorColor: TourPalette.sunset,
+              indicatorColor: Theme.of(context).colorScheme.primary,
               indicatorWeight: 3,
               tabs: [
                 Tab(text: 'expenses'.tr()),
@@ -167,8 +170,14 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         children: [
           TourExpensesTab(
             expenses: provider.expenses,
+            personalExpenses: provider.personalExpenses,
             members: provider.members,
+            personalLoading: provider.isLoadingPersonalExpenses,
+            personalError: provider.personalExpensesError,
             onDelete: provider.canEdit ? _deleteExpense : null,
+            onDeletePersonal: provider.canAddPersonalExpense
+                ? _deletePersonalExpense
+                : null,
           ),
           TourPaymentsTab(
             payments: provider.extraPayments,
@@ -240,6 +249,12 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
 
   void _deleteExpense(String expenseId) {
     _run(() => context.read<TourEventProvider>().deleteExpense(expenseId));
+  }
+
+  void _deletePersonalExpense(String expenseId) {
+    _run(
+      () => context.read<TourEventProvider>().deletePersonalExpense(expenseId),
+    );
   }
 
   void _deletePayment(String paymentId) {

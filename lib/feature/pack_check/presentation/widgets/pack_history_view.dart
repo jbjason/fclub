@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -7,7 +9,6 @@ import '../../data/model/pack_session.dart';
 import '../provider/pack_check_provider.dart';
 import 'pack_history_tile.dart';
 import 'shared/pack_card_shell.dart';
-import 'shared/pack_palette.dart';
 import 'shared/pack_section_header.dart';
 
 class PackHistoryView extends StatelessWidget {
@@ -69,7 +70,7 @@ class PackHistoryView extends StatelessWidget {
       builder: (dialogContext) => AlertDialog(
         icon: const Icon(
           Icons.history_toggle_off_rounded,
-          color: PackPalette.rose,
+          color: MyColor.error,
         ),
         title: Text(
           'pack_clear_history_title'.tr(),
@@ -89,7 +90,7 @@ class PackHistoryView extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: PackPalette.rose),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
             child: Text('pack_clear'.tr()),
           ),
         ],
@@ -111,13 +112,13 @@ class _CreateSessionButton extends StatelessWidget {
       width: double.infinity,
       height: 58,
       decoration: BoxDecoration(
-        gradient: PackPalette.actionGradient,
+        gradient: context.appColors.actionGradient,
         borderRadius: BorderRadius.circular(19),
         boxShadow: onTap == null
             ? null
             : [
                 BoxShadow(
-                  color: PackPalette.violet.withValues(alpha: .25),
+                  color: MyColor.primary.withValues(alpha: .25),
                   blurRadius: 22,
                   offset: const Offset(0, 9),
                 ),
@@ -158,7 +159,7 @@ class _EmptyHistory extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     return Center(
       child: PackCardShell(
-        accent: PackPalette.cyan,
+        accent: MyColor.secondary,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -167,7 +168,7 @@ class _EmptyHistory extends StatelessWidget {
               width: 62,
               height: 62,
               decoration: BoxDecoration(
-                gradient: PackPalette.actionGradient,
+                gradient: context.appColors.actionGradient,
                 borderRadius: BorderRadius.circular(21),
               ),
               child: const Icon(

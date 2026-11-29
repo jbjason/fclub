@@ -18,6 +18,7 @@ abstract final class ClubPaymentModel {
       reviewedBy: _nullableText(data['reviewedBy']),
       reviewedAt: _date(data['reviewedAt']),
       note: _nullableText(data['note']),
+      imageUrl: _nullableText(data['imageUrl']),
     );
   }
 

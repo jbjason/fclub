@@ -1,12 +1,12 @@
 import 'dart:io';
 
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../data/model/pack_item.dart';
 import '../../data/pack_item_icons.dart';
-import 'pack_item_card.dart' show packCheckAccentStart, packCheckAccentEnd;
 
 /// A single checklist row used in check (return-verify) mode.
 ///
@@ -39,23 +39,21 @@ class PackChecklistTile extends StatelessWidget {
           gradient: checked
               ? LinearGradient(
                   colors: [
-                    packCheckAccentEnd.withValues(alpha: isDark ? 0.18 : 0.10),
-                    packCheckAccentStart.withValues(
-                      alpha: isDark ? 0.12 : 0.06,
-                    ),
+                    MyColor.secondary.withValues(alpha: isDark ? 0.18 : 0.10),
+                    MyColor.primary.withValues(alpha: isDark ? 0.12 : 0.06),
                   ],
                 )
               : null,
           border: Border.all(
             color: checked
-                ? packCheckAccentEnd.withValues(alpha: isDark ? 0.5 : 0.35)
+                ? MyColor.secondary.withValues(alpha: isDark ? 0.5 : 0.35)
                 : colorScheme.outlineVariant.withValues(alpha: 0.5),
             width: 1,
           ),
           boxShadow: checked
               ? [
                   BoxShadow(
-                    color: packCheckAccentEnd.withValues(
+                    color: MyColor.secondary.withValues(
                       alpha: isDark ? 0.22 : 0.12,
                     ),
                     blurRadius: 10,
@@ -90,7 +88,7 @@ class PackChecklistTile extends StatelessWidget {
                 shape: BoxShape.circle,
                 gradient: checked
                     ? const LinearGradient(
-                        colors: [packCheckAccentEnd, packCheckAccentStart],
+                        colors: [MyColor.secondary, MyColor.primary],
                       )
                     : null,
                 border: checked
@@ -136,7 +134,7 @@ class _TileVisual extends StatelessWidget {
     return ShaderMask(
       shaderCallback: (b) => LinearGradient(
         colors: checked
-            ? [packCheckAccentEnd, packCheckAccentStart]
+            ? [MyColor.secondary, MyColor.primary]
             : [
                 colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                 colorScheme.onSurfaceVariant.withValues(alpha: 0.4),

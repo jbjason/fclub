@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
@@ -257,25 +258,32 @@ class _TransactionHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
     final isExpense = type == LockerTransactionType.expense;
-    final accent = isExpense ? MyColor.tertiary : MyColor.success;
+    final accent = isExpense ? colors.tertiary : colors.success;
+
     return Container(
       padding: EdgeInsets.all(20.w),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(27.r),
         gradient: LinearGradient(
-          colors: isExpense
-              ? const [Color(0xFF4A1029), Color(0xFF9D174D), Color(0xFF6D28D9)]
-              : const [Color(0xFF063A35), Color(0xFF087E70), Color(0xFF3946B7)],
+          colors: [
+            accent.withValues(alpha: colors.isDark ? .24 : .14),
+            colors.heroEnd,
+          ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
+        border: Border.all(
+          color: accent.withValues(alpha: colors.isDark ? .36 : .24),
+        ),
         boxShadow: [
           BoxShadow(
-            color: accent.withValues(alpha: .25),
-            blurRadius: 28,
+            color: accent.withValues(alpha: colors.isDark ? .16 : .10),
+            blurRadius: 22,
             spreadRadius: -8,
-            offset: const Offset(0, 13),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
@@ -286,7 +294,7 @@ class _TransactionHero extends StatelessWidget {
             bottom: -16.h,
             child: Icon(
               isExpense ? Icons.receipt_long_rounded : Icons.savings_rounded,
-              color: Colors.white.withValues(alpha: .08),
+              color: accent.withValues(alpha: colors.isDark ? .14 : .08),
               size: 94.r,
             ),
           ),
@@ -296,11 +304,9 @@ class _TransactionHero extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: .13),
+                  color: accent.withValues(alpha: .14),
                   borderRadius: BorderRadius.circular(20.r),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: .16),
-                  ),
+                  border: Border.all(color: accent.withValues(alpha: .28)),
                 ),
                 child: Text(
                   (isExpense
@@ -308,7 +314,7 @@ class _TransactionHero extends StatelessWidget {
                           : 'locker_new_contribution_kicker')
                       .tr(),
                   style: TextStyle(
-                    color: Colors.white,
+                    color: accent,
                     fontFamily: MyString.rubikMedium,
                     fontSize: 8.sp,
                     fontWeight: FontWeight.w700,
@@ -323,7 +329,7 @@ class _TransactionHero extends StatelessWidget {
                         : 'locker_contribution_headline')
                     .tr(),
                 style: TextStyle(
-                  color: Colors.white,
+                  color: colorScheme.onSurface,
                   fontFamily: MyString.poppinsBold,
                   fontSize: 21.sp,
                   fontWeight: FontWeight.w800,
@@ -339,7 +345,7 @@ class _TransactionHero extends StatelessWidget {
                           : 'locker_contribution_description')
                       .tr(),
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: .7),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
                     fontSize: 9.5.sp,
                     height: 1.35,

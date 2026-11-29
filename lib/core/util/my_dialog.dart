@@ -3,6 +3,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:elegant_notification/elegant_notification.dart';
 import 'package:elegant_notification/resources/arrays.dart';
 import 'package:elegant_notification/resources/stacked_options.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 
 class MyDialog {
@@ -32,7 +33,7 @@ class MyDialog {
         style: Theme.of(context).textTheme.bodyLarge!,
       ),
       shadow: BoxShadow(
-        color: Colors.green.withValues(alpha: 0.2),
+        color: MyColor.success.withValues(alpha: 0.2),
         spreadRadius: 2,
         blurRadius: 5,
         offset: const Offset(0, 4),
@@ -66,7 +67,7 @@ class MyDialog {
         style: Theme.of(context).textTheme.bodyLarge!,
       ),
       shadow: BoxShadow(
-        color: Color(0xFF01204E).withValues(alpha: 0.2),
+        color: MyColor.primary.withValues(alpha: 0.2),
         spreadRadius: 2,
         blurRadius: 5,
         offset: const Offset(0, 4),

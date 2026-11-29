@@ -268,6 +268,7 @@ class ClubProvider with ChangeNotifier {
     required DateTime month,
     required PaymentMethod paymentMethod,
     String? note,
+    String? imageUrl,
   }) async {
     final userId = _requireUserId();
     final selectedMemberId = isAdmin ? memberId : (currentMember?.id ?? userId);
@@ -285,6 +286,7 @@ class ClubProvider with ChangeNotifier {
         paymentMethod: paymentMethod,
         submittedBy: userId,
         note: note,
+        imageUrl: imageUrl,
       ),
     );
   }

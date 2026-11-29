@@ -1,10 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_event.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_status_badge.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniEventCard extends StatelessWidget {
   const KurbaniEventCard({
@@ -25,35 +26,35 @@ class KurbaniEventCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final accent = event.isActive
-        ? KurbaniPalette.emerald
-        : KurbaniPalette.violet;
+    final accent = event.isActive ? MyColor.success : MyColor.primary;
     final locale = context.locale.toString();
     return KurbaniCardShell(
       accent: accent,
       onTap: onOpen,
-      padding: const EdgeInsets.all(16),
+      borderRadius: BorderRadius.circular(18.r),
+      padding: EdgeInsets.all(12.w),
       child: Row(
         children: [
           Container(
-            width: 50,
-            height: 50,
+            width: 42.r,
+            height: 42.r,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [accent, KurbaniPalette.cyan],
+                colors: [accent, MyColor.secondary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(13.r),
             ),
             child: Icon(
               event.isActive
                   ? Icons.auto_awesome_rounded
                   : Icons.history_rounded,
               color: Colors.white,
+              size: 20.r,
             ),
           ),
-          const SizedBox(width: 13),
+          SizedBox(width: 11.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,17 +66,18 @@ class KurbaniEventCard extends StatelessWidget {
                         event.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: MyString.poppinsBold,
-                          fontSize: 14,
+                          fontSize: 13.sp,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
+                    SizedBox(width: 6.w),
                     KurbaniStatusBadge(status: event.status),
                   ],
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: 4.h),
                 Text(
                   'kurbani_event_created'.tr(
                     namedArgs: {
@@ -85,7 +87,7 @@ class KurbaniEventCard extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 10,
+                    fontSize: 9.5.sp,
                   ),
                 ),
               ],
@@ -108,7 +110,7 @@ class KurbaniEventCard extends StatelessWidget {
               ],
             )
           else
-            Icon(Icons.chevron_right_rounded, color: colors.outline),
+            Icon(Icons.chevron_right_rounded, color: colors.outline, size: 20.r),
         ],
       ),
     );

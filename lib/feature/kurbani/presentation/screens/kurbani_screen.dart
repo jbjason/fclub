@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
@@ -12,10 +13,12 @@ import 'package:fclub/feature/kurbani/presentation/widgets/overview/kurbani_even
 import 'package:fclub/feature/kurbani/presentation/widgets/overview/kurbani_event_setup_sheet.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/overview/kurbani_overview_hero.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/overview/kurbani_project_setup_panel.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
+import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_pagination_footer.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_section_header.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_state_panel.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class KurbaniScreen extends StatefulWidget {
@@ -26,11 +29,24 @@ class KurbaniScreen extends StatefulWidget {
 }
 
 class _KurbaniScreenState extends State<KurbaniScreen> {
+  static const int _historyPageSize = 10;
+  int _visibleHistoryLimit = _historyPageSize;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.read<KurbaniProvider>().initialize();
+    });
+  }
+
+  void _loadMoreHistory(int totalCount) {
+    if (_visibleHistoryLimit >= totalCount) return;
+    setState(() {
+      _visibleHistoryLimit = (_visibleHistoryLimit + _historyPageSize).clamp(
+        0,
+        totalCount,
+      );
     });
   }
 
@@ -53,21 +69,22 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
             ),
             Text(
               'kurbani_page_kicker'.tr(),
-              style: const TextStyle(
-                color: KurbaniPalette.emerald,
+              style: TextStyle(
+                color: MyColor.primary,
                 fontFamily: MyString.rubikMedium,
-                fontSize: 8,
+                fontSize: 8.sp,
                 fontWeight: FontWeight.w700,
-                letterSpacing: 1.5,
+                letterSpacing: 1.4,
               ),
             ),
           ],
         ),
       ),
       body: SafeArea(
+        bottom: false,
         child: FeatureAmbientBackground(
-          accent: KurbaniPalette.emerald,
-          secondaryAccent: KurbaniPalette.violet,
+          accent: MyColor.primary,
+          secondaryAccent: MyColor.secondary,
           child: _body(provider),
         ),
       ),
@@ -76,11 +93,19 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
               provider.canManage &&
               provider.activeEvent == null
           ? FloatingActionButton.extended(
-              backgroundColor: KurbaniPalette.emerald,
-              foregroundColor: Colors.white,
+              backgroundColor: MyColor.primary,
+              foregroundColor: MyColor.onPrimary,
+              shape: const StadiumBorder(),
               onPressed: provider.isSubmitting ? null : _openEventSetup,
-              icon: const Icon(Icons.add_rounded),
-              label: Text('kurbani_new_event'.tr()),
+              icon: Icon(CupertinoIcons.add_circled_solid, size: 19.r),
+              label: Text(
+                'kurbani_new_event'.tr(),
+                style: TextStyle(
+                  fontFamily: MyString.poppinsMedium,
+                  fontSize: 12.sp,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             )
           : null,
     );
@@ -88,7 +113,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
 
   Widget _body(KurbaniProvider provider) {
     if (provider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: CupertinoActivityIndicator());
     }
     if (provider.loadError != null) {
       return KurbaniStatePanel(
@@ -103,79 +128,128 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
 
     final active = provider.activeEvent;
     final completed = provider.completedEvents;
-    return RefreshIndicator(
-      onRefresh: () => provider.initialize(force: true),
-      child: ListView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 110),
-        children: [
-          KurbaniOverviewHero(
-            projectName: provider.projectName,
-            activeEvent: active,
-            completedCount: completed.length,
+    final shownHistoryCount = completed.length.clamp(0, _visibleHistoryLimit);
+    final pagedHistory = completed
+        .take(shownHistoryCount)
+        .toList(growable: false);
+
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) {
+        if (notification is ScrollUpdateNotification &&
+            notification.metrics.pixels >=
+                notification.metrics.maxScrollExtent - 160 &&
+            shownHistoryCount < completed.length) {
+          _loadMoreHistory(completed.length);
+        }
+        return false;
+      },
+      child: RefreshIndicator(
+        onRefresh: () => provider.initialize(force: true),
+        child: CustomScrollView(
+          key: const PageStorageKey<String>('kurbani-overview-scroll'),
+          physics: const BouncingScrollPhysics(
+            parent: AlwaysScrollableScrollPhysics(),
           ),
-          const SizedBox(height: 24),
-          KurbaniSectionHeader(
-            title: 'kurbani_current_event'.tr(),
-            subtitle: active == null
-                ? 'kurbani_no_current_event'.tr()
-                : 'kurbani_current_event_hint'.tr(),
-            icon: Icons.auto_awesome_rounded,
-            accent: KurbaniPalette.emerald,
-          ),
-          const SizedBox(height: 11),
-          if (active == null)
-            KurbaniStatePanel(
-              icon: Icons.nightlight_outlined,
-              title: 'kurbani_ready_for_event'.tr(),
-              message: provider.canManage
-                  ? 'kurbani_ready_admin_message'.tr()
-                  : 'kurbani_ready_member_message'.tr(),
-            )
-          else
-            KurbaniEventCard(
-              event: active,
-              canManage: provider.canManage,
-              onOpen: () => _openManagement(active),
-              onComplete: () => _confirmComplete(active),
-              onDelete: () => _confirmDelete(active),
-            ),
-          const SizedBox(height: 25),
-          KurbaniSectionHeader(
-            title: 'kurbani_event_history'.tr(),
-            subtitle: 'kurbani_history_count'.tr(
-              namedArgs: {'count': '${completed.length}'},
-            ),
-            icon: Icons.history_rounded,
-            accent: KurbaniPalette.violet,
-          ),
-          const SizedBox(height: 11),
-          if (completed.isEmpty)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 28),
-              child: Text(
-                'kurbani_no_history'.tr(),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontFamily: MyString.rubikRegular,
-                  fontSize: 12,
+          slivers: [
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(16.w, 10.h, 16.w, 0),
+              sliver: SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    KurbaniOverviewHero(
+                      projectName: provider.projectName,
+                      activeEvent: active,
+                      completedCount: completed.length,
+                    ),
+                    SizedBox(height: 16.h),
+                    KurbaniSectionHeader(
+                      title: 'kurbani_current_event'.tr(),
+                      subtitle: active == null
+                          ? 'kurbani_no_current_event'.tr()
+                          : 'kurbani_current_event_hint'.tr(),
+                      icon: Icons.auto_awesome_rounded,
+                      accent: MyColor.success,
+                    ),
+                    SizedBox(height: 9.h),
+                    if (active == null)
+                      KurbaniStatePanel(
+                        compact: true,
+                        icon: Icons.nightlight_outlined,
+                        title: 'kurbani_ready_for_event'.tr(),
+                        message: provider.canManage
+                            ? 'kurbani_ready_admin_message'.tr()
+                            : 'kurbani_ready_member_message'.tr(),
+                      )
+                    else
+                      KurbaniEventCard(
+                        event: active,
+                        canManage: provider.canManage,
+                        onOpen: () => _openManagement(active),
+                        onComplete: () => _confirmComplete(active),
+                        onDelete: () => _confirmDelete(active),
+                      ),
+                    SizedBox(height: 18.h),
+                    KurbaniSectionHeader(
+                      title: 'kurbani_event_history'.tr(),
+                      subtitle: 'kurbani_history_count'.tr(
+                        namedArgs: {'count': '${completed.length}'},
+                      ),
+                      icon: Icons.history_rounded,
+                      accent: MyColor.primary,
+                    ),
+                    SizedBox(height: 9.h),
+                  ],
                 ),
               ),
-            )
-          else
-            ...completed.map(
-              (event) => Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: KurbaniEventCard(
-                  event: event,
-                  canManage: provider.canManage,
-                  onOpen: () => _openManagement(event),
-                  onDelete: () => _confirmDelete(event),
+            ),
+            if (completed.isEmpty)
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 96.h),
+                sliver: SliverToBoxAdapter(
+                  child: Text(
+                    'kurbani_no_history'.tr(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      fontFamily: MyString.rubikRegular,
+                      fontSize: 11.sp,
+                    ),
+                  ),
+                ),
+              )
+            else ...[
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                sliver: SliverList.builder(
+                  itemCount: pagedHistory.length,
+                  itemBuilder: (context, index) {
+                    final event = pagedHistory[index];
+                    return Padding(
+                      padding: EdgeInsets.only(bottom: 8.h),
+                      child: KurbaniEventCard(
+                        event: event,
+                        canManage: provider.canManage,
+                        onOpen: () => _openManagement(event),
+                        onDelete: () => _confirmDelete(event),
+                      ),
+                    );
+                  },
                 ),
               ),
-            ),
-        ],
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 96.h),
+                sliver: SliverToBoxAdapter(
+                  child: KurbaniPaginationFooter(
+                    shownCount: shownHistoryCount,
+                    totalCount: completed.length,
+                    onLoadMore: () => _loadMoreHistory(completed.length),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -198,7 +272,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
     final authService = context.read<FirebaseAuthService>();
     Navigator.push<void>(
       context,
-      MaterialPageRoute(
+      CupertinoPageRoute(
         builder: (_) => ChangeNotifierProvider(
           create: (_) => KurbaniEventProvider(
             repository: repository,
@@ -244,7 +318,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
     builder: (dialogContext) => AlertDialog(
       icon: Icon(
         destructive ? Icons.delete_outline_rounded : Icons.task_alt_rounded,
-        color: destructive ? KurbaniPalette.rose : KurbaniPalette.emerald,
+        color: destructive ? MyColor.error : MyColor.success,
       ),
       title: Text(title),
       content: Text(message),
@@ -255,9 +329,7 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
         ),
         FilledButton(
           style: FilledButton.styleFrom(
-            backgroundColor: destructive
-                ? KurbaniPalette.rose
-                : KurbaniPalette.emerald,
+            backgroundColor: destructive ? MyColor.error : MyColor.success,
           ),
           onPressed: () => Navigator.pop(dialogContext, true),
           child: Text(confirmLabel),

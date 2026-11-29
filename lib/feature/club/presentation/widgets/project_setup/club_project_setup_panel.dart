@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
@@ -147,35 +148,27 @@ class _ClubSetupHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
     return Container(
       padding: EdgeInsets.all(22.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF40158B), Color(0xFF8B3FD9), Color(0xFF078B94)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: MyColor.primary.withValues(alpha: .26),
-            blurRadius: 28,
-            spreadRadius: -7,
-            offset: const Offset(0, 13),
-          ),
-        ],
-      ),
+      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(28.r)),
       child: Row(
         children: [
           Container(
             width: 58.r,
             height: 58.r,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .14),
+              color: colors.heroPillBackground,
               borderRadius: BorderRadius.circular(19.r),
-              border: Border.all(color: Colors.white.withValues(alpha: .2)),
+              border: Border.all(color: colors.heroPillBorder),
             ),
-            child: Icon(Icons.savings_rounded, color: Colors.white, size: 28.r),
+            child: Icon(
+              Icons.savings_rounded,
+              color: colorScheme.primary,
+              size: 28.r,
+            ),
           ),
           SizedBox(width: 15.w),
           Expanded(
@@ -185,7 +178,7 @@ class _ClubSetupHero extends StatelessWidget {
                 Text(
                   'club_setup_hero_kicker'.tr(),
                   style: TextStyle(
-                    color: MyColor.cyanGlow,
+                    color: colorScheme.primary,
                     fontFamily: MyString.rubikMedium,
                     fontSize: 8.5.sp,
                     fontWeight: FontWeight.w700,
@@ -196,7 +189,7 @@ class _ClubSetupHero extends StatelessWidget {
                 Text(
                   'club_setup_hero_title'.tr(),
                   style: TextStyle(
-                    color: Colors.white,
+                    color: colorScheme.onSurface,
                     fontFamily: MyString.poppinsBold,
                     fontSize: 20.sp,
                     fontWeight: FontWeight.w800,
@@ -207,7 +200,7 @@ class _ClubSetupHero extends StatelessWidget {
                 Text(
                   'club_setup_hero_subtitle'.tr(),
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: .7),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
                     fontSize: 9.sp,
                   ),

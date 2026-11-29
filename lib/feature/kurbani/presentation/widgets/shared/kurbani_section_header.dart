@@ -1,5 +1,6 @@
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniSectionHeader extends StatelessWidget {
   const KurbaniSectionHeader({
@@ -21,33 +22,37 @@ class KurbaniSectionHeader extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 38,
-          height: 38,
+          width: 34.r,
+          height: 34.r,
           decoration: BoxDecoration(
             color: accent.withValues(alpha: .13),
-            borderRadius: BorderRadius.circular(13),
+            borderRadius: BorderRadius.circular(11.r),
           ),
-          child: Icon(icon, color: accent, size: 19),
+          child: Icon(icon, color: accent, size: 17.r),
         ),
-        const SizedBox(width: 11),
+        SizedBox(width: 10.w),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 14,
+                  fontSize: 12.5.sp,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               Text(
                 subtitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   color: colors.onSurfaceVariant,
                   fontFamily: MyString.rubikRegular,
-                  fontSize: 10,
+                  fontSize: 9.5.sp,
                 ),
               ),
             ],

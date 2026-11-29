@@ -1,7 +1,7 @@
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniEventMemberTile extends StatelessWidget {
@@ -23,7 +23,7 @@ class KurbaniEventMemberTile extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8),
       child: Material(
         color: selected
-            ? KurbaniPalette.emerald.withValues(alpha: .1)
+            ? MyColor.primary.withValues(alpha: .1)
             : colors.surface.withValues(alpha: .5),
         borderRadius: BorderRadius.circular(17),
         child: InkWell(

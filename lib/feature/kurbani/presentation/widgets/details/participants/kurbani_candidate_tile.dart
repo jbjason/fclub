@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniCandidateTile extends StatelessWidget {
@@ -26,7 +26,7 @@ class KurbaniCandidateTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: .52),
         borderRadius: BorderRadius.circular(17),
-        border: Border.all(color: KurbaniPalette.violet.withValues(alpha: .14)),
+        border: Border.all(color: MyColor.primary.withValues(alpha: .14)),
       ),
       child: Row(
         children: [

@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -6,7 +8,6 @@ import 'package:provider/provider.dart';
 
 import '../../data/pack_item_icons.dart';
 import '../provider/pack_check_provider.dart';
-import 'shared/pack_palette.dart';
 
 class PackAddItemDialog extends StatefulWidget {
   const PackAddItemDialog({super.key});
@@ -77,8 +78,11 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
             children: [
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 10, 12, 18),
-                decoration: const BoxDecoration(
-                  gradient: PackPalette.heroGradient,
+                decoration: BoxDecoration(
+                  gradient: context.appColors.heroGradient,
+                  border: Border(
+                    bottom: BorderSide(color: context.appColors.heroBorder),
+                  ),
                 ),
                 child: Column(
                   children: [
@@ -86,7 +90,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                       width: 46,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: .3),
+                        color: colors.outlineVariant,
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
@@ -97,20 +101,23 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: .12),
+                            color: context.appColors.heroPillBackground,
                             borderRadius: BorderRadius.circular(17),
+                            border: Border.all(
+                              color: context.appColors.heroPillBorder,
+                            ),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.add_photo_alternate_rounded,
-                            color: PackPalette.cyan,
+                            color: colors.primary,
                           ),
                         ),
                         const SizedBox(width: 13),
                         Expanded(
                           child: Text(
                             'pack_add_custom_item'.tr(),
-                            style: const TextStyle(
-                              color: Colors.white,
+                            style: TextStyle(
+                              color: colors.onSurface,
                               fontFamily: MyString.poppinsBold,
                               fontSize: 19,
                               fontWeight: FontWeight.w800,
@@ -120,7 +127,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                         IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.close_rounded),
-                          color: Colors.white70,
+                          color: colors.onSurfaceVariant,
                         ),
                       ],
                     ),
@@ -155,7 +162,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
                           borderSide: const BorderSide(
-                            color: PackPalette.violet,
+                            color: MyColor.primary,
                             width: 1.4,
                           ),
                         ),
@@ -188,7 +195,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                               width: 52,
                               decoration: BoxDecoration(
                                 gradient: selected
-                                    ? PackPalette.actionGradient
+                                    ? context.appColors.actionGradient
                                     : null,
                                 color: selected
                                     ? null
@@ -205,7 +212,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                               child: Icon(
                                 icon,
                                 color: selected
-                                    ? Colors.white
+                                    ? colors.onPrimary
                                     : colors.onSurfaceVariant,
                               ),
                             ),
@@ -220,7 +227,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                           child: _ActionTile(
                             icon: Icons.add_circle_outline_rounded,
                             label: 'pack_add_icon_item'.tr(),
-                            color: PackPalette.violet,
+                            color: MyColor.primary,
                             onTap: _submit,
                           ),
                         ),
@@ -229,7 +236,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                           child: _ActionTile(
                             icon: Icons.camera_alt_rounded,
                             label: 'pack_take_photo'.tr(),
-                            color: PackPalette.cyan,
+                            color: MyColor.secondary,
                             onTap: () => _submit(source: ImageSource.camera),
                           ),
                         ),
@@ -238,7 +245,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                           child: _ActionTile(
                             icon: Icons.photo_library_rounded,
                             label: 'pack_from_gallery'.tr(),
-                            color: PackPalette.emerald,
+                            color: MyColor.success,
                             onTap: () => _submit(source: ImageSource.gallery),
                           ),
                         ),

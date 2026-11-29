@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
@@ -156,18 +157,11 @@ class LockerParticipantAvatar extends StatelessWidget {
   final LockerParticipant participant;
   final double size;
 
-  static const _gradients = <List<Color>>[
-    [MyColor.secondary, Color(0xFF2563EB)],
-    [MyColor.primary, Color(0xFF7C3AED)],
-    [MyColor.tertiary, Color(0xFFDB2777)],
-    [MyColor.success, Color(0xFF047857)],
-    [MyColor.warning, Color(0xFFEA580C)],
-  ];
-
   @override
   Widget build(BuildContext context) {
+    const gradients = AppThemeColors.avatarGradients;
     final gradient =
-        _gradients[participant.id.hashCode.abs() % _gradients.length];
+        gradients[participant.id.hashCode.abs() % gradients.length];
     final initial = participant.username.trim().isEmpty
         ? '?'
         : participant.username.trim().characters.first.toUpperCase();

@@ -34,79 +34,84 @@ class TourPaymentsTab extends StatelessWidget {
 
     final colorScheme = Theme.of(context).colorScheme;
 
-    return ListView.builder(
-      padding: EdgeInsets.all(16.w),
-      itemCount: payments.length,
-      itemBuilder: (context, index) {
-        final payment = payments[index];
-        final member = members.firstWhereOrNull(
-          (m) => m.id == payment.memberId,
-        );
-        return TourCardShell(
-          accent: MyColor.success,
-          margin: EdgeInsets.only(bottom: 10.h),
-          borderRadius: BorderRadius.circular(14.r),
-          child: Row(
-            children: [
-              TourMemberAvatar(
-                name: member?.name ?? 'Unknown',
-                colorIndex: member?.avatarColorIndex ?? 0,
-                radius: 18.r,
-              ),
-              SizedBox(width: 10.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      member?.name ?? 'Unknown',
-                      style: TextStyle(
-                        fontFamily: MyString.poppinsMedium,
-                        fontWeight: FontWeight.w600,
-                        fontSize: 14.sp,
-                      ),
-                    ),
-                    if (payment.note != null && payment.note!.isNotEmpty)
+    return Scrollbar(
+      child: ListView.builder(
+        padding: EdgeInsets.all(16.w),
+        itemCount: payments.length,
+        itemBuilder: (context, index) {
+          final payment = payments[index];
+          final member = members.firstWhereOrNull(
+            (m) => m.id == payment.memberId,
+          );
+          return TourCardShell(
+            accent: MyColor.success,
+            margin: EdgeInsets.only(bottom: 10.h),
+            borderRadius: BorderRadius.circular(14.r),
+            child: Row(
+              children: [
+                TourMemberAvatar(
+                  name: member?.name ?? 'Unknown',
+                  colorIndex: member?.avatarColorIndex ?? 0,
+                  radius: 18.r,
+                ),
+                SizedBox(width: 10.w),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        payment.note!,
+                        member?.name ?? 'Unknown',
                         style: TextStyle(
-                          fontSize: 11.sp,
-                          color: colorScheme.onSurfaceVariant,
+                          fontFamily: MyString.poppinsMedium,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14.sp,
                         ),
                       ),
-                  ],
-                ),
-              ),
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.h),
-                decoration: BoxDecoration(
-                  color: MyColor.success.withValues(alpha: 0.12),
-                  borderRadius: BorderRadius.circular(10.r),
-                ),
-                child: Text(
-                  '+${CurrencyFormatter.format(payment.amount)}',
-                  style: TextStyle(
-                    fontFamily: MyString.poppinsBold,
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12.sp,
-                    color: MyColor.success,
+                      if (payment.note != null && payment.note!.isNotEmpty)
+                        Text(
+                          payment.note!,
+                          style: TextStyle(
+                            fontSize: 11.sp,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-              ),
-              if (onDelete != null)
-                IconButton(
-                  tooltip: 'delete'.tr(),
-                  onPressed: () => onDelete!(payment.id),
-                  icon: Icon(
-                    Icons.delete_outline_rounded,
-                    color: colorScheme.error,
-                    size: 19.r,
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 6.h,
+                  ),
+                  decoration: BoxDecoration(
+                    color: MyColor.success.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(10.r),
+                  ),
+                  child: Text(
+                    '+${CurrencyFormatter.format(payment.amount)}',
+                    style: TextStyle(
+                      fontFamily: MyString.poppinsBold,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12.sp,
+                      color: MyColor.success,
+                    ),
                   ),
                 ),
-            ],
-          ),
-        );
-      },
+                if (onDelete != null)
+                  IconButton(
+                    tooltip: 'delete'.tr(),
+                    onPressed: () => onDelete!(payment.id),
+                    icon: Icon(
+                      Icons.delete_outline_rounded,
+                      color: colorScheme.error,
+                      size: 19.r,
+                    ),
+                  ),
+              ],
+            ),
+          );
+        },
+      ),
     );
   }
 }

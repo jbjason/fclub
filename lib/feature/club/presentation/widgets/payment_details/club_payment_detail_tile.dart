@@ -4,6 +4,7 @@ import 'package:fclub/feature/club/data/model/club_payment.dart';
 import 'package:fclub/feature/club/presentation/extensions/payment_display_extension.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_card_shell.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_status_badge.dart';
+import 'package:fclub/feature/club/presentation/widgets/shared/club_payment_image_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,26 +24,26 @@ class ClubPaymentDetailTile extends StatelessWidget {
 
     return ClubCardShell(
       accent: payment.status.color,
-      padding: EdgeInsets.all(14.w),
+      padding: EdgeInsets.all(12.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 42.r,
-                height: 42.r,
+                width: 38.r,
+                height: 38.r,
                 decoration: BoxDecoration(
                   color: payment.status.color.withValues(alpha: .12),
-                  borderRadius: BorderRadius.circular(13.r),
+                  borderRadius: BorderRadius.circular(12.r),
                 ),
                 child: Icon(
                   Icons.calendar_month_rounded,
-                  size: 21.r,
+                  size: 19.r,
                   color: payment.status.color,
                 ),
               ),
-              SizedBox(width: 11.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +54,7 @@ class ClubPaymentDetailTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 13.sp,
+                        fontSize: 12.5.sp,
                         color: colors.onSurface,
                       ),
                     ),
@@ -67,18 +68,18 @@ class ClubPaymentDetailTile extends StatelessWidget {
                 CurrencyFormatter.format(payment.amount),
                 style: TextStyle(
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 15.sp,
+                  fontSize: 14.sp,
                   color: colors.onSurface,
                 ),
               ),
             ],
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 9.h),
           Divider(
             height: 1,
             color: payment.status.color.withValues(alpha: .16),
           ),
-          SizedBox(height: 10.h),
+          SizedBox(height: 8.h),
           Wrap(
             spacing: 7.w,
             runSpacing: 7.h,
@@ -126,6 +127,13 @@ class ClubPaymentDetailTile extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+          if (payment.hasImage) ...[
+            SizedBox(height: 10.h),
+            ClubPaymentImagePreview(
+              imageUrl: payment.imageUrl!,
+              title: localizations.formatMonthYear(payment.monthDate),
             ),
           ],
         ],

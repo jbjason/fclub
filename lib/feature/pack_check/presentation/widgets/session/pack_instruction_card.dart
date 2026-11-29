@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 
 import '../shared/pack_card_shell.dart';
-import '../shared/pack_palette.dart';
 
 class PackInstructionCard extends StatelessWidget {
   const PackInstructionCard({super.key, required this.isCheckMode});
@@ -13,7 +13,7 @@ class PackInstructionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final accent = isCheckMode ? PackPalette.cyan : PackPalette.violet;
+    final accent = isCheckMode ? MyColor.secondary : MyColor.primary;
     return PackCardShell(
       accent: accent,
       padding: const EdgeInsets.all(13),

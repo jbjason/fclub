@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_member_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -48,7 +48,7 @@ class TourNewTourStepTwo extends StatelessWidget {
                 padding: EdgeInsets.only(bottom: 8.h),
                 child: Material(
                   color: isSelected
-                      ? TourPalette.ocean.withValues(alpha: .09)
+                      ? colors.primary.withValues(alpha: .09)
                       : colors.surfaceContainerLow,
                   borderRadius: BorderRadius.circular(15.r),
                   child: InkWell(
@@ -63,7 +63,7 @@ class TourNewTourStepTwo extends StatelessWidget {
                         borderRadius: BorderRadius.circular(15.r),
                         border: Border.all(
                           color: isSelected
-                              ? TourPalette.ocean.withValues(alpha: .45)
+                              ? colors.primary.withValues(alpha: .45)
                               : colors.outlineVariant.withValues(alpha: .45),
                         ),
                       ),
@@ -109,9 +109,9 @@ class TourNewTourStepTwo extends StatelessWidget {
                                 ? Icons.check_circle_rounded
                                 : Icons.circle_outlined,
                             color: isMe
-                                ? TourPalette.sunset
+                                ? MyColor.warning
                                 : isSelected
-                                ? TourPalette.ocean
+                                ? colors.primary
                                 : colors.outline,
                           ),
                         ],
@@ -130,8 +130,8 @@ class TourNewTourStepTwo extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: isSubmitting || selectedCount == 0 ? null : onSubmit,
               style: FilledButton.styleFrom(
-                backgroundColor: TourPalette.sunset,
-                foregroundColor: Colors.white,
+                backgroundColor: MyColor.primary,
+                foregroundColor: MyColor.onPrimary,
                 padding: EdgeInsets.symmetric(vertical: 14.h),
               ),
               icon: isSubmitting

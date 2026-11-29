@@ -1,13 +1,13 @@
 import 'dart:io';
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_item.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_session.dart';
 import 'package:fclub/feature/pack_check/data/pack_item_icons.dart';
 import 'package:flutter/material.dart';
-
-import '../shared/pack_palette.dart';
 
 class PackSessionDetailSheet extends StatelessWidget {
   const PackSessionDetailSheet({super.key, required this.session});
@@ -27,6 +27,7 @@ class PackSessionDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final appColors = context.appColors;
     final packed = session.items.where((item) => item.isPacked).toList();
     final date = DateFormat('d MMM y  •  h:mm a').format(session.createdAt);
 
@@ -40,8 +41,9 @@ class PackSessionDetailSheet extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.fromLTRB(20, 10, 12, 18),
-              decoration: const BoxDecoration(
-                gradient: PackPalette.heroGradient,
+              decoration: BoxDecoration(
+                gradient: appColors.heroGradient,
+                border: Border(bottom: BorderSide(color: appColors.heroBorder)),
               ),
               child: Column(
                 children: [
@@ -49,7 +51,7 @@ class PackSessionDetailSheet extends StatelessWidget {
                     width: 46,
                     height: 4,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .3),
+                      color: colors.outlineVariant,
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
@@ -60,12 +62,13 @@ class PackSessionDetailSheet extends StatelessWidget {
                         width: 50,
                         height: 50,
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .12),
+                          color: appColors.heroPillBackground,
                           borderRadius: BorderRadius.circular(17),
+                          border: Border.all(color: appColors.heroPillBorder),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.inventory_2_rounded,
-                          color: PackPalette.cyan,
+                          color: colors.primary,
                         ),
                       ),
                       const SizedBox(width: 13),
@@ -75,8 +78,8 @@ class PackSessionDetailSheet extends StatelessWidget {
                           children: [
                             Text(
                               'pack_packed_items'.tr().toUpperCase(),
-                              style: const TextStyle(
-                                color: PackPalette.cyan,
+                              style: TextStyle(
+                                color: colors.primary,
                                 fontFamily: MyString.rubikMedium,
                                 fontSize: 9,
                                 letterSpacing: 1.2,
@@ -86,8 +89,8 @@ class PackSessionDetailSheet extends StatelessWidget {
                               session.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: colors.onSurface,
                                 fontFamily: MyString.poppinsBold,
                                 fontSize: 19,
                               ),
@@ -95,7 +98,7 @@ class PackSessionDetailSheet extends StatelessWidget {
                             Text(
                               date,
                               style: TextStyle(
-                                color: Colors.white.withValues(alpha: .58),
+                                color: colors.onSurfaceVariant,
                                 fontFamily: MyString.rubikRegular,
                                 fontSize: 10,
                               ),
@@ -106,7 +109,7 @@ class PackSessionDetailSheet extends StatelessWidget {
                       IconButton(
                         onPressed: () => Navigator.pop(context),
                         icon: const Icon(Icons.close_rounded),
-                        color: Colors.white70,
+                        color: colors.onSurfaceVariant,
                       ),
                     ],
                   ),
@@ -158,7 +161,7 @@ class _DetailItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: colors.surfaceContainerHighest.withValues(alpha: .7),
         borderRadius: BorderRadius.circular(19),
-        border: Border.all(color: PackPalette.violet.withValues(alpha: .22)),
+        border: Border.all(color: MyColor.primary.withValues(alpha: .22)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -173,7 +176,7 @@ class _DetailItem extends StatelessWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => const Icon(
                   Icons.broken_image_outlined,
-                  color: PackPalette.violet,
+                  color: MyColor.primary,
                   size: 32,
                 ),
               ),
@@ -181,7 +184,7 @@ class _DetailItem extends StatelessWidget {
           else
             Icon(
               PackItemIcons.resolve(item.iconCodePoint),
-              color: PackPalette.violet,
+              color: MyColor.primary,
               size: 34,
             ),
           const SizedBox(height: 8),

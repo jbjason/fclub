@@ -1,15 +1,16 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/tour/data/models/tour_expense.dart';
 import 'package:flutter/material.dart';
 
 extension TourExpenseCategoryDisplay on TourExpenseCategory {
   String get label => switch (this) {
-    TourExpenseCategory.food => 'Food',
-    TourExpenseCategory.transport => 'Transport',
-    TourExpenseCategory.accommodation => 'Stay',
-    TourExpenseCategory.snacks => 'Snacks',
-    TourExpenseCategory.misc => 'Misc',
-  };
+    TourExpenseCategory.food => 'tour_category_food',
+    TourExpenseCategory.transport => 'tour_category_transport',
+    TourExpenseCategory.accommodation => 'tour_category_stay',
+    TourExpenseCategory.snacks => 'tour_category_snacks',
+    TourExpenseCategory.misc => 'tour_category_misc',
+  }.tr();
 
   IconData get icon => switch (this) {
     TourExpenseCategory.food => Icons.restaurant_rounded,

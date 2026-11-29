@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_session.dart';
 import 'package:flutter/material.dart';
 
 import '../shared/pack_card_shell.dart';
-import '../shared/pack_palette.dart';
 
 class PackResumeSessionCard extends StatelessWidget {
   const PackResumeSessionCard({
@@ -21,7 +21,7 @@ class PackResumeSessionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final accent = isDraft ? PackPalette.amber : PackPalette.violet;
+    final accent = isDraft ? MyColor.warning : MyColor.primary;
 
     return PackCardShell(
       accent: accent,

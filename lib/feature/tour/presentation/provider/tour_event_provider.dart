@@ -7,6 +7,7 @@ import 'package:fclub/feature/tour/data/models/tour_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_extra_payment.dart';
 import 'package:fclub/feature/tour/data/models/tour_failure.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
+import 'package:fclub/feature/tour/data/models/tour_personal_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_summary.dart';
 import 'package:fclub/feature/tour/data/repositories/tour_repository.dart';
 import 'package:fclub/feature/tour/data/services/tour_calculator.dart';
@@ -32,10 +33,14 @@ class TourEventProvider with ChangeNotifier {
   StreamSubscription<List<TourParticipant>>? _participantSubscription;
   StreamSubscription<List<TourExpense>>? _expenseSubscription;
   StreamSubscription<List<TourExtraPayment>>? _paymentSubscription;
+  StreamSubscription<List<TourPersonalExpense>>? _personalExpenseSubscription;
   List<TourParticipant> _participants = const [];
   List<TourParticipantCandidate> _availableParticipants = const [];
   List<TourExpense> _expenses = const [];
   List<TourExtraPayment> _extraPayments = const [];
+  List<TourPersonalExpense> _personalExpenses = const [];
+  bool _isLoadingPersonalExpenses = false;
+  String? _personalExpensesError;
   String? _projectAdminId;
   String? _groupAdminId;
   String? _loadError;
@@ -57,15 +62,24 @@ class TourEventProvider with ChangeNotifier {
       List.unmodifiable(_availableParticipants);
   List<TourExpense> get expenses => List.unmodifiable(_expenses);
   List<TourExtraPayment> get extraPayments => List.unmodifiable(_extraPayments);
+  List<TourPersonalExpense> get personalExpenses =>
+      List.unmodifiable(_personalExpenses);
+  bool get isLoadingPersonalExpenses => _isLoadingPersonalExpenses;
+  String? get personalExpensesError => _personalExpensesError;
   bool get isLoading => _isLoading;
   bool get isSubmitting => _isSubmitting;
   bool get isLoadingParticipants => _isLoadingParticipants;
   String? get loadError => _loadError;
   String? get actionError => _actionError;
   String? get currentUserId => _authService.currentUser?.uid;
-  bool get isAdmin =>
-      currentUserId == _projectAdminId || currentUserId == _groupAdminId;
+  bool get isAdmin {
+    final userId = currentUserId;
+    return userId != null &&
+        (userId == _projectAdminId || userId == _groupAdminId);
+  }
+
   bool get canEdit => isAdmin && _event.isOpen;
+  bool get canAddPersonalExpense => canAccess && _event.isOpen;
   bool get canAccess =>
       isAdmin || _participants.any((item) => item.id == currentUserId);
   TourSummary get summary => TourCalculator.calculate(
@@ -94,6 +108,9 @@ class TourEventProvider with ChangeNotifier {
     _participants = const [];
     _expenses = const [];
     _extraPayments = const [];
+    _personalExpenses = const [];
+    _personalExpensesError = null;
+    _isLoadingPersonalExpenses = currentUserId != null;
     _loadError = null;
     _actionError = null;
     _isLoading = true;
@@ -145,6 +162,28 @@ class TourEventProvider with ChangeNotifier {
           _hasPaymentSnapshot = true;
           _completeInitialLoad();
         }, onError: _handleLoadError);
+    final userId = currentUserId;
+    if (userId != null) {
+      _personalExpenseSubscription = _repository
+          .watchPersonalExpenses(
+            groupId: groupId,
+            eventId: _event.id,
+            userId: userId,
+          )
+          .listen(
+            (items) {
+              _personalExpenses = items;
+              _personalExpensesError = null;
+              _isLoadingPersonalExpenses = false;
+              notifyListeners();
+            },
+            onError: (Object error) {
+              _personalExpensesError = _message(error);
+              _isLoadingPersonalExpenses = false;
+              notifyListeners();
+            },
+          );
+    }
   }
 
   Future<void> loadAvailableParticipants() async {
@@ -265,6 +304,41 @@ class TourEventProvider with ChangeNotifier {
     );
   }
 
+  Future<void> addPersonalExpense({
+    required String title,
+    required double amount,
+    required TourExpenseCategory category,
+    String? note,
+  }) async {
+    _requirePersonalEditable();
+    if (title.trim().isEmpty || !amount.isFinite || amount <= 0) {
+      throw const TourFailure('tour_error_expense_fields');
+    }
+    await _runAction(
+      () => _repository.createPersonalExpense(
+        groupId: _requireGroupId(),
+        eventId: _event.id,
+        userId: _requireUserId(),
+        title: title,
+        amount: amount,
+        category: category,
+        note: note,
+      ),
+    );
+  }
+
+  Future<void> deletePersonalExpense(String expenseId) async {
+    _requirePersonalEditable();
+    await _runAction(
+      () => _repository.deletePersonalExpense(
+        groupId: _requireGroupId(),
+        eventId: _event.id,
+        userId: _requireUserId(),
+        expenseId: expenseId,
+      ),
+    );
+  }
+
   Future<void> addExtraPayment({
     required String memberId,
     required double amount,
@@ -353,6 +427,13 @@ class TourEventProvider with ChangeNotifier {
     }
   }
 
+  void _requirePersonalEditable() {
+    if (!canAccess) throw const TourFailure('tour_access_required');
+    if (!_event.isOpen) {
+      throw const TourFailure('tour_error_completed_read_only');
+    }
+  }
+
   String _message(Object error) =>
       error is TourFailure ? error.messageKey : 'tour_error_unknown';
 
@@ -361,10 +442,12 @@ class TourEventProvider with ChangeNotifier {
     await _participantSubscription?.cancel();
     await _expenseSubscription?.cancel();
     await _paymentSubscription?.cancel();
+    await _personalExpenseSubscription?.cancel();
     _eventSubscription = null;
     _participantSubscription = null;
     _expenseSubscription = null;
     _paymentSubscription = null;
+    _personalExpenseSubscription = null;
   }
 
   @override

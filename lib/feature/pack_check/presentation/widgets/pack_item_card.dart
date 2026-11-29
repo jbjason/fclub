@@ -1,16 +1,12 @@
 import 'dart:io';
 
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../data/model/pack_item.dart';
 import '../../data/pack_item_icons.dart';
-
-/// Pack Check's signature dual-accent — violet to cyan — used to mark
-/// packed/checked state across the feature.
-const packCheckAccentStart = Color(0xFFA855F7);
-const packCheckAccentEnd = Color(0xFF06B6D4);
 
 /// A tappable icon card representing a single packable item.
 ///
@@ -95,25 +91,21 @@ class _PackItemCardState extends State<PackItemCard>
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      packCheckAccentStart.withValues(
-                        alpha: isDark ? 0.20 : 0.10,
-                      ),
-                      packCheckAccentEnd.withValues(
-                        alpha: isDark ? 0.12 : 0.05,
-                      ),
+                      MyColor.primary.withValues(alpha: isDark ? 0.20 : 0.10),
+                      MyColor.secondary.withValues(alpha: isDark ? 0.12 : 0.05),
                     ],
                   )
                 : null,
             border: Border.all(
               color: packed
-                  ? packCheckAccentEnd.withValues(alpha: isDark ? 0.55 : 0.4)
+                  ? MyColor.secondary.withValues(alpha: isDark ? 0.55 : 0.4)
                   : colorScheme.outlineVariant.withValues(alpha: 0.5),
               width: 1,
             ),
             boxShadow: packed
                 ? [
                     BoxShadow(
-                      color: packCheckAccentStart.withValues(
+                      color: MyColor.primary.withValues(
                         alpha: isDark ? 0.28 : 0.16,
                       ),
                       blurRadius: 14,
@@ -168,7 +160,7 @@ class _PackItemCardState extends State<PackItemCard>
                     decoration: const BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
-                        colors: [packCheckAccentStart, packCheckAccentEnd],
+                        colors: [MyColor.primary, MyColor.secondary],
                       ),
                     ),
                     child: Icon(Icons.check, size: 9.r, color: Colors.white),
@@ -211,7 +203,7 @@ class _ItemVisual extends StatelessWidget {
     return ShaderMask(
       shaderCallback: (bounds) => LinearGradient(
         colors: isPacked
-            ? [packCheckAccentStart, packCheckAccentEnd]
+            ? [MyColor.primary, MyColor.secondary]
             : [
                 colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                 colorScheme.onSurfaceVariant.withValues(alpha: 0.4),

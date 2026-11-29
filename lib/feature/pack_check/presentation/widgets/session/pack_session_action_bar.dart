@@ -1,7 +1,7 @@
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
-
-import '../shared/pack_palette.dart';
 
 class PackSessionActionBar extends StatelessWidget {
   const PackSessionActionBar({
@@ -22,9 +22,11 @@ class PackSessionActionBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final gradient = completed
-        ? const LinearGradient(colors: [PackPalette.emerald, Color(0xFF047857)])
-        : PackPalette.actionGradient;
-    final glow = completed ? PackPalette.emerald : PackPalette.violet;
+        ? const LinearGradient(
+            colors: [MyColor.success, MyColor.onSecondaryFixedVariant],
+          )
+        : context.appColors.actionGradient;
+    final glow = completed ? MyColor.success : MyColor.primary;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 9, 16, 14),

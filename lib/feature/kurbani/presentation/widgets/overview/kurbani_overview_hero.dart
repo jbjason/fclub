@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_event.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniOverviewHero extends StatelessWidget {
   const KurbaniOverviewHero({
@@ -18,29 +20,23 @@ class KurbaniOverviewHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
     return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        gradient: KurbaniPalette.heroGradient,
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: KurbaniPalette.emerald.withValues(alpha: .22),
-            blurRadius: 34,
-            spreadRadius: -9,
-            offset: const Offset(0, 16),
-          ),
-        ],
+      padding: EdgeInsets.all(15.w),
+      decoration: colors.heroDecoration(
+        borderRadius: BorderRadius.circular(24.r),
       ),
       child: Stack(
         children: [
           Positioned(
-            right: -26,
-            top: -30,
+            right: -20.r,
+            top: -24.r,
             child: Icon(
               Icons.nightlight_round,
-              size: 128,
-              color: KurbaniPalette.gold.withValues(alpha: .12),
+              size: 102.r,
+              color: colors.primary.withValues(alpha: colors.isDark ? .12 : .07),
             ),
           ),
           Column(
@@ -49,53 +45,51 @@ class KurbaniOverviewHero extends StatelessWidget {
               Row(
                 children: [
                   Container(
-                    width: 52,
-                    height: 52,
+                    width: 42.r,
+                    height: 42.r,
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .12),
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(
-                        color: Colors.white.withValues(alpha: .18),
-                      ),
+                      color: colors.heroPillBackground,
+                      borderRadius: BorderRadius.circular(14.r),
+                      border: Border.all(color: colors.heroPillBorder),
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.nightlight_round,
-                      color: KurbaniPalette.gold,
-                      size: 27,
+                      color: colorScheme.primary,
+                      size: 22.r,
                     ),
                   ),
                   const Spacer(),
                   _HeroPill(
-                    icon: Icons.auto_awesome_rounded,
+                    icon: CupertinoIcons.sparkles,
                     text: 'kurbani_eid'.tr(),
                   ),
                 ],
               ),
-              const SizedBox(height: 19),
+              SizedBox(height: 12.h),
               Text(
                 'kurbani_overview_kicker'.tr(),
-                style: const TextStyle(
-                  color: KurbaniPalette.gold,
+                style: TextStyle(
+                  color: colorScheme.primary,
                   fontFamily: MyString.rubikMedium,
-                  fontSize: 9,
+                  fontSize: 8.sp,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.4,
+                  letterSpacing: 1.2,
                 ),
               ),
-              const SizedBox(height: 5),
+              SizedBox(height: 3.h),
               Text(
                 projectName,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: colorScheme.onSurface,
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 25,
+                  fontSize: 20.sp,
                   fontWeight: FontWeight.w800,
                   height: 1.12,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 4.h),
               Text(
                 activeEvent == null
                     ? 'kurbani_overview_no_active'.tr()
@@ -103,20 +97,20 @@ class KurbaniOverviewHero extends StatelessWidget {
                         namedArgs: {'name': activeEvent!.name},
                       ),
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: .7),
+                  color: colorScheme.onSurfaceVariant,
                   fontFamily: MyString.rubikRegular,
-                  fontSize: 11,
-                  height: 1.4,
+                  fontSize: 10.sp,
+                  height: 1.35,
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 12.h),
               Row(
                 children: [
                   _HeroStat(
                     value: activeEvent == null ? '0' : '1',
                     label: 'kurbani_active_label'.tr(),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: 8.w),
                   _HeroStat(
                     value: '$completedCount',
                     label: 'kurbani_completed_label'.tr(),
@@ -138,27 +132,33 @@ class _HeroPill extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-    decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: .1),
-      borderRadius: BorderRadius.circular(30),
-    ),
-    child: Row(
-      children: [
-        Icon(icon, size: 13, color: KurbaniPalette.gold),
-        const SizedBox(width: 5),
-        Text(
-          text,
-          style: const TextStyle(
-            color: Colors.white,
-            fontFamily: MyString.rubikMedium,
-            fontSize: 9,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+      decoration: BoxDecoration(
+        color: colors.heroPillBackground,
+        borderRadius: BorderRadius.circular(30.r),
+        border: Border.all(color: colors.heroPillBorder),
+      ),
+      child: Row(
+        children: [
+          Icon(icon, size: 11.r, color: colorScheme.primary),
+          SizedBox(width: 4.w),
+          Text(
+            text,
+            style: TextStyle(
+              color: colorScheme.onSurface,
+              fontFamily: MyString.rubikMedium,
+              fontSize: 8.5.sp,
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class _HeroStat extends StatelessWidget {
@@ -168,36 +168,44 @@ class _HeroStat extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Expanded(
-    child: Container(
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
-      decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: .08),
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Row(
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontFamily: MyString.poppinsBold,
-              fontSize: 18,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              label,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 8.h),
+        decoration: BoxDecoration(
+          color: colors.heroInnerSurface,
+          borderRadius: BorderRadius.circular(13.r),
+          border: Border.all(color: colors.heroInnerBorder),
+        ),
+        child: Row(
+          children: [
+            Text(
+              value,
               style: TextStyle(
-                color: Colors.white.withValues(alpha: .62),
-                fontFamily: MyString.rubikRegular,
-                fontSize: 9,
+                color: colorScheme.onSurface,
+                fontFamily: MyString.poppinsBold,
+                fontSize: 15.sp,
               ),
             ),
-          ),
-        ],
+            SizedBox(width: 7.w),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: colorScheme.onSurfaceVariant,
+                  fontFamily: MyString.rubikRegular,
+                  fontSize: 9.sp,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

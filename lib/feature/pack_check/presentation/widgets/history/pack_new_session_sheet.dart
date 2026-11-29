@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
-
-import '../shared/pack_palette.dart';
 
 class PackNewSessionSheet extends StatefulWidget {
   const PackNewSessionSheet({super.key});
@@ -56,8 +56,11 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
             children: [
               Container(
                 padding: const EdgeInsets.fromLTRB(20, 10, 12, 20),
-                decoration: const BoxDecoration(
-                  gradient: PackPalette.heroGradient,
+                decoration: BoxDecoration(
+                  gradient: context.appColors.heroGradient,
+                  border: Border(
+                    bottom: BorderSide(color: context.appColors.heroBorder),
+                  ),
                 ),
                 child: Column(
                   children: [
@@ -65,7 +68,7 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                       width: 46,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: .3),
+                        color: colors.outlineVariant,
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
@@ -76,15 +79,15 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: .11),
+                            color: context.appColors.heroPillBackground,
                             borderRadius: BorderRadius.circular(17),
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: .15),
+                              color: context.appColors.heroPillBorder,
                             ),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.explore_rounded,
-                            color: PackPalette.cyan,
+                            color: colors.primary,
                           ),
                         ),
                         const SizedBox(width: 13),
@@ -94,8 +97,8 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                             children: [
                               Text(
                                 'pack_where_heading'.tr().toUpperCase(),
-                                style: const TextStyle(
-                                  color: PackPalette.cyan,
+                                style: TextStyle(
+                                  color: colors.primary,
                                   fontFamily: MyString.rubikMedium,
                                   fontSize: 9,
                                   letterSpacing: 1.2,
@@ -103,8 +106,8 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                               ),
                               Text(
                                 'pack_new_session'.tr(),
-                                style: const TextStyle(
-                                  color: Colors.white,
+                                style: TextStyle(
+                                  color: colors.onSurface,
                                   fontFamily: MyString.poppinsBold,
                                   fontSize: 20,
                                   fontWeight: FontWeight.w800,
@@ -116,7 +119,7 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                         IconButton(
                           onPressed: () => Navigator.pop(context),
                           icon: const Icon(Icons.close_rounded),
-                          color: Colors.white70,
+                          color: colors.onSurfaceVariant,
                         ),
                       ],
                     ),
@@ -161,7 +164,7 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(18),
                           borderSide: const BorderSide(
-                            color: PackPalette.violet,
+                            color: MyColor.primary,
                             width: 1.4,
                           ),
                         ),
@@ -173,11 +176,11 @@ class _PackNewSessionSheetState extends State<PackNewSessionSheet> {
                       height: 54,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          gradient: PackPalette.actionGradient,
+                          gradient: context.appColors.actionGradient,
                           borderRadius: BorderRadius.circular(18),
                           boxShadow: [
                             BoxShadow(
-                              color: PackPalette.violet.withValues(alpha: .24),
+                              color: MyColor.primary.withValues(alpha: .24),
                               blurRadius: 20,
                               offset: const Offset(0, 8),
                             ),

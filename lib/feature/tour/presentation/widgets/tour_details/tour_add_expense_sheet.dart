@@ -142,135 +142,137 @@ class _AddExpenseBottomSheetState extends State<AddExpenseBottomSheet> {
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(4.r),
-                  ),
-                ),
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  Text('add_expense'.tr(), style: _titleStyle),
-                  const Spacer(),
-                  IconButton(
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: colorScheme.onSurfaceVariant,
-                      size: 22.r,
+        child: Scrollbar(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4.r),
                     ),
-                    onPressed: () => Navigator.pop(context),
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
                   ),
-                ],
-              ),
-              SizedBox(height: 16.h),
-              TextField(
-                controller: _titleController,
-                decoration: InputDecoration(labelText: 'enter_title'.tr()),
-              ),
-              SizedBox(height: 12.h),
-              TextField(
-                controller: _amountController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
                 ),
-                decoration: InputDecoration(labelText: 'amount'.tr()),
-              ),
-              SizedBox(height: 16.h),
-              Text('category'.tr(), style: _labelStyle),
-              SizedBox(height: 8.h),
-              SizedBox(
-                height: 64.h,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: TourExpenseCategory.values
-                      .map(
-                        (category) => TourCategoryChip(
-                          category: category,
-                          isSelected: _category == category,
-                          onTap: () => setState(() => _category = category),
-                        ),
-                      )
-                      .toList(),
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    Text('add_expense'.tr(), style: _titleStyle),
+                    const Spacer(),
+                    IconButton(
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: colorScheme.onSurfaceVariant,
+                        size: 22.r,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(height: 16.h),
-              Text('paid_by'.tr(), style: _labelStyle),
-              SizedBox(height: 8.h),
-              Wrap(
-                spacing: 10.w,
-                runSpacing: 10.h,
-                children: [
-                  TourAllBeneficiariesChip(
-                    isSelected: _paidByAllMembers,
-                    onTap: () => setState(() {
-                      _paidByAllMembers = true;
-                      _paidByMemberId = null;
-                    }),
+                SizedBox(height: 16.h),
+                TextField(
+                  controller: _titleController,
+                  decoration: InputDecoration(labelText: 'enter_title'.tr()),
+                ),
+                SizedBox(height: 12.h),
+                TextField(
+                  controller: _amountController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
                   ),
-                  ...members.map((member) {
-                    return TourMemberSelectChip(
-                      member: member,
-                      isSelected:
-                          !_paidByAllMembers && _paidByMemberId == member.id,
+                  decoration: InputDecoration(labelText: 'amount'.tr()),
+                ),
+                SizedBox(height: 16.h),
+                Text('category'.tr(), style: _labelStyle),
+                SizedBox(height: 8.h),
+                SizedBox(
+                  height: 64.h,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: TourExpenseCategory.values
+                        .map(
+                          (category) => TourCategoryChip(
+                            category: category,
+                            isSelected: _category == category,
+                            onTap: () => setState(() => _category = category),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+                SizedBox(height: 16.h),
+                Text('paid_by'.tr(), style: _labelStyle),
+                SizedBox(height: 8.h),
+                Wrap(
+                  spacing: 10.w,
+                  runSpacing: 10.h,
+                  children: [
+                    TourAllBeneficiariesChip(
+                      isSelected: _paidByAllMembers,
                       onTap: () => setState(() {
-                        _paidByAllMembers = false;
-                        _paidByMemberId = member.id;
+                        _paidByAllMembers = true;
+                        _paidByMemberId = null;
                       }),
-                    );
-                  }),
-                ],
-              ),
-              SizedBox(height: 16.h),
-              Text('who_benefited'.tr(), style: _labelStyle),
-              SizedBox(height: 8.h),
-              Wrap(
-                spacing: 10.w,
-                runSpacing: 10.h,
-                children: [
-                  TourAllBeneficiariesChip(
-                    isSelected: _allBenefit,
-                    onTap: _toggleAllBenefit,
-                  ),
-                  ...members.map((member) {
-                    return TourMemberSelectChip(
-                      member: member,
-                      isSelected:
-                          !_allBenefit && _beneficiaryIds.contains(member.id),
-                      onTap: () => _toggleBeneficiary(member.id),
-                    );
-                  }),
-                ],
-              ),
-              SizedBox(height: 16.h),
-              TextField(
-                controller: _noteController,
-                decoration: InputDecoration(labelText: 'note_optional'.tr()),
-              ),
-              SizedBox(height: 24.h),
-              SizedBox(
-                width: double.infinity,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: _isSubmitting
-                      ? const Center(child: CircularProgressIndicator())
-                      : ElevatedButton(
-                          onPressed: () => _submit(members),
-                          child: Text('add_expense'.tr()),
-                        ),
+                    ),
+                    ...members.map((member) {
+                      return TourMemberSelectChip(
+                        member: member,
+                        isSelected:
+                            !_paidByAllMembers && _paidByMemberId == member.id,
+                        onTap: () => setState(() {
+                          _paidByAllMembers = false;
+                          _paidByMemberId = member.id;
+                        }),
+                      );
+                    }),
+                  ],
                 ),
-              ),
-            ],
+                SizedBox(height: 16.h),
+                Text('who_benefited'.tr(), style: _labelStyle),
+                SizedBox(height: 8.h),
+                Wrap(
+                  spacing: 10.w,
+                  runSpacing: 10.h,
+                  children: [
+                    TourAllBeneficiariesChip(
+                      isSelected: _allBenefit,
+                      onTap: _toggleAllBenefit,
+                    ),
+                    ...members.map((member) {
+                      return TourMemberSelectChip(
+                        member: member,
+                        isSelected:
+                            !_allBenefit && _beneficiaryIds.contains(member.id),
+                        onTap: () => _toggleBeneficiary(member.id),
+                      );
+                    }),
+                  ],
+                ),
+                SizedBox(height: 16.h),
+                TextField(
+                  controller: _noteController,
+                  decoration: InputDecoration(labelText: 'note_optional'.tr()),
+                ),
+                SizedBox(height: 24.h),
+                SizedBox(
+                  width: double.infinity,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: _isSubmitting
+                        ? const Center(child: CircularProgressIndicator())
+                        : ElevatedButton(
+                            onPressed: () => _submit(members),
+                            child: Text('add_expense'.tr()),
+                          ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

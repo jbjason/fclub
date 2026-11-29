@@ -1,183 +1,79 @@
-import 'package:fclub/core/constants/my_color.dart';
-import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_speed_dial_option.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_cost_action_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-/// Speed-dial FAB for [TourCostManageScreen]. Owns its own open/close state
-/// and animates a breathing glow ring around the main button while closed,
-/// drawing the eye without requiring user interaction.
-class TourCostManageFab extends StatefulWidget {
+class TourCostManageFab extends StatelessWidget {
   const TourCostManageFab({
     super.key,
+    required this.canManageShared,
     required this.onAddExpense,
+    required this.onAddPersonalExpense,
     required this.onAddExtraPayment,
   });
 
+  final bool canManageShared;
   final VoidCallback onAddExpense;
+  final VoidCallback onAddPersonalExpense;
   final VoidCallback onAddExtraPayment;
 
-  @override
-  State<TourCostManageFab> createState() => _TourCostManageFabState();
-}
-
-class _TourCostManageFabState extends State<TourCostManageFab>
-    with TickerProviderStateMixin {
-  bool _isOpen = false;
-
-  late final AnimationController _pulseController = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1800),
-  )..repeat(reverse: true);
-
-  late final AnimationController _rotateController = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 280),
-  );
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    _rotateController.dispose();
-    super.dispose();
-  }
-
-  void _toggle() {
-    setState(() => _isOpen = !_isOpen);
-    if (_isOpen) {
-      _rotateController.forward();
-    } else {
-      _rotateController.reverse();
-    }
-  }
-
-  void _close() {
-    if (!_isOpen) return;
-    setState(() => _isOpen = false);
-    _rotateController.reverse();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.end,
-      children: [
-        TourSpeedDialOption(
-          label: 'Add Extra Payment',
-          icon: Icons.payments_rounded,
-          isVisible: _isOpen,
-          accentColor: MyColor.tertiary,
-          animationDelay: const Duration(milliseconds: 40),
-          onTap: () {
-            _close();
-            widget.onAddExtraPayment();
-          },
-        ),
-        SizedBox(height: 12.h),
-        TourSpeedDialOption(
-          label: 'Add Expense',
-          icon: Icons.receipt_long_rounded,
-          isVisible: _isOpen,
-          accentColor: MyColor.secondary,
-          onTap: () {
-            _close();
-            widget.onAddExpense();
-          },
-        ),
-        SizedBox(height: 16.h),
-        _MainDialButton(
-          isOpen: _isOpen,
-          pulseController: _pulseController,
-          rotateController: _rotateController,
-          onTap: _toggle,
-        ),
-      ],
+  void _open(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.transparent,
+      barrierColor: Colors.black.withValues(alpha: .62),
+      builder: (_) => TourCostActionSheet(
+        canManageShared: canManageShared,
+        onAddExpense: onAddExpense,
+        onAddPersonalExpense: onAddPersonalExpense,
+        onAddExtraPayment: onAddExtraPayment,
+      ),
     );
   }
-}
-
-class _MainDialButton extends StatelessWidget {
-  const _MainDialButton({
-    required this.isOpen,
-    required this.pulseController,
-    required this.rotateController,
-    required this.onTap,
-  });
-
-  final bool isOpen;
-  final AnimationController pulseController;
-  final AnimationController rotateController;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 76.r,
-      height: 76.r,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          // Breathing glow rings — only animate while the dial is closed.
-          AnimatedBuilder(
-            animation: pulseController,
-            builder: (_, _) {
-              final t = isOpen ? 0.0 : pulseController.value;
-              return Container(
-                width: 56.r + (20.r * t),
-                height: 56.r + (20.r * t),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [
-                      MyColor.primary.withValues(alpha: 0.18 * (1 - t)),
-                      MyColor.primary.withValues(alpha: 0),
-                    ],
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () => _open(context),
+        borderRadius: BorderRadius.circular(28.r),
+        child: Ink(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28.r),
+            gradient: context.appColors.actionGradient,
+            boxShadow: [
+              BoxShadow(
+                color: context.appColors.primary.withValues(alpha: .32),
+                blurRadius: 20.r,
+                offset: Offset(0, 8.h),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 18.w, vertical: 14.h),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.add_rounded, color: Colors.white, size: 23.r),
+                SizedBox(width: 7.w),
+                Text(
+                  'tour_add_record'.tr(),
+                  style: TextStyle(
+                    fontFamily: MyString.poppinsBold,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13.sp,
+                    color: Colors.white,
                   ),
                 ),
-              );
-            },
-          ),
-          GestureDetector(
-            onTap: onTap,
-            child: AnimatedBuilder(
-              animation: rotateController,
-              builder: (_, _) {
-                final t = rotateController.value;
-                return Transform.rotate(
-                  angle: t * 0.5 * 3.14159,
-                  child: Container(
-                    width: 56.r,
-                    height: 56.r,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          MyColor.primary,
-                          MyColor.secondary,
-                          MyColor.tertiary,
-                        ],
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: MyColor.primary.withValues(alpha: 0.4),
-                          blurRadius: 16.r,
-                          offset: Offset(0, 6.h),
-                        ),
-                      ],
-                    ),
-                    child: Icon(
-                      isOpen ? Icons.close_rounded : Icons.add_rounded,
-                      color: MyColor.white,
-                      size: 26.r,
-                    ),
-                  ),
-                );
-              },
+              ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }

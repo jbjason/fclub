@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/club/data/model/club_month_summary.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -18,227 +20,227 @@ class ClubDashboardHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+    final progressPercent = (summary.progress * 100).round();
+    final radius = BorderRadius.circular(24.r);
+    final secondaryAccent = colors.isDark
+        ? colors.secondary
+        : MyColor.onSecondaryFixedVariant;
+
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 14.h),
+      margin: EdgeInsets.fromLTRB(16.w, 6.h, 16.w, 8.h),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: MyColor.primary.withValues(alpha: .3),
-            blurRadius: 32,
+            color: colors.primary.withValues(alpha: colors.isDark ? .18 : .10),
+            blurRadius: 20,
             spreadRadius: -8,
-            offset: const Offset(0, 15),
+            offset: const Offset(0, 10),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: radius,
         child: Stack(
           children: [
-            const Positioned.fill(
+            Positioned.fill(
               child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(0xFF36117A),
-                      Color(0xFF7138D0),
-                      Color(0xFF007F88),
-                    ],
-                    stops: [0, .55, 1],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
+                decoration: BoxDecoration(gradient: colors.heroGradient),
               ),
             ),
             Positioned(
-              right: -42.r,
-              top: -55.r,
-              child: _HeroOrb(
-                size: 190.r,
-                color: MyColor.cyanGlow.withValues(alpha: .26),
-              ),
+              right: -36.r,
+              top: -46.r,
+              child: _HeroOrb(size: 160.r, color: colors.heroOrbSecondary),
             ),
             Positioned(
-              left: -62.r,
-              bottom: -84.r,
-              child: _HeroOrb(
-                size: 200.r,
-                color: MyColor.violetGlow.withValues(alpha: .25),
-              ),
+              left: -50.r,
+              bottom: -70.r,
+              child: _HeroOrb(size: 165.r, color: colors.heroOrbPrimary),
             ),
             Positioned(
-              right: 17.w,
-              top: 54.h,
+              right: 16.w,
+              top: 42.h,
               child: Transform.rotate(
                 angle: -.12,
                 child: Icon(
                   Icons.savings_rounded,
-                  color: Colors.white.withValues(alpha: .075),
-                  size: 96.r,
+                  color: colors.primary.withValues(
+                    alpha: colors.isDark ? .12 : .08,
+                  ),
+                  size: 76.r,
                 ),
               ),
             ),
-            Padding(
-              padding: EdgeInsets.all(19.w),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: colors.heroBorder),
+              ),
+              padding: EdgeInsets.fromLTRB(16.w, 14.h, 16.w, 14.h),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
-                      Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 10.w,
-                          vertical: 5.h,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .14),
-                          borderRadius: BorderRadius.circular(30.r),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: .18),
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                      _FrostedPill(
+                        icon: CupertinoIcons.calendar,
+                        label: DateFormat(
+                          'MMMM yyyy',
+                          context.locale.toString(),
+                        ).format(summary.month).toUpperCase(),
+                      ),
+                      const Spacer(),
+                      _FrostedPill(
+                        icon: isAdmin
+                            ? CupertinoIcons.checkmark_shield_fill
+                            : CupertinoIcons.person_2_fill,
+                        label: (isAdmin
+                                ? 'club_admin_view'
+                                : 'club_member_view')
+                            .tr(),
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 12.h),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Icon(
-                              Icons.calendar_month_rounded,
-                              color: Colors.white.withValues(alpha: .88),
-                              size: 12.r,
-                            ),
-                            SizedBox(width: 5.w),
                             Text(
-                              DateFormat(
-                                'MMMM yyyy',
-                                context.locale.toString(),
-                              ).format(summary.month).toUpperCase(),
+                              'club_total_collected'.tr(),
                               style: TextStyle(
-                                color: Colors.white,
+                                color: colorScheme.onSurfaceVariant,
+                                fontFamily: MyString.rubikMedium,
+                                fontSize: 8.sp,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                            SizedBox(height: 1.h),
+                            Text(
+                              CurrencyFormatter.format(summary.collected),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: colorScheme.onSurface,
                                 fontFamily: MyString.poppinsBold,
-                                fontSize: 8.5.sp,
-                                letterSpacing: .8,
+                                fontSize: 25.sp,
+                                fontWeight: FontWeight.w800,
+                                height: 1.15,
+                                letterSpacing: -.6,
                               ),
                             ),
                           ],
                         ),
                       ),
-                      const Spacer(),
-                      Icon(
-                        isAdmin
-                            ? Icons.verified_user_rounded
-                            : Icons.groups_rounded,
-                        color: Colors.white,
-                        size: 18.r,
-                      ),
-                      SizedBox(width: 5.w),
-                      Text(
-                        (isAdmin ? 'club_admin_view' : 'club_member_view').tr(),
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: .86),
-                          fontFamily: MyString.rubikMedium,
-                          fontSize: 9.sp,
+                      SizedBox(width: 8.w),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 9.w,
+                          vertical: 4.h,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.secondary.withValues(alpha: .14),
+                          borderRadius: BorderRadius.circular(14.r),
+                          border: Border.all(
+                            color: colors.secondary.withValues(alpha: .32),
+                          ),
+                        ),
+                        child: Text(
+                          'club_funded_percent'.tr(
+                            namedArgs: {'percent': '$progressPercent'},
+                          ),
+                          style: TextStyle(
+                            color: secondaryAccent,
+                            fontFamily: MyString.poppinsBold,
+                            fontSize: 9.sp,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 17.h),
-                  Text(
-                    'club_total_collected'.tr(),
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: .62),
-                      fontFamily: MyString.rubikMedium,
-                      fontSize: 8.5.sp,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.3,
-                    ),
-                  ),
-                  SizedBox(height: 2.h),
-                  Text(
-                    CurrencyFormatter.format(summary.collected),
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontFamily: MyString.poppinsBold,
-                      fontSize: 29.sp,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -.7,
-                    ),
-                  ),
-                  Text(
-                    'club_collective_target'.tr(
-                      namedArgs: {
-                        'amount': CurrencyFormatter.format(summary.target),
-                      },
-                    ),
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: .72),
-                      fontFamily: MyString.rubikRegular,
-                      fontSize: 10.sp,
-                    ),
-                  ),
-                  SizedBox(height: 16.h),
+                  SizedBox(height: 3.h),
                   Row(
                     children: [
-                      Text(
-                        'club_funded_percent'.tr(
-                          namedArgs: {
-                            'percent': '${(summary.progress * 100).round()}',
-                          },
-                        ),
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: .78),
-                          fontFamily: MyString.rubikMedium,
-                          fontSize: 9.sp,
+                      Expanded(
+                        child: Text(
+                          'club_collective_target'.tr(
+                            namedArgs: {
+                              'amount': CurrencyFormatter.format(summary.target),
+                            },
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: colorScheme.onSurfaceVariant,
+                            fontFamily: MyString.rubikRegular,
+                            fontSize: 9.5.sp,
+                          ),
                         ),
                       ),
-                      const Spacer(),
                       Text(
                         'club_members_count'.tr(
                           namedArgs: {'count': '${summary.memberCount}'},
                         ),
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .62),
+                          color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikRegular,
                           fontSize: 8.5.sp,
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: 7.h),
+                  SizedBox(height: 9.h),
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20.r),
                     child: LinearProgressIndicator(
                       value: summary.progress,
-                      minHeight: 7.h,
-                      backgroundColor: Colors.white.withValues(alpha: .16),
-                      valueColor: const AlwaysStoppedAnimation(
-                        MyColor.cyanGlow,
-                      ),
+                      minHeight: 5.5.h,
+                      backgroundColor: colors.heroTrackBackground,
+                      valueColor: AlwaysStoppedAnimation(colors.primary),
                     ),
                   ),
-                  SizedBox(height: 15.h),
-                  Row(
-                    children: [
-                      _HeroMetric(
-                        icon: Icons.schedule_rounded,
-                        label: 'club_outstanding'.tr(),
-                        value: CurrencyFormatter.format(summary.outstanding),
-                        color: const Color(0xFFFFC2D0),
-                      ),
-                      _divider(),
-                      _HeroMetric(
-                        icon: Icons.hourglass_top_rounded,
-                        label: 'club_pending_review'.tr(),
-                        value: CurrencyFormatter.format(summary.pending),
-                        color: const Color(0xFFFFD58A),
-                      ),
-                      _divider(),
-                      _HeroMetric(
-                        icon: Icons.people_alt_rounded,
-                        label: 'club_members'.tr(),
-                        value: '${summary.memberCount}',
-                        color: const Color(0xFF8EF2F6),
-                      ),
-                    ],
+                  SizedBox(height: 11.h),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 8.h,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colors.heroInnerSurface,
+                      borderRadius: BorderRadius.circular(15.r),
+                      border: Border.all(color: colors.heroInnerBorder),
+                    ),
+                    child: Row(
+                      children: [
+                        _HeroMetric(
+                          icon: CupertinoIcons.clock_fill,
+                          label: 'club_outstanding'.tr(),
+                          value: CurrencyFormatter.format(summary.outstanding),
+                          color: colors.danger,
+                        ),
+                        _divider(colors.heroInnerBorder),
+                        _HeroMetric(
+                          icon: CupertinoIcons.hourglass,
+                          label: 'club_pending_review'.tr(),
+                          value: CurrencyFormatter.format(summary.pending),
+                          color: colors.warning,
+                        ),
+                        _divider(colors.heroInnerBorder),
+                        _HeroMetric(
+                          icon: CupertinoIcons.person_2_fill,
+                          label: 'club_members'.tr(),
+                          value: '${summary.memberCount}',
+                          color: secondaryAccent,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -249,12 +251,51 @@ class ClubDashboardHero extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(
-    height: 34.h,
+  Widget _divider(Color color) => Container(
+    height: 26.h,
     width: 1,
-    margin: EdgeInsets.symmetric(horizontal: 8.w),
-    color: Colors.white.withValues(alpha: .16),
+    margin: EdgeInsets.symmetric(horizontal: 6.w),
+    color: color,
   );
+}
+
+class _FrostedPill extends StatelessWidget {
+  const _FrostedPill({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
+      decoration: BoxDecoration(
+        color: colors.heroPillBackground,
+        borderRadius: BorderRadius.circular(30.r),
+        border: Border.all(color: colors.heroPillBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, color: colorScheme.primary, size: 11.r),
+          SizedBox(width: 5.w),
+          Text(
+            label,
+            style: TextStyle(
+              color: colorScheme.onSurface,
+              fontFamily: MyString.poppinsMedium,
+              fontSize: 8.5.sp,
+              fontWeight: FontWeight.w600,
+              letterSpacing: .5,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _HeroOrb extends StatelessWidget {
@@ -291,19 +332,21 @@ class _HeroMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Expanded(
       child: Row(
         children: [
           Container(
-            width: 28.r,
-            height: 28.r,
+            width: 24.r,
+            height: 24.r,
             decoration: BoxDecoration(
-              color: color.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(9.r),
+              color: color.withValues(alpha: .14),
+              borderRadius: BorderRadius.circular(8.r),
             ),
-            child: Icon(icon, color: color, size: 13.r),
+            child: Icon(icon, color: color, size: 12.r),
           ),
-          SizedBox(width: 6.w),
+          SizedBox(width: 5.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -323,9 +366,9 @@ class _HeroMetric extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: .58),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 7.3.sp,
+                    fontSize: 7.5.sp,
                   ),
                 ),
               ],

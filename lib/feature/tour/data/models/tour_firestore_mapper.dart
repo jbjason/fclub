@@ -3,6 +3,7 @@ import 'package:fclub/feature/tour/data/models/tour_event.dart';
 import 'package:fclub/feature/tour/data/models/tour_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_extra_payment.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
+import 'package:fclub/feature/tour/data/models/tour_personal_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_project.dart';
 
 abstract final class TourFirestoreMapper {
@@ -94,6 +95,20 @@ abstract final class TourFirestoreMapper {
       amount: (data['amount'] as num?)?.toDouble() ?? 0,
       note: _nullableText(data['note']),
       createdBy: _text(data['createdBy']),
+      createdAt: _date(data['createdAt']),
+    );
+  }
+
+  static TourPersonalExpense personalExpense(
+    DocumentSnapshot<Map<String, dynamic>> document,
+  ) {
+    final data = document.data() ?? const <String, dynamic>{};
+    return TourPersonalExpense(
+      id: document.id,
+      title: _text(data['title']),
+      amount: (data['amount'] as num?)?.toDouble() ?? 0,
+      category: TourExpenseCategory.fromValue(data['category']),
+      note: _nullableText(data['note']),
       createdAt: _date(data['createdAt']),
     );
   }

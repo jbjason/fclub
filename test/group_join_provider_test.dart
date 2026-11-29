@@ -85,8 +85,4 @@ class _JoinFakeRepository implements GroupRepository {
     required String userId,
     required String groupId,
   }) async => null;
-
-  @override
-  Future<List<UserGroup>> getUserGroups({required String userId}) async =>
-      const [];
 }

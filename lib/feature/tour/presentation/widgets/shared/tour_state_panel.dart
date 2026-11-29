@@ -1,6 +1,6 @@
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 
 class TourStatePanel extends StatelessWidget {
@@ -28,13 +28,13 @@ class TourStatePanel extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
           child: TourCardShell(
-            accent: TourPalette.ocean,
+            accent: MyColor.primary,
             glow: true,
             padding: const EdgeInsets.all(24),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                TourCardIcon(icon: icon, accent: TourPalette.ocean, size: 58),
+                TourCardIcon(icon: icon, accent: MyColor.primary, size: 58),
                 const SizedBox(height: 16),
                 Text(
                   title,

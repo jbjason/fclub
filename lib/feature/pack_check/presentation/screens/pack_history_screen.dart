@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:flutter/material.dart';
@@ -10,7 +11,6 @@ import '../widgets/history/pack_new_session_sheet.dart';
 import '../widgets/history/pack_resume_session_card.dart';
 import '../widgets/history/pack_session_detail_sheet.dart';
 import '../widgets/pack_history_view.dart';
-import '../widgets/shared/pack_palette.dart';
 import 'pack_session_screen.dart';
 
 class PackHistoryScreen extends StatelessWidget {
@@ -63,7 +63,7 @@ class PackHistoryScreen extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.delete_sweep_rounded, color: PackPalette.rose),
+        icon: const Icon(Icons.delete_sweep_rounded, color: MyColor.error),
         title: Text(
           'pack_delete_session'.tr(),
           style: const TextStyle(fontFamily: MyString.poppinsBold),
@@ -82,7 +82,7 @@ class PackHistoryScreen extends StatelessWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: PackPalette.rose),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
             child: Text('delete'.tr()),
           ),
         ],
@@ -113,15 +113,15 @@ class PackHistoryScreen extends StatelessWidget {
                 fontSize: 10,
               ),
             ),
-            side: BorderSide(color: PackPalette.violet.withValues(alpha: .28)),
-            backgroundColor: PackPalette.violet.withValues(alpha: .08),
+            side: BorderSide(color: MyColor.primary.withValues(alpha: .28)),
+            backgroundColor: MyColor.primary.withValues(alpha: .08),
           ),
         ),
       ],
     ),
     body: FeatureAmbientBackground(
-      accent: PackPalette.violet,
-      secondaryAccent: PackPalette.cyan,
+      accent: MyColor.primary,
+      secondaryAccent: MyColor.secondary,
       child: Consumer<PackCheckProvider>(
         builder: (context, provider, child) => Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),

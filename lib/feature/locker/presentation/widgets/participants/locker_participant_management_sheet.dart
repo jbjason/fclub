@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
@@ -281,21 +282,17 @@ class _SheetHeader extends StatelessWidget {
             width: 44.r,
             height: 44.r,
             decoration: BoxDecoration(
-              gradient: const LinearGradient(
-                colors: [MyColor.secondary, Color(0xFF5B21B6)],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
+              gradient: context.appColors.actionGradient,
               borderRadius: BorderRadius.circular(15.r),
               boxShadow: [
                 BoxShadow(
-                  color: MyColor.secondary.withValues(alpha: .2),
+                  color: colors.primary.withValues(alpha: .2),
                   blurRadius: 14,
                   offset: const Offset(0, 6),
                 ),
               ],
             ),
-            child: const Icon(Icons.group_work_rounded, color: Colors.white),
+            child: Icon(Icons.group_work_rounded, color: colors.onPrimary),
           ),
           SizedBox(width: 11.w),
           Expanded(

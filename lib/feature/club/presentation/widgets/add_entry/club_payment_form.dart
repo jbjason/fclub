@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
@@ -5,10 +6,11 @@ import 'package:fclub/feature/club/data/model/club_payment.dart';
 import 'package:fclub/feature/club/presentation/widgets/add_entry/club_payment_member_picker.dart';
 import 'package:fclub/feature/club/presentation/widgets/add_entry/club_payment_method_selector.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_card_shell.dart';
+import 'package:fclub/feature/common/presentation/provider/attachment_selection_controller.dart';
+import 'package:fclub/feature/common/presentation/widget/picker_widgets/attachment_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
 
 typedef ClubPaymentFormSubmit =
     Future<void> Function({
@@ -30,12 +32,16 @@ class ClubPaymentForm extends StatefulWidget {
     required this.onManageMembers,
     required this.suggestedAmount,
     this.initialMonth,
+    this.attachments,
+    this.isUploadingImage = false,
   });
 
   final List<ClubMember> members;
   final ClubMember? currentMember;
   final bool isAdmin;
   final bool isSubmitting;
+  final bool isUploadingImage;
+  final AttachmentSelectionController? attachments;
   final DateTime? initialMonth;
   final ClubPaymentFormSubmit onSubmit;
   final VoidCallback onManageMembers;
@@ -243,7 +249,48 @@ class _ClubPaymentFormState extends State<ClubPaymentForm> {
               prefixIcon: Icon(Icons.sticky_note_2_rounded),
             ),
           ),
-          SizedBox(height: 12.h),
+          if (widget.attachments != null) ...[
+            SizedBox(height: 16.h),
+            _Label(text: 'club_payment_image_section'.tr()),
+            SizedBox(height: 8.h),
+            ClubCardShell(
+              accent: MyColor.primary,
+              padding: EdgeInsets.all(14.w),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'club_payment_image_hint'.tr(),
+                    style: TextStyle(
+                      fontFamily: MyString.rubikRegular,
+                      fontSize: 10.sp,
+                      color: colors.onSurfaceVariant,
+                    ),
+                  ),
+                  SizedBox(height: 8.h),
+                  AttachmentPicker(
+                    controller: widget.attachments!,
+                    enabled: !widget.isSubmitting,
+                    allowFiles: false,
+                    localOnly: false,
+                  ),
+                ],
+              ),
+            ),
+          ],
+          if (widget.isUploadingImage) ...[
+            SizedBox(height: 10.h),
+            Text(
+              'attachments.uploading'.tr(),
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: MyString.rubikRegular,
+                fontSize: 11.sp,
+                color: colors.onSurfaceVariant,
+              ),
+            ),
+          ],
+          SizedBox(height: 14.h),
           FilledButton.icon(
             onPressed: widget.isSubmitting ? null : _submit,
             style: FilledButton.styleFrom(

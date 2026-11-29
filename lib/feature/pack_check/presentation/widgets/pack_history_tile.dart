@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/model/pack_session.dart';
 import 'shared/pack_card_shell.dart';
-import 'shared/pack_palette.dart';
 
 class PackHistoryTile extends StatelessWidget {
   const PackHistoryTile({
@@ -24,7 +24,7 @@ class PackHistoryTile extends StatelessWidget {
     final date = DateFormat('d MMM y  •  h:mm a').format(session.createdAt);
 
     return PackCardShell(
-      accent: PackPalette.emerald,
+      accent: MyColor.success,
       margin: const EdgeInsets.only(bottom: 11),
       padding: const EdgeInsets.fromLTRB(14, 14, 8, 14),
       onTap: onView,
@@ -34,12 +34,12 @@ class PackHistoryTile extends StatelessWidget {
             width: 46,
             height: 46,
             decoration: BoxDecoration(
-              color: PackPalette.emerald.withValues(alpha: .13),
+              color: MyColor.success.withValues(alpha: .13),
               borderRadius: BorderRadius.circular(16),
             ),
             child: const Icon(
               Icons.verified_rounded,
-              color: PackPalette.emerald,
+              color: MyColor.success,
               size: 23,
             ),
           ),
@@ -76,7 +76,7 @@ class PackHistoryTile extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: PackPalette.violet.withValues(alpha: .1),
+                    color: MyColor.primary.withValues(alpha: .1),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
@@ -84,7 +84,7 @@ class PackHistoryTile extends StatelessWidget {
                       namedArgs: {'count': '${session.packedCount}'},
                     ),
                     style: const TextStyle(
-                      color: PackPalette.violet,
+                      color: MyColor.primary,
                       fontFamily: MyString.rubikMedium,
                       fontSize: 9,
                     ),
@@ -97,9 +97,9 @@ class PackHistoryTile extends StatelessWidget {
             tooltip: 'delete'.tr(),
             onPressed: onDelete,
             icon: const Icon(Icons.delete_outline_rounded),
-            color: PackPalette.rose,
+            color: MyColor.error,
           ),
-          const Icon(Icons.chevron_right_rounded, color: PackPalette.cyan),
+          const Icon(Icons.chevron_right_rounded, color: MyColor.secondary),
         ],
       ),
     );

@@ -1,11 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 
 import '../../provider/pack_check_provider.dart';
 import '../pack_checklist_tile.dart';
 import '../shared/pack_card_shell.dart';
-import '../shared/pack_palette.dart';
 
 class PackVerifyList extends StatelessWidget {
   const PackVerifyList({super.key, required this.provider});
@@ -28,14 +28,14 @@ class PackVerifyList extends StatelessWidget {
     if (items.isEmpty) {
       return Center(
         child: PackCardShell(
-          accent: PackPalette.cyan,
+          accent: MyColor.secondary,
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const Icon(
                 Icons.inventory_2_outlined,
-                color: PackPalette.cyan,
+                color: MyColor.secondary,
                 size: 42,
               ),
               const SizedBox(height: 10),

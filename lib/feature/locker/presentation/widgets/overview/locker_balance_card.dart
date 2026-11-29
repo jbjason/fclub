@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:flutter/material.dart';
@@ -25,10 +25,14 @@ class LockerBalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
     final isNegative = currentCash < 0;
     final progress = collected <= 0
         ? 0.0
         : (spent / collected).clamp(0, 1.0).toDouble();
+    final radius = BorderRadius.circular(28.r);
+    final healthColor = isNegative ? colors.danger : colors.success;
     final healthLabel =
         (isNegative
                 ? 'locker_health_overdrawn'
@@ -39,61 +43,51 @@ class LockerBalanceCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: MyColor.secondary.withValues(alpha: .24),
-            blurRadius: 30,
+            color: colors.primary.withValues(alpha: colors.isDark ? .18 : .10),
+            blurRadius: 24,
             spreadRadius: -8,
-            offset: const Offset(0, 14),
+            offset: const Offset(0, 12),
           ),
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28.r),
+        borderRadius: radius,
         child: Stack(
           children: [
-            const Positioned.fill(
+            Positioned.fill(
               child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Color(0xFF071F2D),
-                      Color(0xFF123257),
-                      Color(0xFF5B21B6),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                ),
+                decoration: BoxDecoration(gradient: colors.heroGradient),
               ),
             ),
             Positioned(
               top: -54.r,
               right: -36.r,
-              child: _GlowOrb(
-                size: 170.r,
-                color: MyColor.secondary.withValues(alpha: .28),
-              ),
+              child: _GlowOrb(size: 170.r, color: colors.heroOrbSecondary),
             ),
             Positioned(
               left: -46.r,
               bottom: -72.r,
-              child: _GlowOrb(
-                size: 160.r,
-                color: MyColor.primary.withValues(alpha: .25),
-              ),
+              child: _GlowOrb(size: 160.r, color: colors.heroOrbPrimary),
             ),
             Positioned(
               right: 18.w,
               top: 54.h,
               child: Icon(
                 Icons.account_balance_wallet_rounded,
-                color: Colors.white.withValues(alpha: .07),
+                color: colors.primary.withValues(
+                  alpha: colors.isDark ? .12 : .07,
+                ),
                 size: 86.r,
               ),
             ),
-            Padding(
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: radius,
+                border: Border.all(color: colors.heroBorder),
+              ),
               padding: EdgeInsets.all(20.w),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,11 +100,9 @@ class LockerBalanceCard extends StatelessWidget {
                           vertical: 5.h,
                         ),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: .12),
+                          color: colors.heroPillBackground,
                           borderRadius: BorderRadius.circular(30.r),
-                          border: Border.all(
-                            color: Colors.white.withValues(alpha: .16),
-                          ),
+                          border: Border.all(color: colors.heroPillBorder),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -118,8 +110,8 @@ class LockerBalanceCard extends StatelessWidget {
                             Container(
                               width: 6.r,
                               height: 6.r,
-                              decoration: const BoxDecoration(
-                                color: MyColor.cyanGlow,
+                              decoration: BoxDecoration(
+                                color: healthColor,
                                 shape: BoxShape.circle,
                               ),
                             ),
@@ -127,7 +119,7 @@ class LockerBalanceCard extends StatelessWidget {
                             Text(
                               healthLabel.toUpperCase(),
                               style: TextStyle(
-                                color: Colors.white,
+                                color: colorScheme.onSurface,
                                 fontFamily: MyString.rubikMedium,
                                 fontSize: 8.5.sp,
                                 fontWeight: FontWeight.w700,
@@ -142,7 +134,7 @@ class LockerBalanceCard extends StatelessWidget {
                         isAdmin
                             ? Icons.verified_user_rounded
                             : Icons.shield_outlined,
-                        color: Colors.white.withValues(alpha: .92),
+                        color: colorScheme.primary,
                         size: 17.r,
                       ),
                       SizedBox(width: 5.w),
@@ -150,7 +142,7 @@ class LockerBalanceCard extends StatelessWidget {
                         (isAdmin ? 'locker_admin_vault' : 'locker_member_vault')
                             .tr(),
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .78),
+                          color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikMedium,
                           fontSize: 9.sp,
                         ),
@@ -161,7 +153,7 @@ class LockerBalanceCard extends StatelessWidget {
                   Text(
                     'locker_current_cash'.tr(),
                     style: TextStyle(
-                      color: Colors.white.withValues(alpha: .68),
+                      color: colorScheme.onSurfaceVariant,
                       fontFamily: MyString.rubikRegular,
                       fontSize: 11.sp,
                     ),
@@ -170,9 +162,7 @@ class LockerBalanceCard extends StatelessWidget {
                   Text(
                     CurrencyFormatter.format(currentCash),
                     style: TextStyle(
-                      color: isNegative
-                          ? const Color(0xFFFFA3B5)
-                          : Colors.white,
+                      color: isNegative ? colors.danger : colorScheme.onSurface,
                       fontFamily: MyString.poppinsBold,
                       fontSize: 30.sp,
                       fontWeight: FontWeight.w800,
@@ -183,7 +173,7 @@ class LockerBalanceCard extends StatelessWidget {
                     Text(
                       'locker_exceeded'.tr(),
                       style: TextStyle(
-                        color: const Color(0xFFFFA3B5),
+                        color: colors.danger,
                         fontFamily: MyString.rubikMedium,
                         fontSize: 9.sp,
                       ),
@@ -196,7 +186,7 @@ class LockerBalanceCard extends StatelessWidget {
                           namedArgs: {'percent': '${(progress * 100).round()}'},
                         ),
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .72),
+                          color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikMedium,
                           fontSize: 9.sp,
                         ),
@@ -210,7 +200,7 @@ class LockerBalanceCard extends StatelessWidget {
                           },
                         ),
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .6),
+                          color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikRegular,
                           fontSize: 8.5.sp,
                         ),
@@ -223,9 +213,9 @@ class LockerBalanceCard extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 7.h,
-                      backgroundColor: Colors.white.withValues(alpha: .14),
+                      backgroundColor: colors.heroTrackBackground,
                       valueColor: AlwaysStoppedAnimation(
-                        isNegative ? MyColor.error : MyColor.cyanGlow,
+                        isNegative ? colors.danger : colors.primary,
                       ),
                     ),
                   ),
@@ -237,21 +227,21 @@ class LockerBalanceCard extends StatelessWidget {
                           icon: Icons.south_west_rounded,
                           label: 'collected'.tr(),
                           amount: collected,
-                          color: const Color(0xFF6EE7B7),
+                          color: colors.success,
                         ),
                       ),
                       Container(
                         height: 34.h,
                         width: 1,
                         margin: EdgeInsets.symmetric(horizontal: 14.w),
-                        color: Colors.white.withValues(alpha: .15),
+                        color: colors.heroInnerBorder,
                       ),
                       Expanded(
                         child: _BalanceMetric(
                           icon: Icons.north_east_rounded,
                           label: 'spent'.tr(),
                           amount: spent,
-                          color: const Color(0xFFFFA3B5),
+                          color: colors.danger,
                         ),
                       ),
                     ],
@@ -300,6 +290,8 @@ class _BalanceMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Row(
       children: [
         Container(
@@ -331,7 +323,7 @@ class _BalanceMetric extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  color: Colors.white.withValues(alpha: .58),
+                  color: colorScheme.onSurfaceVariant,
                   fontFamily: MyString.rubikRegular,
                   fontSize: 8.5.sp,
                 ),

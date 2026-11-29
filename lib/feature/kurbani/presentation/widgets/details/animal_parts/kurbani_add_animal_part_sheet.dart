@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/kurbani/presentation/extensions/kurbani_part_display_extension.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_sheet_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -164,8 +164,8 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
                         child: FilledButton.icon(
                           onPressed: provider.isSubmitting ? null : _submit,
                           style: FilledButton.styleFrom(
-                            backgroundColor: KurbaniPalette.gold,
-                            foregroundColor: KurbaniPalette.midnight,
+                            backgroundColor: MyColor.primary,
+                            foregroundColor: MyColor.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 15),
                           ),
                           icon: provider.isSubmitting

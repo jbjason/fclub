@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/tour/data/models/tour_event.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,7 +27,7 @@ class TourActiveSessionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     return TourCardShell(
-      accent: TourPalette.ocean,
+      accent: MyColor.primary,
       glow: true,
       onTap: onResume,
       borderRadius: BorderRadius.circular(22.r),
@@ -36,7 +36,7 @@ class TourActiveSessionCard extends StatelessWidget {
         children: [
           const TourCardIcon(
             icon: Icons.flight_rounded,
-            accent: TourPalette.sunset,
+            accent: MyColor.primary,
             size: 48,
           ),
           SizedBox(width: 13.w),
@@ -50,7 +50,7 @@ class TourActiveSessionCard extends StatelessWidget {
                       width: 7.r,
                       height: 7.r,
                       decoration: const BoxDecoration(
-                        color: TourPalette.lagoon,
+                        color: MyColor.success,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -58,7 +58,7 @@ class TourActiveSessionCard extends StatelessWidget {
                     Text(
                       'in_progress'.tr().toUpperCase(),
                       style: TextStyle(
-                        color: TourPalette.lagoon,
+                        color: MyColor.success,
                         fontFamily: MyString.poppinsBold,
                         fontSize: 9.sp,
                         letterSpacing: 1.1,
@@ -91,7 +91,8 @@ class TourActiveSessionCard extends StatelessWidget {
           FilledButton(
             onPressed: onResume,
             style: FilledButton.styleFrom(
-              backgroundColor: TourPalette.ocean,
+              backgroundColor: MyColor.primary,
+              foregroundColor: MyColor.onPrimary,
               padding: EdgeInsets.symmetric(horizontal: 12.w),
               visualDensity: VisualDensity.compact,
             ),

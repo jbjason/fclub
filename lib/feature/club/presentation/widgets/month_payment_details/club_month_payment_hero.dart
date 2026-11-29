@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/club/data/model/club_month_summary.dart';
@@ -18,66 +18,52 @@ class ClubMonthPaymentHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
     final monthLabel = MaterialLocalizations.of(
       context,
     ).formatMonthYear(summary.month);
 
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 14.h),
-      padding: EdgeInsets.all(18.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26.r),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF5A37D6), Color(0xFF7A55E8), Color(0xFF009F9A)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: MyColor.primary.withValues(alpha: .24),
-            blurRadius: 28,
-            offset: const Offset(0, 12),
-          ),
-        ],
-      ),
+      margin: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 10.h),
+      padding: EdgeInsets.all(15.w),
+      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(22.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+                padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: .16),
+                  color: colors.heroPillBackground,
                   borderRadius: BorderRadius.circular(30.r),
-                  border: Border.all(
-                    color: Colors.white.withValues(alpha: .20),
-                  ),
+                  border: Border.all(color: colors.heroPillBorder),
                 ),
                 child: Text(
                   monthLabel,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: colorScheme.onSurface,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 10.sp,
+                    fontSize: 9.5.sp,
                   ),
                 ),
               ),
               const Spacer(),
               Icon(
                 Icons.receipt_long_rounded,
-                color: Colors.white.withValues(alpha: .88),
-                size: 21.r,
+                color: colorScheme.primary,
+                size: 19.r,
               ),
             ],
           ),
-          SizedBox(height: 17.h),
+          SizedBox(height: 12.h),
           Text(
             CurrencyFormatter.format(summary.collected),
             style: TextStyle(
-              color: Colors.white,
+              color: colorScheme.onSurface,
               fontFamily: MyString.poppinsBold,
-              fontSize: 28.sp,
+              fontSize: 24.sp,
             ),
           ),
           Text(
@@ -85,44 +71,50 @@ class ClubMonthPaymentHero extends StatelessWidget {
               namedArgs: {'target': CurrencyFormatter.format(summary.target)},
             ),
             style: TextStyle(
-              color: Colors.white.withValues(alpha: .76),
+              color: colorScheme.onSurfaceVariant,
               fontFamily: MyString.rubikRegular,
-              fontSize: 11.sp,
+              fontSize: 10.sp,
             ),
           ),
-          SizedBox(height: 15.h),
+          SizedBox(height: 11.h),
           ClipRRect(
             borderRadius: BorderRadius.circular(20.r),
             child: LinearProgressIndicator(
               value: summary.progress,
-              minHeight: 7.h,
-              backgroundColor: Colors.white.withValues(alpha: .18),
-              valueColor: const AlwaysStoppedAnimation(Colors.white),
+              minHeight: 5.5.h,
+              backgroundColor: colors.heroTrackBackground,
+              valueColor: AlwaysStoppedAnimation(colors.primary),
             ),
           ),
-          SizedBox(height: 15.h),
+          SizedBox(height: 11.h),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(17.r),
-              border: Border.all(color: Colors.white.withValues(alpha: .15)),
+              color: colors.heroInnerSurface,
+              borderRadius: BorderRadius.circular(15.r),
+              border: Border.all(color: colors.heroInnerBorder),
             ),
             child: Row(
               children: [
                 _metric(
+                  context,
                   label: 'club_payment_pending_amount'.tr(),
                   value: CurrencyFormatter.format(summary.pending),
+                  valueColor: colors.warning,
                 ),
-                _divider(),
+                _divider(colors.heroInnerBorder),
                 _metric(
+                  context,
                   label: 'club_payment_rejected_amount'.tr(),
                   value: CurrencyFormatter.format(summary.rejected),
+                  valueColor: colors.danger,
                 ),
-                _divider(),
+                _divider(colors.heroInnerBorder),
                 _metric(
+                  context,
                   label: 'club_payment_entries'.tr(),
                   value: '$paymentCount',
+                  valueColor: colorScheme.onSurface,
                 ),
               ],
             ),
@@ -132,7 +124,13 @@ class ClubMonthPaymentHero extends StatelessWidget {
     );
   }
 
-  Widget _metric({required String label, required String value}) {
+  Widget _metric(
+    BuildContext context, {
+    required String label,
+    required String value,
+    required Color valueColor,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +140,7 @@ class ClubMonthPaymentHero extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.white,
+              color: valueColor,
               fontFamily: MyString.poppinsBold,
               fontSize: 10.5.sp,
             ),
@@ -153,7 +151,7 @@ class ClubMonthPaymentHero extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: .68),
+              color: colorScheme.onSurfaceVariant,
               fontFamily: MyString.rubikRegular,
               fontSize: 8.sp,
             ),
@@ -163,10 +161,10 @@ class ClubMonthPaymentHero extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(
+  Widget _divider(Color color) => Container(
     width: 1,
     height: 30.h,
     margin: EdgeInsets.symmetric(horizontal: 9.w),
-    color: Colors.white.withValues(alpha: .18),
+    color: color,
   );
 }

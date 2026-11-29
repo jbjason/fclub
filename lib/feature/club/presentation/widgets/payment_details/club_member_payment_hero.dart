@@ -1,5 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/club/data/model/club_member_payment_summary.dart';
@@ -23,24 +23,13 @@ class ClubMemberPaymentHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
     return Container(
-      margin: EdgeInsets.fromLTRB(16.w, 12.h, 16.w, 14.h),
-      padding: EdgeInsets.all(18.w),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(26.r),
-        gradient: const LinearGradient(
-          colors: [Color(0xFF5A37D6), Color(0xFF7A55E8), Color(0xFF009F9A)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: MyColor.primary.withValues(alpha: .24),
-            blurRadius: 28,
-            offset: const Offset(0, 12),
-          ),
-        ],
-      ),
+      margin: EdgeInsets.fromLTRB(16.w, 8.h, 16.w, 10.h),
+      padding: EdgeInsets.all(15.w),
+      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(22.r)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -50,15 +39,16 @@ class ClubMemberPaymentHero extends StatelessWidget {
                 padding: EdgeInsets.all(2.r),
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: Colors.white.withValues(alpha: .92),
+                  color: colors.heroInnerSurface,
+                  border: Border.all(color: colors.heroPillBorder),
                 ),
                 child: ClubMemberAvatar(
                   name: name,
                   colorIndex: userId.hashCode.abs(),
-                  radius: 24.r,
+                  radius: 21.r,
                 ),
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,9 +58,9 @@ class ClubMemberPaymentHero extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: Colors.white,
+                        color: colorScheme.onSurface,
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 16.sp,
+                        fontSize: 15.sp,
                       ),
                     ),
                     if (email.isNotEmpty)
@@ -79,9 +69,9 @@ class ClubMemberPaymentHero extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: .75),
+                          color: colorScheme.onSurfaceVariant,
                           fontFamily: MyString.rubikRegular,
-                          fontSize: 10.sp,
+                          fontSize: 9.5.sp,
                         ),
                       ),
                   ],
@@ -89,51 +79,57 @@ class ClubMemberPaymentHero extends StatelessWidget {
               ),
               Icon(
                 Icons.account_balance_wallet_rounded,
-                color: Colors.white.withValues(alpha: .88),
-                size: 22.r,
+                color: colorScheme.primary,
+                size: 20.r,
               ),
             ],
           ),
-          SizedBox(height: 20.h),
+          SizedBox(height: 13.h),
           Text(
             CurrencyFormatter.format(summary.totalPaid),
             style: TextStyle(
-              color: Colors.white,
+              color: colorScheme.onSurface,
               fontFamily: MyString.poppinsBold,
-              fontSize: 28.sp,
+              fontSize: 24.sp,
             ),
           ),
           Text(
             'club_payment_total_paid'.tr(),
             style: TextStyle(
-              color: Colors.white.withValues(alpha: .76),
+              color: colorScheme.onSurfaceVariant,
               fontFamily: MyString.rubikRegular,
-              fontSize: 11.sp,
+              fontSize: 10.sp,
             ),
           ),
-          SizedBox(height: 17.h),
+          SizedBox(height: 12.h),
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 11.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 9.h),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .12),
-              borderRadius: BorderRadius.circular(17.r),
-              border: Border.all(color: Colors.white.withValues(alpha: .15)),
+              color: colors.heroInnerSurface,
+              borderRadius: BorderRadius.circular(15.r),
+              border: Border.all(color: colors.heroInnerBorder),
             ),
             child: Row(
               children: [
                 _metric(
+                  context,
                   label: 'club_payment_pending_amount'.tr(),
                   value: CurrencyFormatter.format(summary.totalPending),
+                  valueColor: colors.warning,
                 ),
-                _divider(),
+                _divider(colors.heroInnerBorder),
                 _metric(
+                  context,
                   label: 'club_payment_rejected_amount'.tr(),
                   value: CurrencyFormatter.format(summary.totalRejected),
+                  valueColor: colors.danger,
                 ),
-                _divider(),
+                _divider(colors.heroInnerBorder),
                 _metric(
+                  context,
                   label: 'club_payment_entries'.tr(),
                   value: '${summary.entryCount}',
+                  valueColor: colorScheme.onSurface,
                 ),
               ],
             ),
@@ -143,7 +139,13 @@ class ClubMemberPaymentHero extends StatelessWidget {
     );
   }
 
-  Widget _metric({required String label, required String value}) {
+  Widget _metric(
+    BuildContext context, {
+    required String label,
+    required String value,
+    required Color valueColor,
+  }) {
+    final colorScheme = Theme.of(context).colorScheme;
     return Expanded(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -153,7 +155,7 @@ class ClubMemberPaymentHero extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.white,
+              color: valueColor,
               fontFamily: MyString.poppinsBold,
               fontSize: 10.5.sp,
             ),
@@ -164,7 +166,7 @@ class ClubMemberPaymentHero extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              color: Colors.white.withValues(alpha: .68),
+              color: colorScheme.onSurfaceVariant,
               fontFamily: MyString.rubikRegular,
               fontSize: 8.sp,
             ),
@@ -174,10 +176,10 @@ class ClubMemberPaymentHero extends StatelessWidget {
     );
   }
 
-  Widget _divider() => Container(
+  Widget _divider(Color color) => Container(
     width: 1,
     height: 30.h,
     margin: EdgeInsets.symmetric(horizontal: 9.w),
-    color: Colors.white.withValues(alpha: .18),
+    color: color,
   );
 }

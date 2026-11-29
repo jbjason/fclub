@@ -101,114 +101,119 @@ class _AddExtraPaymentBottomSheetState
           borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         ),
         padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 24.h),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Center(
-                child: Container(
-                  width: 40.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: colorScheme.outlineVariant,
-                    borderRadius: BorderRadius.circular(4.r),
+        child: Scrollbar(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40.w,
+                    height: 4.h,
+                    decoration: BoxDecoration(
+                      color: colorScheme.outlineVariant,
+                      borderRadius: BorderRadius.circular(4.r),
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(height: 12.h),
-              Row(
-                children: [
-                  Text(
-                    'tour_add_extra_payment'.tr(),
-                    style: TextStyle(
-                      fontFamily: MyString.poppinsBold,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 18.sp,
-                      color: colorScheme.onSurface,
+                SizedBox(height: 12.h),
+                Row(
+                  children: [
+                    Text(
+                      'tour_add_extra_payment'.tr(),
+                      style: TextStyle(
+                        fontFamily: MyString.poppinsBold,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 18.sp,
+                        color: colorScheme.onSurface,
+                      ),
                     ),
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    icon: Icon(
-                      Icons.close_rounded,
-                      color: colorScheme.onSurfaceVariant,
-                      size: 22.r,
+                    const Spacer(),
+                    IconButton(
+                      icon: Icon(
+                        Icons.close_rounded,
+                        color: colorScheme.onSurfaceVariant,
+                        size: 22.r,
+                      ),
+                      onPressed: () => Navigator.pop(context),
+                      padding: EdgeInsets.zero,
+                      constraints: const BoxConstraints(),
                     ),
-                    onPressed: () => Navigator.pop(context),
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                  ),
-                ],
-              ),
-              SizedBox(height: 16.h),
-              Text('members'.tr(), style: _labelStyle),
-              SizedBox(height: 8.h),
-              SizedBox(
-                height: 72.h,
-                child: ListView.separated(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: members.length,
-                  separatorBuilder: (_, _) => SizedBox(width: 12.w),
-                  itemBuilder: (context, index) {
-                    final member = members[index];
-                    final isSelected = _memberId == member.id;
-                    return GestureDetector(
-                      onTap: () => setState(() => _memberId = member.id),
-                      child: Column(
-                        children: [
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: EdgeInsets.all(isSelected ? 3.w : 0),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: isSelected
-                                    ? MyColor.primary
-                                    : Colors.transparent,
-                                width: 2,
+                  ],
+                ),
+                SizedBox(height: 16.h),
+                Text('members'.tr(), style: _labelStyle),
+                SizedBox(height: 8.h),
+                SizedBox(
+                  height: 72.h,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: members.length,
+                    separatorBuilder: (_, _) => SizedBox(width: 12.w),
+                    itemBuilder: (context, index) {
+                      final member = members[index];
+                      final isSelected = _memberId == member.id;
+                      return GestureDetector(
+                        onTap: () => setState(() => _memberId = member.id),
+                        child: Column(
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              padding: EdgeInsets.all(isSelected ? 3.w : 0),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: isSelected
+                                      ? MyColor.primary
+                                      : Colors.transparent,
+                                  width: 2,
+                                ),
+                              ),
+                              child: TourMemberAvatar(
+                                name: member.name,
+                                colorIndex: member.avatarColorIndex,
+                                radius: 18.r,
                               ),
                             ),
-                            child: TourMemberAvatar(
-                              name: member.name,
-                              colorIndex: member.avatarColorIndex,
-                              radius: 18.r,
+                            SizedBox(height: 4.h),
+                            Text(
+                              member.name,
+                              style: TextStyle(fontSize: 11.sp),
                             ),
-                          ),
-                          SizedBox(height: 4.h),
-                          Text(member.name, style: TextStyle(fontSize: 11.sp)),
-                        ],
-                      ),
-                    );
-                  },
-                ),
-              ),
-              SizedBox(height: 16.h),
-              TextField(
-                controller: _amountController,
-                keyboardType: const TextInputType.numberWithOptions(
-                  decimal: true,
-                ),
-                decoration: InputDecoration(labelText: 'amount'.tr()),
-              ),
-              SizedBox(height: 12.h),
-              TextField(
-                controller: _noteController,
-                decoration: InputDecoration(labelText: 'note_optional'.tr()),
-              ),
-              SizedBox(height: 24.h),
-              SizedBox(
-                width: double.infinity,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: _isSubmitting
-                      ? const Center(child: CircularProgressIndicator())
-                      : ElevatedButton(
-                          onPressed: _submit,
-                          child: Text('payments'.tr()),
+                          ],
                         ),
+                      );
+                    },
+                  ),
                 ),
-              ),
-            ],
+                SizedBox(height: 16.h),
+                TextField(
+                  controller: _amountController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(labelText: 'amount'.tr()),
+                ),
+                SizedBox(height: 12.h),
+                TextField(
+                  controller: _noteController,
+                  decoration: InputDecoration(labelText: 'note_optional'.tr()),
+                ),
+                SizedBox(height: 24.h),
+                SizedBox(
+                  width: double.infinity,
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 200),
+                    child: _isSubmitting
+                        ? const Center(child: CircularProgressIndicator())
+                        : ElevatedButton(
+                            onPressed: _submit,
+                            child: Text('payments'.tr()),
+                          ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -14,8 +14,6 @@ abstract interface class GroupRepository {
     required GroupUser user,
   });
 
-  Future<List<UserGroup>> getUserGroups({required String userId});
-
   Future<UserGroup?> getUserGroup({
     required String userId,
     required String groupId,

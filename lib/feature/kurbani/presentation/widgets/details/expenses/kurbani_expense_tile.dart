@@ -1,11 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_expense.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class KurbaniExpenseTile extends StatelessWidget {
   const KurbaniExpenseTile({
@@ -24,22 +25,27 @@ class KurbaniExpenseTile extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final payer = _payerName();
     final card = KurbaniCardShell(
-      accent: KurbaniPalette.cyan,
-      padding: const EdgeInsets.all(14),
+      accent: MyColor.secondary,
+      borderRadius: BorderRadius.circular(18.r),
+      padding: EdgeInsets.all(11.w),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 38.r,
+            height: 38.r,
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [KurbaniPalette.cyan, KurbaniPalette.violet],
+                colors: [MyColor.secondary, MyColor.primary],
               ),
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: BorderRadius.circular(12.r),
             ),
-            child: const Icon(Icons.receipt_long_rounded, color: Colors.white),
+            child: Icon(
+              Icons.receipt_long_rounded,
+              color: Colors.white,
+              size: 19.r,
+            ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: 10.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,13 +54,13 @@ class KurbaniExpenseTile extends StatelessWidget {
                   expense.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 13,
+                    fontSize: 12.sp,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: 2.h),
                 Text(
                   'kurbani_paid_by'.tr(namedArgs: {'name': payer}),
                   maxLines: 1,
@@ -62,10 +68,10 @@ class KurbaniExpenseTile extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 9.5,
+                    fontSize: 9.sp,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 1.5.h),
                 Text(
                   DateFormat.yMMMd(
                     context.locale.toString(),
@@ -73,19 +79,19 @@ class KurbaniExpenseTile extends StatelessWidget {
                   style: TextStyle(
                     color: colors.outline,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 8.5,
+                    fontSize: 8.sp,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8.w),
           Text(
             CurrencyFormatter.format(expense.amount),
-            style: const TextStyle(
-              color: KurbaniPalette.cyan,
+            style: TextStyle(
+              color: MyColor.secondary,
               fontFamily: MyString.poppinsBold,
-              fontSize: 14,
+              fontSize: 12.5.sp,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -107,9 +113,7 @@ class KurbaniExpenseTile extends StatelessWidget {
               child: Text('cancel'.tr()),
             ),
             FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: KurbaniPalette.rose,
-              ),
+              style: FilledButton.styleFrom(backgroundColor: MyColor.error),
               onPressed: () => Navigator.pop(dialogContext, true),
               child: Text('delete'.tr()),
             ),
@@ -121,7 +125,7 @@ class KurbaniExpenseTile extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 22),
         decoration: BoxDecoration(
-          color: KurbaniPalette.rose,
+          color: MyColor.error,
           borderRadius: BorderRadius.circular(22),
         ),
         child: const Icon(Icons.delete_outline_rounded, color: Colors.white),

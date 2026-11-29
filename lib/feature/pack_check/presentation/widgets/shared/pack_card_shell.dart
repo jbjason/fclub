@@ -1,12 +1,11 @@
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
-
-import 'pack_palette.dart';
 
 class PackCardShell extends StatelessWidget {
   const PackCardShell({
     super.key,
     required this.child,
-    this.accent = PackPalette.violet,
+    this.accent = MyColor.primary,
     this.padding = const EdgeInsets.all(16),
     this.margin = EdgeInsets.zero,
     this.onTap,

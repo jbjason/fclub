@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:flutter/material.dart';
@@ -11,7 +13,6 @@ import '../widgets/session/pack_instruction_card.dart';
 import '../widgets/session/pack_session_action_bar.dart';
 import '../widgets/session/pack_session_hero.dart';
 import '../widgets/session/pack_verify_list.dart';
-import '../widgets/shared/pack_palette.dart';
 
 class PackSessionScreen extends StatefulWidget {
   const PackSessionScreen({super.key});
@@ -45,7 +46,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
     final discard = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.edit_off_rounded, color: PackPalette.rose),
+        icon: const Icon(Icons.edit_off_rounded, color: MyColor.error),
         title: Text(
           'pack_discard_title'.tr(),
           style: const TextStyle(fontFamily: MyString.poppinsBold),
@@ -64,7 +65,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: PackPalette.rose),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
             child: Text('pack_discard'.tr()),
           ),
         ],
@@ -83,7 +84,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.verified_rounded, color: PackPalette.emerald),
+        icon: const Icon(Icons.verified_rounded, color: MyColor.success),
         title: Text(
           'pack_all_clear'.tr(),
           style: const TextStyle(fontFamily: MyString.poppinsBold),
@@ -102,7 +103,7 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: PackPalette.emerald),
+            style: FilledButton.styleFrom(backgroundColor: MyColor.success),
             child: Text('pack_complete'.tr()),
           ),
         ],
@@ -145,12 +146,10 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
             ),
           ),
           body: FeatureAmbientBackground(
-            accent: provider.isCheckMode
-                ? PackPalette.cyan
-                : PackPalette.violet,
+            accent: provider.isCheckMode ? MyColor.secondary : MyColor.primary,
             secondaryAccent: provider.isCheckMode
-                ? PackPalette.violet
-                : PackPalette.cyan,
+                ? MyColor.primary
+                : MyColor.secondary,
             child: session == null
                 ? Center(
                     child: Text(
@@ -224,11 +223,11 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
           floatingActionButton: session != null && !provider.isCheckMode
               ? Container(
                   decoration: BoxDecoration(
-                    gradient: PackPalette.actionGradient,
+                    gradient: context.appColors.actionGradient,
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: PackPalette.violet.withValues(alpha: .3),
+                        color: MyColor.primary.withValues(alpha: .3),
                         blurRadius: 18,
                         offset: const Offset(0, 7),
                       ),

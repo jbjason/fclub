@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 
 class TourBudgetDialog extends StatefulWidget {
@@ -26,7 +26,7 @@ class _TourBudgetDialogState extends State<TourBudgetDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      icon: const Icon(Icons.savings_rounded, color: TourPalette.sunset),
+      icon: const Icon(Icons.savings_rounded, color: MyColor.warning),
       title: Text(
         'tour_total_budget'.tr(),
         style: const TextStyle(fontFamily: MyString.poppinsBold),

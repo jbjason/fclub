@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 
 class TourMemberPaymentDialog extends StatefulWidget {
@@ -32,7 +32,7 @@ class _TourMemberPaymentDialogState extends State<TourMemberPaymentDialog> {
     return AlertDialog(
       icon: const Icon(
         Icons.account_balance_wallet_rounded,
-        color: TourPalette.lagoon,
+        color: MyColor.success,
       ),
       title: Text(
         widget.member.name,

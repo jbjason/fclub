@@ -2,6 +2,7 @@ import 'package:fclub/feature/tour/data/models/tour_event.dart';
 import 'package:fclub/feature/tour/data/models/tour_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_extra_payment.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
+import 'package:fclub/feature/tour/data/models/tour_personal_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_project.dart';
 
 abstract interface class TourRepository {
@@ -100,6 +101,29 @@ abstract interface class TourRepository {
   Future<void> deleteExpense({
     required String groupId,
     required String eventId,
+    required String expenseId,
+  });
+
+  Stream<List<TourPersonalExpense>> watchPersonalExpenses({
+    required String groupId,
+    required String eventId,
+    required String userId,
+  });
+
+  Future<void> createPersonalExpense({
+    required String groupId,
+    required String eventId,
+    required String userId,
+    required String title,
+    required double amount,
+    required TourExpenseCategory category,
+    String? note,
+  });
+
+  Future<void> deletePersonalExpense({
+    required String groupId,
+    required String eventId,
+    required String userId,
     required String expenseId,
   });
 

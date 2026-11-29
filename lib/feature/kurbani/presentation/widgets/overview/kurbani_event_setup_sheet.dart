@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_event.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/overview/kurbani_event_member_tile.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -115,9 +116,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
             color: colors.surface,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
             border: Border(
-              top: BorderSide(
-                color: KurbaniPalette.gold.withValues(alpha: .35),
-              ),
+              top: BorderSide(color: context.appColors.heroBorder),
             ),
           ),
           child: Form(
@@ -174,7 +173,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
                               namedArgs: {'count': '${_selectedIds.length}'},
                             ),
                             style: const TextStyle(
-                              color: KurbaniPalette.emerald,
+                              color: MyColor.success,
                               fontFamily: MyString.rubikMedium,
                               fontSize: 10,
                             ),
@@ -250,8 +249,8 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
                         child: FilledButton.icon(
                           onPressed: provider.isSubmitting ? null : _create,
                           style: FilledButton.styleFrom(
-                            backgroundColor: KurbaniPalette.emerald,
-                            foregroundColor: Colors.white,
+                            backgroundColor: MyColor.primary,
+                            foregroundColor: MyColor.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 15),
                           ),
                           icon: provider.isSubmitting
@@ -278,66 +277,75 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
     );
   }
 
-  Widget _buildHeader(BuildContext context) => Container(
-    padding: const EdgeInsets.fromLTRB(20, 10, 14, 18),
-    decoration: const BoxDecoration(gradient: KurbaniPalette.heroGradient),
-    child: Column(
-      children: [
-        Container(
-          width: 46,
-          height: 4,
-          decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: .32),
-            borderRadius: BorderRadius.circular(20),
+  Widget _buildHeader(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 10, 14, 18),
+      decoration: BoxDecoration(
+        gradient: colors.heroGradient,
+        border: Border(bottom: BorderSide(color: colors.heroBorder)),
+      ),
+      child: Column(
+        children: [
+          Container(
+            width: 46,
+            height: 4,
+            decoration: BoxDecoration(
+              color: colorScheme.outlineVariant,
+              borderRadius: BorderRadius.circular(20),
+            ),
           ),
-        ),
-        const SizedBox(height: 14),
-        Row(
-          children: [
-            Container(
-              width: 48,
-              height: 48,
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: .12),
-                borderRadius: BorderRadius.circular(16),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  color: colors.heroPillBackground,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: colors.heroPillBorder),
+                ),
+                child: Icon(Icons.nightlight_round, color: colorScheme.primary),
               ),
-              child: const Icon(
-                Icons.nightlight_round,
-                color: KurbaniPalette.gold,
-              ),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'kurbani_new_event_kicker'.tr(),
-                    style: const TextStyle(
-                      color: KurbaniPalette.gold,
-                      fontFamily: MyString.rubikMedium,
-                      fontSize: 9,
-                      letterSpacing: 1.2,
+              const SizedBox(width: 13),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'kurbani_new_event_kicker'.tr(),
+                      style: TextStyle(
+                        color: colorScheme.primary,
+                        fontFamily: MyString.rubikMedium,
+                        fontSize: 9,
+                        letterSpacing: 1.2,
+                      ),
                     ),
-                  ),
-                  Text(
-                    'kurbani_new_event_title'.tr(),
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontFamily: MyString.poppinsBold,
-                      fontSize: 19,
+                    Text(
+                      'kurbani_new_event_title'.tr(),
+                      style: TextStyle(
+                        color: colorScheme.onSurface,
+                        fontFamily: MyString.poppinsBold,
+                        fontSize: 19,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-            IconButton(
-              onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.close_rounded, color: Colors.white70),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
+              IconButton(
+                onPressed: () => Navigator.pop(context),
+                icon: Icon(
+                  Icons.close_rounded,
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }

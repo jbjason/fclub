@@ -4,6 +4,7 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/club/data/model/club_month_summary.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_card_shell.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,18 +23,18 @@ class ClubMonthSummaryCard extends StatelessWidget {
     return ClubCardShell(
       accent: MyColor.primary,
       onTap: onTap,
-      margin: EdgeInsets.only(bottom: 12.h),
-      padding: EdgeInsets.all(15.w),
+      margin: EdgeInsets.only(bottom: 9.h),
+      padding: EdgeInsets.all(13.w),
       child: Column(
         children: [
           Row(
             children: [
               ClubCardIcon(
-                icon: Icons.calendar_month_rounded,
+                icon: CupertinoIcons.calendar,
                 accent: MyColor.primary,
-                size: 42,
+                size: 38,
               ),
-              SizedBox(width: 12.w),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +43,7 @@ class ClubMonthSummaryCard extends StatelessWidget {
                       monthLabel,
                       style: TextStyle(
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 14.sp,
+                        fontSize: 13.sp,
                         color: colors.onSurface,
                       ),
                     ),
@@ -59,7 +60,7 @@ class ClubMonthSummaryCard extends StatelessWidget {
                       ),
                       style: TextStyle(
                         fontFamily: MyString.rubikRegular,
-                        fontSize: 10.sp,
+                        fontSize: 9.5.sp,
                         color: colors.onSurfaceVariant,
                       ),
                     ),
@@ -73,15 +74,15 @@ class ClubMonthSummaryCard extends StatelessWidget {
                     '${(summary.progress * 100).round()}%',
                     style: TextStyle(
                       fontFamily: MyString.poppinsBold,
-                      fontSize: 15.sp,
+                      fontSize: 13.5.sp,
                       color: MyColor.primary,
                     ),
                   ),
                   if (onTap != null) ...[
-                    SizedBox(width: 2.w),
+                    SizedBox(width: 4.w),
                     Icon(
-                      Icons.chevron_right_rounded,
-                      size: 20.r,
+                      CupertinoIcons.chevron_right,
+                      size: 16.r,
                       color: MyColor.primary,
                     ),
                   ],
@@ -89,17 +90,17 @@ class ClubMonthSummaryCard extends StatelessWidget {
               ),
             ],
           ),
-          SizedBox(height: 13.h),
+          SizedBox(height: 9.h),
           ClipRRect(
             borderRadius: BorderRadius.circular(10.r),
             child: LinearProgressIndicator(
               value: summary.progress,
-              minHeight: 6.h,
+              minHeight: 5.h,
               backgroundColor: MyColor.primary.withValues(alpha: .1),
               valueColor: const AlwaysStoppedAnimation(MyColor.primary),
             ),
           ),
-          SizedBox(height: 12.h),
+          SizedBox(height: 9.h),
           Row(
             children: [
               _Metric(

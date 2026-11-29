@@ -5,6 +5,7 @@ import 'package:fclub/feature/tour/data/models/tour_failure.dart';
 import 'package:fclub/feature/tour/data/models/tour_firestore_mapper.dart';
 import 'package:fclub/feature/tour/data/models/tour_extra_payment.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
+import 'package:fclub/feature/tour/data/models/tour_personal_expense.dart';
 import 'package:fclub/feature/tour/data/models/tour_project.dart';
 import 'package:fclub/feature/tour/data/repositories/tour_repository.dart';
 import 'package:fclub/feature/tour/data/services/tour_calculator.dart';
@@ -36,6 +37,16 @@ class FirestoreTourRepository implements TourRepository {
     String eventId,
     String name,
   ) => _event(groupId, eventId).collection(name);
+
+  // Keep each owner's purchases inside the tour, apart from shared expenses.
+  CollectionReference<Map<String, dynamic>> _personalExpenses(
+    String userId,
+    String groupId,
+    String eventId,
+  ) => _event(
+    groupId,
+    eventId,
+  ).collection('personalExpenses').doc(userId).collection('items');
 
   @override
   Future<TourProject?> findProject({required String groupId}) async {
@@ -472,6 +483,65 @@ class FirestoreTourRepository implements TourRepository {
       _touchEvent(batch, groupId, eventId);
       _touchProject(batch, groupId);
       await batch.commit();
+    } on FirebaseException catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  @override
+  Stream<List<TourPersonalExpense>> watchPersonalExpenses({
+    required String groupId,
+    required String eventId,
+    required String userId,
+  }) => _watchList(
+    _personalExpenses(userId, groupId, eventId),
+    TourFirestoreMapper.personalExpense,
+    (items) => items..sort((a, b) => b.createdAt.compareTo(a.createdAt)),
+  );
+
+  @override
+  Future<void> createPersonalExpense({
+    required String groupId,
+    required String eventId,
+    required String userId,
+    required String title,
+    required double amount,
+    required TourExpenseCategory category,
+    String? note,
+  }) async {
+    try {
+      final owner = _event(
+        groupId,
+        eventId,
+      ).collection('personalExpenses').doc(userId);
+      final expense = owner.collection('items').doc();
+      final batch = _firestore.batch();
+      batch.set(owner, {
+        'userId': userId,
+        'updatedAt': FieldValue.serverTimestamp(),
+      }, SetOptions(merge: true));
+      batch.set(expense, {
+        'title': title.trim(),
+        'amount': amount,
+        'category': category.value,
+        'note': _nullable(note),
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      await batch.commit();
+    } on FirebaseException catch (error) {
+      throw _failure(error);
+    }
+  }
+
+  @override
+  Future<void> deletePersonalExpense({
+    required String groupId,
+    required String eventId,
+    required String userId,
+    required String expenseId,
+  }) async {
+    try {
+      await _personalExpenses(userId, groupId, eventId).doc(expenseId).delete();
     } on FirebaseException catch (error) {
       throw _failure(error);
     }

@@ -1,11 +1,11 @@
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniCardShell extends StatelessWidget {
   const KurbaniCardShell({
     super.key,
     required this.child,
-    this.accent = KurbaniPalette.emerald,
+    this.accent = MyColor.primary,
     this.padding = const EdgeInsets.all(16),
     this.margin = EdgeInsets.zero,
     this.borderRadius = const BorderRadius.all(Radius.circular(22)),

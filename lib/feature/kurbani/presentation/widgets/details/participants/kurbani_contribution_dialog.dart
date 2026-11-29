@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniContributionResult {
@@ -25,7 +25,7 @@ Future<KurbaniContributionResult?> showKurbaniContributionDialog({
     context: context,
     builder: (dialogContext) => StatefulBuilder(
       builder: (context, setDialogState) => AlertDialog(
-        icon: const Icon(Icons.savings_rounded, color: KurbaniPalette.emerald),
+        icon: const Icon(Icons.savings_rounded, color: MyColor.success),
         title: Text(title),
         content: Column(
           mainAxisSize: MainAxisSize.min,

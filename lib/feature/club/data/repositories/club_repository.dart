@@ -46,6 +46,7 @@ abstract interface class ClubRepository {
     required PaymentMethod paymentMethod,
     required String submittedBy,
     String? note,
+    String? imageUrl,
   });
 
   Future<void> updatePaymentStatus({

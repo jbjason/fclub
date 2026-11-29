@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_sheet_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -81,7 +81,7 @@ class _KurbaniAddExpenseSheetState extends State<KurbaniAddExpenseSheet> {
               kicker: 'kurbani_expense_kicker'.tr(),
               title: 'add_expense'.tr(),
               icon: Icons.receipt_long_rounded,
-              accent: KurbaniPalette.cyan,
+              accent: MyColor.secondary,
             ),
             Flexible(
               child: SingleChildScrollView(
@@ -156,8 +156,8 @@ class _KurbaniAddExpenseSheetState extends State<KurbaniAddExpenseSheet> {
                         child: FilledButton.icon(
                           onPressed: provider.isSubmitting ? null : _submit,
                           style: FilledButton.styleFrom(
-                            backgroundColor: KurbaniPalette.cyan,
-                            foregroundColor: Colors.white,
+                            backgroundColor: MyColor.primary,
+                            foregroundColor: MyColor.onPrimary,
                             padding: const EdgeInsets.symmetric(vertical: 15),
                           ),
                           icon: provider.isSubmitting

@@ -1,10 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
-import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_palette.dart';
 import 'package:flutter/material.dart';
 
 class KurbaniParticipantTile extends StatelessWidget {
@@ -25,7 +25,7 @@ class KurbaniParticipantTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final paid = participant.paidStatus == KurbaniPaidStatus.paid;
-    final accent = paid ? KurbaniPalette.emerald : KurbaniPalette.gold;
+    final accent = paid ? MyColor.success : MyColor.warning;
     return KurbaniCardShell(
       accent: accent,
       padding: const EdgeInsets.all(12),

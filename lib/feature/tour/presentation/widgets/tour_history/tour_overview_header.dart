@@ -1,6 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
-import 'package:fclub/feature/tour/presentation/widgets/shared/tour_palette.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -18,36 +18,24 @@ class TourOverviewHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
+    final colors = context.appColors;
+
     return Container(
       padding: EdgeInsets.all(18.r),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24.r),
-        gradient: const LinearGradient(
-          colors: [TourPalette.night, Color(0xFF16314A), Color(0xFF0C6470)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: TourPalette.ocean.withValues(alpha: .22),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
+      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(24.r)),
       child: Row(
         children: [
           Container(
             padding: EdgeInsets.all(13.r),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .12),
+              color: colors.heroPillBackground,
               borderRadius: BorderRadius.circular(18.r),
-              border: Border.all(color: Colors.white24),
+              border: Border.all(color: colors.heroPillBorder),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.public_rounded,
-              color: TourPalette.sunset,
+              color: colorScheme.primary,
               size: 30,
             ),
           ),
@@ -61,7 +49,7 @@ class TourOverviewHeader extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: colorScheme.onSurface,
                     fontFamily: MyString.poppinsBold,
                     fontSize: 18.sp,
                   ),
@@ -69,7 +57,7 @@ class TourOverviewHeader extends StatelessWidget {
                 Text(
                   '$eventCount ${'tour_adventures'.tr()} · ${hasActiveEvent ? 'in_progress'.tr() : 'tour_ready_to_go'.tr()}',
                   style: TextStyle(
-                    color: colors.surface.withValues(alpha: .72),
+                    color: colorScheme.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
                     fontSize: 11.sp,
                   ),

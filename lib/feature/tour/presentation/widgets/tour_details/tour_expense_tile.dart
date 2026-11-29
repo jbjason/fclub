@@ -27,12 +27,13 @@ class TourExpenseTile extends StatelessWidget {
     final count = expense.beneficiaryMemberIds.isEmpty
         ? totalMemberCount
         : expense.beneficiaryMemberIds.length;
-    if (count >= totalMemberCount) return 'All';
-    return '$count people';
+    if (count >= totalMemberCount) return 'tour_all_members'.tr();
+    return 'tour_people_count'.tr(namedArgs: {'count': '$count'});
   }
 
-  String _payerLabel() =>
-      expense.paidByAllMembers ? 'all'.tr() : payer?.name ?? 'Unknown';
+  String _payerLabel() => expense.paidByAllMembers
+      ? 'all'.tr()
+      : payer?.name ?? 'tour_unknown_member'.tr();
 
   @override
   Widget build(BuildContext context) {
@@ -76,12 +77,18 @@ class TourExpenseTile extends StatelessWidget {
                   children: [
                     Icon(category.icon, size: 14.r, color: category.color),
                     SizedBox(width: 4.w),
-                    Text(
-                      'Paid by ${_payerLabel()}',
-                      style: TextStyle(
-                        fontFamily: MyString.poppinsRegular,
-                        fontSize: 11.sp,
-                        color: colorScheme.onSurfaceVariant,
+                    Expanded(
+                      child: Text(
+                        'tour_shared_record_meta'.tr(
+                          namedArgs: {'name': _payerLabel()},
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: MyString.poppinsRegular,
+                          fontSize: 11.sp,
+                          color: colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ],
