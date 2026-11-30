@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,7 +61,7 @@ class GroupGradientButton extends StatelessWidget {
                       SizedBox(
                         width: 19.r,
                         height: 19.r,
-                        child: const CircularProgressIndicator(
+                        child: const AppActivityIndicator(
                           color: Colors.white,
                           strokeWidth: 2.2,
                         ),

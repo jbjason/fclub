@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -43,7 +44,7 @@ class GroupLogoutButton extends StatelessWidget {
               child: isLoading
                   ? SizedBox.square(
                       dimension: 18.r,
-                      child: CircularProgressIndicator(
+                      child: AppActivityIndicator(
                         strokeWidth: 2.w,
                         color: colorScheme.error,
                       ),

@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
-import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/feature/pack_check/presentation/widgets/shared/pack_gradient_banner.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
@@ -19,7 +22,7 @@ class PackAddItemDialog extends StatefulWidget {
       isScrollControlled: true,
       useSafeArea: true,
       backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: .58),
+      barrierColor: Colors.black.withValues(alpha: 0.56),
       builder: (_) => ChangeNotifierProvider.value(
         value: provider,
         child: const PackAddItemDialog(),
@@ -44,9 +47,10 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
   Future<void> _submit({ImageSource? source}) async {
     final name = _nameController.text.trim();
     if (name.isEmpty && source == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('pack_enter_name_error'.tr())));
+      MyDialog().showFailedToast(
+        context: context,
+        msg: 'pack_enter_name_error'.tr(),
+      );
       return;
     }
     final provider = context.read<PackCheckProvider>();
@@ -64,70 +68,79 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+
     return AnimatedPadding(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: Material(
         color: colors.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
         clipBehavior: Clip.antiAlias,
         child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 18),
-                decoration: BoxDecoration(
-                  gradient: context.appColors.heroGradient,
-                  border: Border(
-                    bottom: BorderSide(color: context.appColors.heroBorder),
-                  ),
-                ),
+              PackGradientBanner(
+                gradient: PackGradientBanner.defaultHeroGradient(themeColors),
+                borderRadius: 0,
+                padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 14.h),
                 child: Column(
                   children: [
                     Container(
-                      width: 46,
-                      height: 4,
+                      width: 36.w,
+                      height: 3.5.h,
                       decoration: BoxDecoration(
-                        color: colors.outlineVariant,
-                        borderRadius: BorderRadius.circular(20),
+                        color: Colors.white.withValues(alpha: 0.35),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: 11.h),
                     Row(
                       children: [
                         Container(
-                          width: 50,
-                          height: 50,
+                          width: 40.r,
+                          height: 40.r,
                           decoration: BoxDecoration(
-                            color: context.appColors.heroPillBackground,
-                            borderRadius: BorderRadius.circular(17),
+                            color: Colors.white.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(13.r),
                             border: Border.all(
-                              color: context.appColors.heroPillBorder,
+                              color: Colors.white.withValues(alpha: 0.22),
                             ),
                           ),
                           child: Icon(
                             Icons.add_photo_alternate_rounded,
-                            color: colors.primary,
+                            color: Colors.white,
+                            size: 20.r,
                           ),
                         ),
-                        const SizedBox(width: 13),
+                        SizedBox(width: 10.w),
                         Expanded(
                           child: Text(
                             'pack_add_custom_item'.tr(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: colors.onSurface,
+                              color: Colors.white,
                               fontFamily: MyString.poppinsBold,
-                              fontSize: 19,
+                              fontSize: 16.sp,
                               fontWeight: FontWeight.w800,
                             ),
                           ),
                         ),
-                        IconButton(
+                        CupertinoButton(
+                          padding: EdgeInsets.all(6.r),
+                          minimumSize: Size(32.r, 32.r),
+                          color: Colors.white.withValues(alpha: 0.14),
+                          borderRadius: BorderRadius.circular(10.r),
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.close_rounded),
-                          color: colors.onSurfaceVariant,
+                          child: Icon(
+                            Icons.close_rounded,
+                            size: 17.r,
+                            color: Colors.white,
+                          ),
                         ),
                       ],
                     ),
@@ -135,7 +148,7 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(12, 20, 12, 24),
+                padding: EdgeInsets.fromLTRB(12.w, 14.h, 12.w, 20.h),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -143,76 +156,62 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                       controller: _nameController,
                       autofocus: true,
                       textCapitalization: TextCapitalization.words,
-                      style: const TextStyle(fontFamily: MyString.rubikMedium),
+                      style: TextStyle(
+                        fontFamily: MyString.rubikMedium,
+                        fontSize: 13.sp,
+                      ),
                       decoration: InputDecoration(
                         hintText: 'pack_item_name_hint'.tr(),
                         prefixIcon: const Icon(Icons.label_outline_rounded),
-                        filled: true,
-                        fillColor: colors.surfaceContainerHighest,
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide.none,
-                        ),
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide: BorderSide(
-                            color: colors.outlineVariant.withValues(alpha: .5),
-                          ),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(18),
-                          borderSide: const BorderSide(
-                            color: MyColor.primary,
-                            width: 1.4,
-                          ),
-                        ),
                       ),
                     ),
-                    const SizedBox(height: 17),
+                    SizedBox(height: 13.h),
                     Text(
                       'pack_choose_icon'.tr(),
-                      style: const TextStyle(
+                      style: TextStyle(
+                        color: colors.onSurface,
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 13,
+                        fontSize: 11.5.sp,
                       ),
                     ),
-                    const SizedBox(height: 10),
+                    SizedBox(height: 8.h),
                     SizedBox(
-                      height: 54,
+                      height: 44.r,
                       child: ListView.separated(
+                        physics: const BouncingScrollPhysics(),
                         scrollDirection: Axis.horizontal,
                         itemCount: PackItemIcons.choices.length,
-                        separatorBuilder: (_, index) =>
-                            const SizedBox(width: 8),
+                        separatorBuilder: (_, index) => SizedBox(width: 7.w),
                         itemBuilder: (_, index) {
                           final icon = PackItemIcons.choices[index];
                           final selected = icon == _selectedIcon;
                           return InkWell(
                             onTap: () => setState(() => _selectedIcon = icon),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(13.r),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 180),
-                              width: 52,
+                              width: 44.r,
                               decoration: BoxDecoration(
                                 gradient: selected
-                                    ? context.appColors.actionGradient
+                                    ? themeColors.actionGradient
                                     : null,
                                 color: selected
                                     ? null
                                     : colors.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(16),
+                                borderRadius: BorderRadius.circular(13.r),
                                 border: Border.all(
                                   color: selected
                                       ? Colors.transparent
                                       : colors.outlineVariant.withValues(
-                                          alpha: .5,
+                                          alpha: 0.5,
                                         ),
                                 ),
                               ),
                               child: Icon(
                                 icon,
+                                size: 20.r,
                                 color: selected
-                                    ? colors.onPrimary
+                                    ? Colors.white
                                     : colors.onSurfaceVariant,
                               ),
                             ),
@@ -220,32 +219,32 @@ class _PackAddItemDialogState extends State<PackAddItemDialog> {
                         },
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    SizedBox(height: 15.h),
                     Row(
                       children: [
                         Expanded(
                           child: _ActionTile(
                             icon: Icons.add_circle_outline_rounded,
                             label: 'pack_add_icon_item'.tr(),
-                            color: MyColor.primary,
+                            color: themeColors.primary,
                             onTap: _submit,
                           ),
                         ),
-                        const SizedBox(width: 9),
+                        SizedBox(width: 8.w),
                         Expanded(
                           child: _ActionTile(
                             icon: Icons.camera_alt_rounded,
                             label: 'pack_take_photo'.tr(),
-                            color: MyColor.secondary,
+                            color: themeColors.secondary,
                             onTap: () => _submit(source: ImageSource.camera),
                           ),
                         ),
-                        const SizedBox(width: 9),
+                        SizedBox(width: 8.w),
                         Expanded(
                           child: _ActionTile(
                             icon: Icons.photo_library_rounded,
                             label: 'pack_from_gallery'.tr(),
-                            color: MyColor.success,
+                            color: themeColors.success,
                             onTap: () => _submit(source: ImageSource.gallery),
                           ),
                         ),
@@ -276,36 +275,40 @@ class _ActionTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => Material(
-    color: color.withValues(alpha: .11),
-    borderRadius: BorderRadius.circular(17),
-    child: InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(17),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(17),
-          border: Border.all(color: color.withValues(alpha: .3)),
-        ),
-        child: Column(
-          children: [
-            Icon(icon, color: color, size: 21),
-            const SizedBox(height: 5),
-            Text(
-              label,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontFamily: MyString.rubikMedium,
-                fontSize: 9,
-                height: 1.2,
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(14.r);
+    return Material(
+      color: color.withValues(alpha: 0.11),
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 10.h),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: color.withValues(alpha: 0.28)),
+          ),
+          child: Column(
+            children: [
+              Icon(icon, color: color, size: 19.r),
+              SizedBox(height: 4.h),
+              Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Theme.of(context).colorScheme.onSurface,
+                  fontFamily: MyString.rubikMedium,
+                  fontSize: 8.5.sp,
+                  height: 1.2,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

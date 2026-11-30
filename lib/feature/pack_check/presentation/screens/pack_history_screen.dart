@@ -1,8 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/pack_check_provider.dart';
@@ -21,26 +24,11 @@ class PackHistoryScreen extends StatelessWidget {
     PackCheckProvider provider,
   ) => Navigator.push<void>(
     context,
-    PageRouteBuilder<void>(
-      pageBuilder: (_, animation, secondaryAnimation) =>
-          ChangeNotifierProvider.value(
-            value: provider,
-            child: const PackSessionScreen(),
-          ),
-      transitionsBuilder: (_, animation, secondaryAnimation, child) =>
-          FadeTransition(
-            opacity: CurvedAnimation(
-              parent: animation,
-              curve: Curves.easeOutCubic,
-            ),
-            child: SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(.04, 0),
-                end: Offset.zero,
-              ).animate(animation),
-              child: child,
-            ),
-          ),
+    CupertinoPageRoute<void>(
+      builder: (_) => ChangeNotifierProvider.value(
+        value: provider,
+        child: const PackSessionScreen(),
+      ),
     ),
   );
 
@@ -60,100 +48,129 @@ class PackHistoryScreen extends StatelessWidget {
     PackCheckProvider provider,
     String id,
   ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.delete_sweep_rounded, color: MyColor.error),
-        title: Text(
-          'pack_delete_session'.tr(),
-          style: const TextStyle(fontFamily: MyString.poppinsBold),
-        ),
-        content: Text(
-          'pack_delete_session_warning'.tr(),
-          style: const TextStyle(
-            fontFamily: MyString.rubikRegular,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
-            child: Text('delete'.tr()),
-          ),
-        ],
-      ),
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'pack_delete_session'.tr(),
+      message: 'pack_delete_session_warning'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'delete'.tr(),
+      destructive: true,
     );
     if (confirmed == true) await provider.deleteSession(id);
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(
-        'carry_check'.tr(),
-        style: const TextStyle(
-          fontFamily: MyString.poppinsBold,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      actions: [
-        Padding(
-          padding: const EdgeInsetsDirectional.only(end: 16),
-          child: Chip(
-            avatar: const Icon(Icons.auto_awesome_rounded, size: 15),
-            label: Text(
-              'history'.tr(),
-              style: const TextStyle(
-                fontFamily: MyString.rubikMedium,
-                fontSize: 10,
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+    final headerAccent = themeColors.isDark
+        ? themeColors.secondary
+        : themeColors.primary;
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: colorScheme.surface.withValues(alpha: 0.90),
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'carry_check'.tr(),
+              style: TextStyle(
+                fontFamily: MyString.poppinsBold,
+                fontSize: 15.5.sp,
+                fontWeight: FontWeight.w800,
               ),
             ),
-            side: BorderSide(color: MyColor.primary.withValues(alpha: .28)),
-            backgroundColor: MyColor.primary.withValues(alpha: .08),
+            Text(
+              'pack_feature_subtitle'.tr().toUpperCase(),
+              style: TextStyle(
+                color: headerAccent,
+                fontFamily: MyString.rubikMedium,
+                fontSize: 7.2.sp,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.1,
+              ),
+            ),
+          ],
+        ),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(1),
+          child: Divider(
+            height: 1,
+            color: colorScheme.outlineVariant.withValues(alpha: 0.45),
           ),
         ),
-      ],
-    ),
-    body: FeatureAmbientBackground(
-      accent: MyColor.primary,
-      secondaryAccent: MyColor.secondary,
-      child: Consumer<PackCheckProvider>(
-        builder: (context, provider, child) => Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-          child: Column(
-            children: [
-              PackHistoryHero(
-                activeSession: provider.activeSession,
-                completedCount: provider.history.length,
-              ),
-              if (provider.hasActiveSession) ...[
-                const SizedBox(height: 14),
-                PackResumeSessionCard(
-                  session: provider.activeSession!,
-                  isDraft: provider.isDraftMode,
-                  onTap: () => goToSession(context, provider),
+        actions: [
+          Padding(
+            padding: EdgeInsets.only(right: 12.w),
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 5.h),
+              decoration: BoxDecoration(
+                color: headerAccent.withValues(
+                  alpha: themeColors.isDark ? 0.16 : 0.10,
                 ),
-              ],
-              const SizedBox(height: 18),
-              Expanded(
-                child: PackHistoryView(
-                  onCreateNew: provider.canCreateNew
-                      ? () => _createSession(context, provider)
-                      : null,
-                  onView: (session) =>
-                      PackSessionDetailSheet.show(context, session),
-                  onDelete: (id) => _deleteSession(context, provider, id),
-                ),
+                borderRadius: BorderRadius.circular(999),
+                border: Border.all(color: headerAccent.withValues(alpha: 0.24)),
               ),
-            ],
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    Icons.auto_awesome_rounded,
+                    size: 13.r,
+                    color: headerAccent,
+                  ),
+                  SizedBox(width: 4.w),
+                  Text(
+                    'history'.tr(),
+                    style: TextStyle(
+                      color: headerAccent,
+                      fontFamily: MyString.rubikMedium,
+                      fontSize: 9.sp,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        bottom: false,
+        child: FeatureAmbientBackground(
+          accent: themeColors.primary,
+          secondaryAccent: themeColors.secondary,
+          child: Consumer<PackCheckProvider>(
+            builder: (context, provider, child) => PackHistoryView(
+              header: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PackHistoryHero(
+                    activeSession: provider.activeSession,
+                    completedCount: provider.history.length,
+                  ),
+                  if (provider.hasActiveSession) ...[
+                    SizedBox(height: 10.h),
+                    PackResumeSessionCard(
+                      session: provider.activeSession!,
+                      isDraft: provider.isDraftMode,
+                      onTap: () => goToSession(context, provider),
+                    ),
+                  ],
+                ],
+              ),
+              onCreateNew: provider.canCreateNew
+                  ? () => _createSession(context, provider)
+                  : null,
+              onView: (session) =>
+                  PackSessionDetailSheet.show(context, session),
+              onDelete: (id) => _deleteSession(context, provider, id),
+            ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }

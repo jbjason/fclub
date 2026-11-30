@@ -1,5 +1,8 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/util/my_dialog.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:fclub/feature/kurbani/presentation/extensions/kurbani_part_display_extension.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_sheet_header.dart';
@@ -61,9 +64,8 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
     }
   }
 
-  void _showError(String key) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(key.tr())));
+  void _showError(String key) =>
+      MyDialog().showFailedToast(context: context, msg: key.tr());
 
   @override
   Widget build(BuildContext context) {
@@ -99,17 +101,17 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      DropdownButtonFormField<String>(
+                      AppAdaptivePickerField<String>(
                         initialValue: _partName,
                         decoration: InputDecoration(
                           labelText: 'kurbani_part_name'.tr(),
                           prefixIcon: const Icon(Icons.category_outlined),
                         ),
-                        items: _partNames
+                        options: _partNames
                             .map(
-                              (name) => DropdownMenuItem(
+                              (name) => AppPickerOption(
                                 value: name,
-                                child: Text(name.localizedKurbaniPartName),
+                                label: name.localizedKurbaniPartName,
                               ),
                             )
                             .toList(growable: false),
@@ -132,17 +134,17 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
                             : null,
                       ),
                       const SizedBox(height: 12),
-                      DropdownButtonFormField<String>(
+                      AppAdaptivePickerField<String>(
                         initialValue: _assignedToUid,
                         decoration: InputDecoration(
                           labelText: 'kurbani_assign_optional'.tr(),
                           prefixIcon: const Icon(Icons.person_pin_outlined),
                         ),
-                        items: provider.participants
+                        options: provider.participants
                             .map(
-                              (participant) => DropdownMenuItem(
+                              (participant) => AppPickerOption(
                                 value: participant.id,
-                                child: Text(participant.username),
+                                label: participant.username,
                               ),
                             )
                             .toList(growable: false),
@@ -171,9 +173,7 @@ class _KurbaniAddAnimalPartSheetState extends State<KurbaniAddAnimalPartSheet> {
                           icon: provider.isSubmitting
                               ? const SizedBox.square(
                                   dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
+                                  child: AppActivityIndicator(strokeWidth: 2),
                                 )
                               : const Icon(Icons.add_rounded),
                           label: Text('kurbani_save_part'.tr()),

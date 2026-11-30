@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
 import 'package:fclub/feature/club/data/model/club_payment.dart';
 import 'package:fclub/feature/club/presentation/extensions/payment_display_extension.dart';
@@ -11,6 +12,7 @@ import 'package:fclub/feature/club/presentation/widgets/club_status_badge.dart';
 import 'package:fclub/feature/club/presentation/widgets/shared/club_payment_image_preview.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 enum _PaymentAction { pending, paid, rejected }
@@ -92,46 +94,84 @@ class ClubPaymentCard extends StatelessWidget {
               ),
               if (isAdmin) ...[
                 SizedBox(width: 2.w),
-                PopupMenuButton<_PaymentAction>(
-                  tooltip: 'club_review_payment'.tr(),
-                  onSelected: (action) {
-                    switch (action) {
-                      case _PaymentAction.pending:
-                        onStatusChanged(PaymentStatus.pending);
-                      case _PaymentAction.paid:
+                if (defaultTargetPlatform == TargetPlatform.iOS ||
+                    defaultTargetPlatform == TargetPlatform.macOS)
+                  IconButton(
+                    tooltip: 'club_review_payment'.tr(),
+                    onPressed: () async {
+                      final action =
+                          await AppAdaptiveActionSheet.show<_PaymentAction>(
+                            context,
+                            cancelLabel: 'cancel'.tr(),
+                            actions: [
+                              AppSheetAction(
+                                value: _PaymentAction.paid,
+                                label: 'club_mark_paid'.tr(),
+                              ),
+                              AppSheetAction(
+                                value: _PaymentAction.pending,
+                                label: 'club_mark_pending'.tr(),
+                              ),
+                              AppSheetAction(
+                                value: _PaymentAction.rejected,
+                                label: 'club_reject_payment'.tr(),
+                                destructive: true,
+                              ),
+                            ],
+                          );
+                      if (action == _PaymentAction.paid) {
                         onStatusChanged(PaymentStatus.paid);
-                      case _PaymentAction.rejected:
+                      }
+                      if (action == _PaymentAction.pending) {
+                        onStatusChanged(PaymentStatus.pending);
+                      }
+                      if (action == _PaymentAction.rejected) {
                         onStatusChanged(PaymentStatus.rejected);
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    PopupMenuItem(
-                      value: _PaymentAction.paid,
-                      child: _MenuRow(
-                        icon: Icons.verified_rounded,
-                        label: 'club_mark_paid'.tr(),
-                        color: MyColor.success,
+                      }
+                    },
+                    icon: const Icon(CupertinoIcons.ellipsis),
+                  )
+                else
+                  PopupMenuButton<_PaymentAction>(
+                    tooltip: 'club_review_payment'.tr(),
+                    onSelected: (action) {
+                      switch (action) {
+                        case _PaymentAction.pending:
+                          onStatusChanged(PaymentStatus.pending);
+                        case _PaymentAction.paid:
+                          onStatusChanged(PaymentStatus.paid);
+                        case _PaymentAction.rejected:
+                          onStatusChanged(PaymentStatus.rejected);
+                      }
+                    },
+                    itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: _PaymentAction.paid,
+                        child: _MenuRow(
+                          icon: Icons.verified_rounded,
+                          label: 'club_mark_paid'.tr(),
+                          color: MyColor.success,
+                        ),
                       ),
-                    ),
-                    PopupMenuItem(
-                      value: _PaymentAction.pending,
-                      child: _MenuRow(
-                        icon: Icons.schedule_rounded,
-                        label: 'club_mark_pending'.tr(),
-                        color: MyColor.warning,
+                      PopupMenuItem(
+                        value: _PaymentAction.pending,
+                        child: _MenuRow(
+                          icon: Icons.schedule_rounded,
+                          label: 'club_mark_pending'.tr(),
+                          color: MyColor.warning,
+                        ),
                       ),
-                    ),
-                    PopupMenuItem(
-                      value: _PaymentAction.rejected,
-                      child: _MenuRow(
-                        icon: Icons.cancel_rounded,
-                        label: 'club_reject_payment'.tr(),
-                        color: MyColor.error,
+                      PopupMenuItem(
+                        value: _PaymentAction.rejected,
+                        child: _MenuRow(
+                          icon: Icons.cancel_rounded,
+                          label: 'club_reject_payment'.tr(),
+                          color: MyColor.error,
+                        ),
                       ),
-                    ),
-                  ],
-                  icon: const Icon(Icons.more_vert_rounded),
-                ),
+                    ],
+                    icon: const Icon(Icons.more_vert_rounded),
+                  ),
               ],
             ],
           ),

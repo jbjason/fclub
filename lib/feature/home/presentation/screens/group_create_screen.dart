@@ -1,4 +1,5 @@
 import 'package:fclub/config/router/app_router.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
 import 'package:fclub/feature/home/data/models/created_group.dart';
 import 'package:fclub/feature/home/presentation/group_pin_generator.dart';
 import 'package:fclub/feature/home/presentation/provider/group_creation_provider.dart';
@@ -154,8 +155,8 @@ class _GroupCreateScreenState extends State<GroupCreateScreen> {
   }
 
   Future<void> _showSuccess(CreatedGroup group) {
-    return showDialog<void>(
-      context: context,
+    return AppAdaptiveDialog.showCustom<void>(
+      context,
       barrierDismissible: false,
       builder: (dialogContext) => PopScope(
         canPop: false,

@@ -14,6 +14,7 @@ import 'package:fclub/feature/kurbani/presentation/screens/kurbani_screen.dart';
 import 'package:fclub/feature/locker/presentation/screens/locker_screen.dart';
 import 'package:fclub/feature/pack_check/presentation/screens/pack_check_screen.dart';
 import 'package:fclub/feature/tour/presentation/screens/tour_history_screen.dart';
+import 'package:fclub/core/navigation/app_adaptive_route.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -49,10 +50,7 @@ abstract class AppRouter {
           child: const TourHistoryScreen(),
         );
       case AppRouteName.club:
-        return _materialRoute(
-          settings: settings,
-          child: const ClubScreen(),
-        );
+        return _materialRoute(settings: settings, child: const ClubScreen());
       case AppRouteName.locker:
         return _materialRoute(settings: settings, child: const LockerScreen());
       case AppRouteName.kurbani:
@@ -68,7 +66,7 @@ abstract class AppRouter {
           child: const GroupGatewayScreen(),
         );
       case AppRouteName.groupCreate:
-        return MaterialPageRoute<dynamic>(
+        return appAdaptiveRoute<dynamic>(
           settings: settings,
           builder: (context) {
             final firebaseUser = context
@@ -133,13 +131,10 @@ abstract class AppRouter {
     }
   }
 
-  static MaterialPageRoute<dynamic> _materialRoute({
+  static Route<dynamic> _materialRoute({
     required RouteSettings settings,
     required Widget child,
   }) {
-    return MaterialPageRoute<dynamic>(
-      settings: settings,
-      builder: (_) => child,
-    );
+    return appAdaptiveRoute<dynamic>(settings: settings, builder: (_) => child);
   }
 }

@@ -10,6 +10,8 @@ import 'package:fclub/feature/home/presentation/widgets/home_widgets/home_header
 import 'package:fclub/feature/home/presentation/widgets/home_widgets/home_locker_stat_card.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
@@ -57,33 +59,50 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Scrollbar(
           controller: _scrollController,
           thumbVisibility: true,
-          child: SingleChildScrollView(
+          child: CustomScrollView(
             controller: _scrollController,
-            padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // ── Brand hero ──────────────────────────────────────
-                HomeHeader(groupName: groupName),
-                SizedBox(height: 24.h),
-                // ── Highlights section ──────────────────────────────
-                _SectionTitle(label: 'highlights'.tr()),
-                SizedBox(height: 12.h),
-                const HomeClubStatsCard(),
-                SizedBox(height: 12.h),
-                const HomeLockerStatCard(),
-                SizedBox(height: 24.h),
-                // ── Quick Access section ────────────────────────────
-                _SectionTitle(label: 'quick_access'.tr()),
-                SizedBox(height: 12.h),
-                // ── Feature cards ───────────────────────────────────
-                const HomeFeatureGrid(),
-              ],
-            ),
+            slivers: [
+              if (defaultTargetPlatform == TargetPlatform.iOS ||
+                  defaultTargetPlatform == TargetPlatform.macOS)
+                CupertinoSliverRefreshControl(onRefresh: _refresh),
+              SliverPadding(
+                padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // ── Brand hero ──────────────────────────────────────
+                      HomeHeader(groupName: groupName),
+                      SizedBox(height: 24.h),
+                      // ── Highlights section ──────────────────────────────
+                      _SectionTitle(label: 'highlights'.tr()),
+                      SizedBox(height: 12.h),
+                      const HomeClubStatsCard(),
+                      SizedBox(height: 12.h),
+                      const HomeLockerStatCard(),
+                      SizedBox(height: 24.h),
+                      // ── Quick Access section ────────────────────────────
+                      _SectionTitle(label: 'quick_access'.tr()),
+                      SizedBox(height: 12.h),
+                      // ── Feature cards ───────────────────────────────────
+                      const HomeFeatureGrid(),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _refresh() async {
+    await Future.wait([
+      context.read<GlobalContactsProvider>().loadContacts(),
+      context.read<ClubProvider>().initialize(force: true),
+      context.read<LockerProvider>().initialize(force: true),
+    ]);
   }
 }
 

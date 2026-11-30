@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/home/data/models/created_group.dart';
@@ -179,8 +180,6 @@ class GroupCreatedDialog extends StatelessWidget {
   Future<void> _copyPin(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: group.pinCode));
     if (!context.mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text('group_pin_copied'.tr())));
+    MyDialog().showSuccessToast(context: context, msg: 'group_pin_copied'.tr());
   }
 }

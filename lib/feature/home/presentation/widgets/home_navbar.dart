@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeNavBar extends StatelessWidget {
@@ -16,6 +18,32 @@ class HomeNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS) {
+      final colors = Theme.of(context).colorScheme;
+      return CupertinoTabBar(
+        currentIndex: currentIndex,
+        onTap: onTap,
+        activeColor: colors.primary,
+        inactiveColor: colors.outline,
+        backgroundColor: colors.surface.withValues(alpha: .82),
+        border: Border(
+          top: BorderSide(color: colors.outlineVariant, width: .5),
+        ),
+        items: [
+          BottomNavigationBarItem(
+            icon: const Icon(CupertinoIcons.house),
+            activeIcon: const Icon(CupertinoIcons.house_fill),
+            label: 'nav_home'.tr(),
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(CupertinoIcons.person),
+            activeIcon: const Icon(CupertinoIcons.person_fill),
+            label: 'nav_profile'.tr(),
+          ),
+        ],
+      );
+    }
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,

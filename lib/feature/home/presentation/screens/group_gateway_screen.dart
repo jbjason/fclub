@@ -1,6 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/router/app_router.dart';
 import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/util/my_dialog.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
 import 'package:fclub/feature/auth/presentation/provider/auth_session_provider.dart';
 import 'package:fclub/feature/home/data/models/group_failure.dart';
@@ -115,9 +117,7 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
 
     setState(() => _isSigningOut = false);
     if (!result.isSuccess) {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(result.message)));
+      MyDialog().showFailedToast(msg: result.message, context: context);
       return;
     }
 
@@ -185,8 +185,8 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
 
   Future<void> _showJoinSuccess(JoinedGroup group) {
     final alreadyMember = group.alreadyMember;
-    return showDialog<void>(
-      context: context,
+    return AppAdaptiveDialog.showCustom<void>(
+      context,
       barrierDismissible: false,
       builder: (dialogContext) => PopScope(
         canPop: false,
@@ -217,8 +217,8 @@ class _GroupGatewayScreenState extends State<GroupGatewayScreen> {
   Future<void> _showJoinFailure(GroupFailure failure) {
     final isNoMatch = failure.code == GroupFailureCode.groupNotFound;
     final isInvalid = failure.code == GroupFailureCode.invalidInput;
-    return showDialog<void>(
-      context: context,
+    return AppAdaptiveDialog.showCustom<void>(
+      context,
       builder: (dialogContext) => GroupJoinResultDialog(
         icon: isNoMatch ? Icons.key_off_rounded : Icons.error_outline_rounded,
         accent: MyColor.tertiary,

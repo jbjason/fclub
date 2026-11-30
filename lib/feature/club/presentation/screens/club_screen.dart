@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/widgets/app_nav_add_button.dart';
+import 'package:fclub/core/navigation/app_adaptive_route.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
 import 'package:fclub/feature/club/presentation/screens/club_details/club_add_entry_screen.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_widgets/club_dashboard_hero.dart';
@@ -12,6 +14,7 @@ import 'package:fclub/feature/club/presentation/widgets/member_management/club_m
 import 'package:fclub/feature/club/presentation/widgets/project_setup/club_project_setup_panel.dart';
 import 'package:fclub/feature/club/presentation/widgets/shared/club_state_panel.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -25,6 +28,14 @@ class ClubScreen extends StatefulWidget {
 
 class _ClubScreenState extends State<ClubScreen>
     with SingleTickerProviderStateMixin {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
+
+  void _openAddEntry() => Navigator.push<void>(
+    context,
+    appAdaptiveRoute<void>(builder: (_) => const ClubAddEntryScreen()),
+  );
   late final TabController _tabController;
 
   @override
@@ -74,6 +85,13 @@ class _ClubScreenState extends State<ClubScreen>
           ],
         ),
         actions: [
+          if (_isApple &&
+              provider.loadError == null &&
+              provider.currentMember != null)
+            AppNavAddButton(
+              label: 'club_add_entry'.tr(),
+              onPressed: _openAddEntry,
+            ),
           if (provider.canManageParticipants && provider.project != null)
             Padding(
               padding: EdgeInsets.only(right: 10.w),
@@ -155,14 +173,11 @@ class _ClubScreenState extends State<ClubScreen>
         ),
       ),
       floatingActionButton:
-          provider.loadError == null && provider.currentMember != null
+          !_isApple &&
+              provider.loadError == null &&
+              provider.currentMember != null
           ? FloatingActionButton.extended(
-              onPressed: () => Navigator.push<void>(
-                context,
-                CupertinoPageRoute(
-                  builder: (_) => const ClubAddEntryScreen(),
-                ),
-              ),
+              onPressed: _openAddEntry,
               shape: const StadiumBorder(),
               icon: Icon(CupertinoIcons.add_circled_solid, size: 19.r),
               label: Text(

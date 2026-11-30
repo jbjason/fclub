@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fclub/config/theme/app_theme.dart';
 import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 
 class MyDimens {
   static const cmDivider = Divider(color: MyColor.gray300, thickness: .5);
@@ -36,7 +37,7 @@ class MyDimens {
   );
 
   static Center get getLoadingIndication =>
-      const Center(child: CircularProgressIndicator());
+      const Center(child: AppActivityIndicator());
 
   static Center get getNoItemText => const Center(
     child: SizedBox(

@@ -1,8 +1,11 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_sheet_header.dart';
 import 'package:flutter/material.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:provider/provider.dart';
 
 class KurbaniAddExpenseSheet extends StatefulWidget {
@@ -53,9 +56,8 @@ class _KurbaniAddExpenseSheetState extends State<KurbaniAddExpenseSheet> {
     }
   }
 
-  void _showError(String key) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(key.tr())));
+  void _showError(String key) =>
+      MyDialog().showFailedToast(context: context, msg: key.tr());
 
   @override
   Widget build(BuildContext context) {
@@ -121,21 +123,21 @@ class _KurbaniAddExpenseSheetState extends State<KurbaniAddExpenseSheet> {
                             : null,
                       ),
                       const SizedBox(height: 12),
-                      DropdownButtonFormField<String>(
+                      AppAdaptivePickerField<String>(
                         initialValue: _payerId,
                         decoration: InputDecoration(
                           labelText: 'kurbani_paid_by_label'.tr(),
                           prefixIcon: const Icon(Icons.person_outline_rounded),
                         ),
-                        items: [
-                          DropdownMenuItem(
+                        options: [
+                          AppPickerOption(
                             value: _allMembersPayer,
-                            child: Text('kurbani_all_members_shared'.tr()),
+                            label: 'kurbani_all_members_shared'.tr(),
                           ),
                           ...provider.participants.map(
-                            (participant) => DropdownMenuItem(
+                            (participant) => AppPickerOption(
                               value: participant.id,
-                              child: Text(participant.username),
+                              label: participant.username,
                             ),
                           ),
                         ],
@@ -163,7 +165,7 @@ class _KurbaniAddExpenseSheetState extends State<KurbaniAddExpenseSheet> {
                           icon: provider.isSubmitting
                               ? const SizedBox.square(
                                   dimension: 18,
-                                  child: CircularProgressIndicator(
+                                  child: AppActivityIndicator(
                                     strokeWidth: 2,
                                     color: Colors.white,
                                   ),

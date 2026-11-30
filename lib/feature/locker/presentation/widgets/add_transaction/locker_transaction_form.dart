@@ -10,6 +10,7 @@ import 'package:fclub/feature/locker/presentation/widgets/shared/locker_orbit_ar
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_section_title.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -160,22 +161,18 @@ class _LockerTransactionFormState extends State<LockerTransactionForm> {
                 ),
                 SizedBox(height: 11.h),
                 if (widget.isAdmin)
-                  DropdownButtonFormField<String>(
+                  AppAdaptivePickerField<String>(
                     initialValue: _participantId,
                     isExpanded: true,
                     decoration: InputDecoration(
                       labelText: 'locker_participant'.tr(),
                       prefixIcon: const Icon(Icons.person_outline_rounded),
                     ),
-                    items: widget.participants
+                    options: widget.participants
                         .map(
-                          (participant) => DropdownMenuItem(
+                          (participant) => AppPickerOption(
                             value: participant.id,
-                            child: Text(
-                              participant.username,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                            label: participant.username,
                           ),
                         )
                         .toList(growable: false),

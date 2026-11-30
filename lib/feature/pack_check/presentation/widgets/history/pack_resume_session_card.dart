@@ -1,8 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_session.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../shared/pack_card_shell.dart';
 
@@ -21,36 +22,41 @@ class PackResumeSessionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final accent = isDraft ? MyColor.warning : MyColor.primary;
+    final themeColors = context.appColors;
+    final accent = isDraft ? themeColors.warning : themeColors.primary;
 
     return PackCardShell(
       accent: accent,
       onTap: onTap,
-      padding: const EdgeInsets.all(16),
+      borderRadius: BorderRadius.circular(16.r),
+      padding: EdgeInsets.all(11.w),
       child: Row(
         children: [
           Container(
-            width: 50,
-            height: 50,
+            width: 40.r,
+            height: 40.r,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [accent, accent.withValues(alpha: .62)],
+                colors: [accent, accent.withValues(alpha: 0.68)],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              borderRadius: BorderRadius.circular(17),
+              borderRadius: BorderRadius.circular(13.r),
               boxShadow: [
                 BoxShadow(
-                  color: accent.withValues(alpha: .23),
-                  blurRadius: 16,
-                  offset: const Offset(0, 7),
+                  color: accent.withValues(alpha: 0.20),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
             child: Icon(
               isDraft ? Icons.edit_note_rounded : Icons.route_rounded,
               color: Colors.white,
+              size: 20.r,
             ),
           ),
-          const SizedBox(width: 13),
+          SizedBox(width: 10.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -59,13 +65,14 @@ class PackResumeSessionCard extends StatelessWidget {
                   session.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
+                    color: colors.onSurface,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 14,
+                    fontSize: 12.5.sp,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 3),
+                SizedBox(height: 2.h),
                 Text(
                   isDraft
                       ? 'pack_draft_subtitle'.tr(
@@ -82,22 +89,26 @@ class PackResumeSessionCard extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 11,
-                    height: 1.35,
+                    fontSize: 9.5.sp,
+                    height: 1.32,
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 6.w),
           Container(
-            width: 38,
-            height: 38,
+            width: 30.r,
+            height: 30.r,
             decoration: BoxDecoration(
-              color: accent.withValues(alpha: .13),
+              color: accent.withValues(alpha: themeColors.isDark ? 0.16 : 0.11),
               shape: BoxShape.circle,
             ),
-            child: Icon(Icons.arrow_forward_rounded, color: accent, size: 20),
+            child: Icon(
+              Icons.arrow_forward_rounded,
+              color: accent,
+              size: 16.r,
+            ),
           ),
         ],
       ),

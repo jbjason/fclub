@@ -1,4 +1,7 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
@@ -155,7 +158,7 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
                   if (provider.isLoadingCandidates)
                     const Padding(
                       padding: EdgeInsets.all(28),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: AppActivityIndicator()),
                     )
                   else if (provider.actionError != null)
                     Padding(
@@ -212,43 +215,22 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
   }
 
   Future<void> _confirmTransfer(BuildContext context, ClubMember member) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(
-          Icons.admin_panel_settings_rounded,
-          color: MyColor.primary,
-        ),
-        title: Text(
-          'club_transfer_admin_title'.tr(namedArgs: {'name': member.name}),
-        ),
-        content: Text(
-          'club_transfer_admin_message'.tr(namedArgs: {'name': member.name}),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton.icon(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            icon: const Icon(Icons.swap_horiz_rounded),
-            label: Text('club_transfer_admin_confirm'.tr()),
-          ),
-        ],
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'club_transfer_admin_title'.tr(namedArgs: {'name': member.name}),
+      message: 'club_transfer_admin_message'.tr(
+        namedArgs: {'name': member.name},
       ),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'club_transfer_admin_confirm'.tr(),
     );
-    if (confirmed != true || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    if (!confirmed || !context.mounted) return;
     try {
       await context.read<ClubProvider>().transferAdmin(member);
       if (!context.mounted) return;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            'club_transfer_admin_success'.tr(namedArgs: {'name': member.name}),
-          ),
-        ),
+      MyDialog().showSuccessToast(
+        context: context,
+        msg: 'club_transfer_admin_success'.tr(namedArgs: {'name': member.name}),
       );
       Navigator.pop(context);
     } catch (error) {
@@ -257,26 +239,15 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
   }
 
   Future<void> _confirmRemove(BuildContext context, ClubMember member) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(
-          'club_remove_member_title'.tr(namedArgs: {'name': member.name}),
-        ),
-        content: Text('club_remove_member_message'.tr()),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text('club_remove_member'.tr()),
-          ),
-        ],
-      ),
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'club_remove_member_title'.tr(namedArgs: {'name': member.name}),
+      message: 'club_remove_member_message'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'club_remove_member'.tr(),
+      destructive: true,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     try {
       await context.read<ClubProvider>().removeMember(member);
     } catch (error) {
@@ -286,9 +257,7 @@ class _ClubMemberManagementSheetState extends State<ClubMemberManagementSheet> {
 
   void _showError(BuildContext context, Object error) {
     final message = context.read<ClubProvider>().actionError ?? '$error';
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    MyDialog().showFailedToast(context: context, msg: message);
   }
 }
 

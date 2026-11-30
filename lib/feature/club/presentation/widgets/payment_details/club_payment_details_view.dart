@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_adaptive_refresh.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/feature/club/data/model/club_member_payment_filter.dart';
 import 'package:fclub/feature/club/presentation/provider/club_payment_details_provider.dart';
@@ -77,9 +78,9 @@ class _ClubPaymentDetailsViewState extends State<ClubPaymentDetailsView> {
             }
             return false;
           },
-          child: RefreshIndicator(
+          child: AppAdaptiveRefresh(
             onRefresh: () => clubProvider.initialize(force: true),
-            child: CustomScrollView(
+            scrollView: CustomScrollView(
               physics: const BouncingScrollPhysics(
                 parent: AlwaysScrollableScrollPhysics(),
               ),

@@ -4,6 +4,9 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
 import 'package:fclub/feature/tour/data/models/tour_event.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_card_shell.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,6 +25,23 @@ class TourActiveSessionCard extends StatelessWidget {
   final VoidCallback onResume;
   final VoidCallback onFinish;
   final VoidCallback onDelete;
+
+  Future<void> _showActions(BuildContext context) async {
+    final action = await AppAdaptiveActionSheet.show<String>(
+      context,
+      cancelLabel: 'cancel'.tr(),
+      actions: [
+        AppSheetAction(value: 'finish', label: 'finish_session'.tr()),
+        AppSheetAction(
+          value: 'delete',
+          label: 'delete_session'.tr(),
+          destructive: true,
+        ),
+      ],
+    );
+    if (action == 'finish') onFinish();
+    if (action == 'delete') onDelete();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,24 +119,32 @@ class TourActiveSessionCard extends StatelessWidget {
             child: Text('resume'.tr()),
           ),
           if (canManage)
-            PopupMenuButton<String>(
-              icon: Icon(
-                Icons.more_vert_rounded,
-                color: colors.onSurfaceVariant,
+            if (defaultTargetPlatform == TargetPlatform.iOS ||
+                defaultTargetPlatform == TargetPlatform.macOS)
+              IconButton(
+                tooltip: 'more'.tr(),
+                onPressed: () => _showActions(context),
+                icon: const Icon(CupertinoIcons.ellipsis),
+              )
+            else
+              PopupMenuButton<String>(
+                icon: Icon(
+                  Icons.more_vert_rounded,
+                  color: colors.onSurfaceVariant,
+                ),
+                onSelected: (value) =>
+                    value == 'finish' ? onFinish() : onDelete(),
+                itemBuilder: (_) => [
+                  PopupMenuItem(
+                    value: 'finish',
+                    child: Text('finish_session'.tr()),
+                  ),
+                  PopupMenuItem(
+                    value: 'delete',
+                    child: Text('delete_session'.tr()),
+                  ),
+                ],
               ),
-              onSelected: (value) =>
-                  value == 'finish' ? onFinish() : onDelete(),
-              itemBuilder: (_) => [
-                PopupMenuItem(
-                  value: 'finish',
-                  child: Text('finish_session'.tr()),
-                ),
-                PopupMenuItem(
-                  value: 'delete',
-                  child: Text('delete_session'.tr()),
-                ),
-              ],
-            ),
         ],
       ),
     );

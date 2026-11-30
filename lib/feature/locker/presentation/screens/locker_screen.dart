@@ -2,6 +2,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/widgets/app_nav_add_button.dart';
+import 'package:fclub/core/navigation/app_adaptive_route.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:fclub/feature/locker/presentation/screens/locker_add_transaction_screen.dart';
@@ -12,6 +14,7 @@ import 'package:fclub/feature/locker/presentation/widgets/project_setup/locker_p
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_section_title.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +27,14 @@ class LockerScreen extends StatefulWidget {
 }
 
 class _LockerScreenState extends State<LockerScreen> {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
+
+  void _openAddTransaction() => Navigator.push<void>(
+    context,
+    appAdaptiveRoute<void>(builder: (_) => const LockerAddTransactionScreen()),
+  );
   @override
   void initState() {
     super.initState();
@@ -73,6 +84,11 @@ class _LockerScreenState extends State<LockerScreen> {
           ),
         ),
         actions: [
+          if (_isApple && provider.project != null && provider.canAccessProject)
+            AppNavAddButton(
+              label: 'locker_add_transaction'.tr(),
+              onPressed: _openAddTransaction,
+            ),
           if (provider.canManageParticipants && provider.project != null)
             Padding(
               padding: EdgeInsets.only(right: 12.w),
@@ -116,7 +132,7 @@ class _LockerScreenState extends State<LockerScreen> {
         ),
       ),
       floatingActionButton:
-          provider.project != null && provider.canAccessProject
+          !_isApple && provider.project != null && provider.canAccessProject
           ? Container(
               decoration: BoxDecoration(
                 gradient: themeColors.actionGradient,
@@ -139,12 +155,7 @@ class _LockerScreenState extends State<LockerScreen> {
                 shape: const StadiumBorder(),
                 backgroundColor: Colors.transparent,
                 foregroundColor: Colors.white,
-                onPressed: () => Navigator.push<void>(
-                  context,
-                  CupertinoPageRoute(
-                    builder: (_) => const LockerAddTransactionScreen(),
-                  ),
-                ),
+                onPressed: _openAddTransaction,
                 icon: Icon(Icons.add_rounded, size: 17.r),
                 label: Text(
                   'locker_add_transaction'.tr(),
@@ -184,7 +195,8 @@ class _LockerScreenState extends State<LockerScreen> {
 
     final pendingCount = provider.transactions
         .where(
-          (transaction) => transaction.status == LockerTransactionStatus.pending,
+          (transaction) =>
+              transaction.status == LockerTransactionStatus.pending,
         )
         .length;
 

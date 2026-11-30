@@ -1,9 +1,13 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
-import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/widgets/app_nav_add_button.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 import '../provider/pack_check_provider.dart';
@@ -22,6 +26,9 @@ class PackSessionScreen extends StatefulWidget {
 }
 
 class _PackSessionScreenState extends State<PackSessionScreen> {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
   bool _allowPop = false;
 
   Future<void> _exitAfterStateUpdate() async {
@@ -43,33 +50,13 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
       return;
     }
 
-    final discard = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.edit_off_rounded, color: MyColor.error),
-        title: Text(
-          'pack_discard_title'.tr(),
-          style: const TextStyle(fontFamily: MyString.poppinsBold),
-        ),
-        content: Text(
-          'pack_discard_body'.tr(),
-          style: const TextStyle(
-            fontFamily: MyString.rubikRegular,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('pack_keep_editing'.tr()),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
-            child: Text('pack_discard'.tr()),
-          ),
-        ],
-      ),
+    final discard = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'pack_discard_title'.tr(),
+      message: 'pack_discard_body'.tr(),
+      cancelLabel: 'pack_keep_editing'.tr(),
+      confirmLabel: 'pack_discard'.tr(),
+      destructive: true,
     );
     if (discard == true && context.mounted) {
       provider.discardDraft();
@@ -81,33 +68,12 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
     BuildContext context,
     PackCheckProvider provider,
   ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.verified_rounded, color: MyColor.success),
-        title: Text(
-          'pack_all_clear'.tr(),
-          style: const TextStyle(fontFamily: MyString.poppinsBold),
-        ),
-        content: Text(
-          'pack_all_clear_body'.tr(),
-          style: const TextStyle(
-            fontFamily: MyString.rubikRegular,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: MyColor.success),
-            child: Text('pack_complete'.tr()),
-          ),
-        ],
-      ),
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'pack_all_clear'.tr(),
+      message: 'pack_all_clear_body'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'pack_complete'.tr(),
     );
     if (confirmed != true) return;
     await provider.completeSession();
@@ -115,135 +81,180 @@ class _PackSessionScreenState extends State<PackSessionScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => Consumer<PackCheckProvider>(
-    builder: (context, provider, child) {
-      final session = provider.activeSession;
-      return PopScope(
-        canPop: _allowPop || (!provider.isDraftMode && !provider.isCheckMode),
-        onPopInvokedWithResult: (didPop, result) {
-          if (!didPop) _handleBack(context, provider);
-        },
-        child: Scaffold(
-          appBar: AppBar(
-            leading: IconButton(
-              onPressed: () => _handleBack(context, provider),
-              icon: Icon(
+  Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+
+    return Consumer<PackCheckProvider>(
+      builder: (context, provider, child) {
+        final session = provider.activeSession;
+        final accent = provider.isCheckMode
+            ? themeColors.secondary
+            : themeColors.primary;
+
+        final header = session == null
+            ? null
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PackSessionHero(
+                    session: session,
+                    isCheckMode: provider.isCheckMode,
+                    isDraft: provider.isDraftMode,
+                    onPackTap: provider.enterPackMode,
+                  ),
+                  SizedBox(height: 8.h),
+                  PackInstructionCard(isCheckMode: provider.isCheckMode),
+                ],
+              );
+
+        return PopScope(
+          canPop: _allowPop || (!provider.isDraftMode && !provider.isCheckMode),
+          onPopInvokedWithResult: (didPop, result) {
+            if (!didPop) _handleBack(context, provider);
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              backgroundColor: colorScheme.surface.withValues(alpha: 0.90),
+              leading: IconButton(
+                onPressed: () => _handleBack(context, provider),
+                icon: Icon(
+                  provider.isCheckMode
+                      ? CupertinoIcons.back
+                      : provider.isDraftMode
+                      ? Icons.close_rounded
+                      : CupertinoIcons.back,
+                ),
+              ),
+              title: Text(
                 provider.isCheckMode
-                    ? Icons.arrow_back_rounded
-                    : provider.isDraftMode
-                    ? Icons.close_rounded
-                    : Icons.arrow_back_rounded,
+                    ? 'pack_verify_return'.tr()
+                    : 'pack_select_items'.tr(),
+                style: TextStyle(
+                  fontFamily: MyString.poppinsBold,
+                  fontSize: 15.sp,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              actions: [
+                if (_isApple && session != null && !provider.isCheckMode)
+                  AppNavAddButton(
+                    label: 'pack_add_custom_item'.tr(),
+                    onPressed: () => PackAddItemDialog.show(context),
+                  ),
+              ],
+              bottom: PreferredSize(
+                preferredSize: const Size.fromHeight(1),
+                child: Divider(
+                  height: 1,
+                  color: colorScheme.outlineVariant.withValues(alpha: 0.45),
+                ),
               ),
             ),
-            title: Text(
-              provider.isCheckMode
-                  ? 'pack_verify_return'.tr()
-                  : 'pack_select_items'.tr(),
-              style: const TextStyle(
-                fontFamily: MyString.poppinsBold,
-                fontWeight: FontWeight.w800,
+            body: SafeArea(
+              bottom: false,
+              child: FeatureAmbientBackground(
+                accent: accent,
+                secondaryAccent: provider.isCheckMode
+                    ? themeColors.primary
+                    : themeColors.secondary,
+                child: session == null
+                    ? Center(
+                        child: Text(
+                          'pack_no_active'.tr(),
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontFamily: MyString.rubikRegular,
+                            fontSize: 12.sp,
+                          ),
+                        ),
+                      )
+                    : Column(
+                        children: [
+                          Expanded(
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 240),
+                              child: provider.isCheckMode
+                                  ? PackVerifyList(
+                                      key: const ValueKey('verify'),
+                                      provider: provider,
+                                      header: header,
+                                    )
+                                  : PackItemsGrid(
+                                      key: const ValueKey('pack'),
+                                      header: header,
+                                    ),
+                            ),
+                          ),
+                          if (!provider.isCheckMode && provider.hasPackedItems)
+                            PackSessionActionBar(
+                              icon: provider.isDraftMode
+                                  ? Icons.rocket_launch_rounded
+                                  : Icons.fact_check_rounded,
+                              label: provider.isDraftMode
+                                  ? 'pack_confirm_start'.tr()
+                                  : 'pack_back_step2'.tr(),
+                              subtitle: provider.isDraftMode
+                                  ? 'pack_items_selected_sublabel'.tr(
+                                      namedArgs: {
+                                        'count': '${session.packedCount}',
+                                      },
+                                    )
+                                  : 'pack_items_to_verify_count'.tr(
+                                      namedArgs: {
+                                        'count': '${session.packedCount}',
+                                      },
+                                    ),
+                              onTap: provider.isDraftMode
+                                  ? provider.confirmDraft
+                                  : provider.enterCheckMode,
+                            ),
+                          if (provider.isCheckMode && session.allCheckedBack)
+                            PackSessionActionBar(
+                              icon: Icons.verified_rounded,
+                              label: 'pack_all_here'.tr(),
+                              subtitle: 'pack_session_move_to_history'.tr(),
+                              completed: true,
+                              onTap: () => _complete(context, provider),
+                            ),
+                        ],
+                      ),
               ),
             ),
-          ),
-          body: FeatureAmbientBackground(
-            accent: provider.isCheckMode ? MyColor.secondary : MyColor.primary,
-            secondaryAccent: provider.isCheckMode
-                ? MyColor.primary
-                : MyColor.secondary,
-            child: session == null
-                ? Center(
-                    child: Text(
-                      'pack_no_active'.tr(),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(fontFamily: MyString.rubikRegular),
+            floatingActionButton:
+                !_isApple && session != null && !provider.isCheckMode
+                ? SizedBox(
+                    width: 48.r,
+                    height: 48.r,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        gradient: themeColors.actionGradient,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: themeColors.primary.withValues(alpha: 0.28),
+                            blurRadius: 14,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
+                      ),
+                      child: FloatingActionButton(
+                        heroTag: 'pack-add-item',
+                        onPressed: () => PackAddItemDialog.show(context),
+                        backgroundColor: Colors.transparent,
+                        elevation: 0,
+                        child: Icon(
+                          Icons.add_rounded,
+                          color: Colors.white,
+                          size: 22.r,
+                        ),
+                      ),
                     ),
                   )
-                : Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-                        child: PackSessionHero(
-                          session: session,
-                          isCheckMode: provider.isCheckMode,
-                          isDraft: provider.isDraftMode,
-                          onPackTap: provider.enterPackMode,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 13, 12, 7),
-                        child: PackInstructionCard(
-                          isCheckMode: provider.isCheckMode,
-                        ),
-                      ),
-                      Expanded(
-                        child: AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 260),
-                          child: provider.isCheckMode
-                              ? PackVerifyList(
-                                  key: const ValueKey('verify'),
-                                  provider: provider,
-                                )
-                              : const PackItemsGrid(key: ValueKey('pack')),
-                        ),
-                      ),
-                      if (!provider.isCheckMode && provider.hasPackedItems)
-                        PackSessionActionBar(
-                          icon: provider.isDraftMode
-                              ? Icons.rocket_launch_rounded
-                              : Icons.fact_check_rounded,
-                          label: provider.isDraftMode
-                              ? 'pack_confirm_start'.tr()
-                              : 'pack_back_step2'.tr(),
-                          subtitle: provider.isDraftMode
-                              ? 'pack_items_selected_sublabel'.tr(
-                                  namedArgs: {
-                                    'count': '${session.packedCount}',
-                                  },
-                                )
-                              : 'pack_items_to_verify_count'.tr(
-                                  namedArgs: {
-                                    'count': '${session.packedCount}',
-                                  },
-                                ),
-                          onTap: provider.isDraftMode
-                              ? provider.confirmDraft
-                              : provider.enterCheckMode,
-                        ),
-                      if (provider.isCheckMode && session.allCheckedBack)
-                        PackSessionActionBar(
-                          icon: Icons.verified_rounded,
-                          label: 'pack_all_here'.tr(),
-                          subtitle: 'pack_session_move_to_history'.tr(),
-                          completed: true,
-                          onTap: () => _complete(context, provider),
-                        ),
-                    ],
-                  ),
+                : null,
           ),
-          floatingActionButton: session != null && !provider.isCheckMode
-              ? Container(
-                  decoration: BoxDecoration(
-                    gradient: context.appColors.actionGradient,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: MyColor.primary.withValues(alpha: .3),
-                        blurRadius: 18,
-                        offset: const Offset(0, 7),
-                      ),
-                    ],
-                  ),
-                  child: FloatingActionButton(
-                    heroTag: 'pack-add-item',
-                    onPressed: () => PackAddItemDialog.show(context),
-                    backgroundColor: Colors.transparent,
-                    elevation: 0,
-                    child: const Icon(Icons.add_rounded, color: Colors.white),
-                  ),
-                )
-              : null,
-        ),
-      );
-    },
-  );
+        );
+      },
+    );
+  }
 }

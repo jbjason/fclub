@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:flutter/material.dart';
@@ -18,7 +19,7 @@ class AuthButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: isLoading
-          ? const CircularProgressIndicator()
+          ? const AppActivityIndicator()
           :
             // signIn text
             Column(

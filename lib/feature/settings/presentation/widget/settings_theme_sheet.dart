@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
 import 'package:fclub/feature/settings/presentation/provider/settings_provider.dart';
 import 'package:fclub/feature/settings/presentation/widget/settings_option_tile.dart';
 import 'package:fclub/feature/settings/presentation/widget/settings_sheet_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 
 String themeModeLabel(ThemeMode mode) {
@@ -28,8 +30,24 @@ String _themeModeDescription(ThemeMode mode) {
   }
 }
 
-Future<void> showThemeModeSheet(BuildContext context) {
+Future<void> showThemeModeSheet(BuildContext context) async {
   final settingsProvider = context.read<SettingsProvider>();
+
+  if (defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS) {
+    final selected = await AppAdaptiveActionSheet.show<ThemeMode>(
+      context,
+      title: 'appearance'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      actions: ThemeMode.values
+          .map(
+            (mode) => AppSheetAction(value: mode, label: themeModeLabel(mode)),
+          )
+          .toList(),
+    );
+    if (selected != null) await settingsProvider.setThemeMode(selected);
+    return;
+  }
 
   return showModalBottomSheet<void>(
     context: context,

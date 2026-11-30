@@ -4,6 +4,9 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
 import 'package:fclub/feature/locker/presentation/widgets/locker_card_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class LockerParticipantTile extends StatelessWidget {
@@ -89,6 +92,41 @@ class LockerParticipantTile extends StatelessWidget {
                     letterSpacing: 0.4,
                   ),
                 ),
+              )
+            else if (defaultTargetPlatform == TargetPlatform.iOS ||
+                defaultTargetPlatform == TargetPlatform.macOS)
+              IconButton(
+                tooltip: 'locker_participant_actions'.tr(),
+                onPressed: canManage
+                    ? () async {
+                        final action =
+                            await AppAdaptiveActionSheet.show<
+                              _ParticipantAction
+                            >(
+                              context,
+                              cancelLabel: 'cancel'.tr(),
+                              actions: [
+                                if (canTransferAdmin)
+                                  AppSheetAction(
+                                    value: _ParticipantAction.transfer,
+                                    label: 'locker_make_project_admin'.tr(),
+                                  ),
+                                AppSheetAction(
+                                  value: _ParticipantAction.remove,
+                                  label: 'locker_remove_participant'.tr(),
+                                  destructive: true,
+                                ),
+                              ],
+                            );
+                        if (action == _ParticipantAction.transfer) {
+                          onTransferAdmin();
+                        }
+                        if (action == _ParticipantAction.remove) {
+                          onRemove();
+                        }
+                      }
+                    : null,
+                icon: const Icon(CupertinoIcons.ellipsis),
               )
             else
               PopupMenuButton<_ParticipantAction>(

@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -17,15 +19,30 @@ class TourExpenseFilter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS) {
+      return SizedBox(
+        width: double.infinity,
+        child: CupertinoSlidingSegmentedControl<TourExpenseView>(
+          groupValue: selected,
+          children: {
+            for (final view in TourExpenseView.values)
+              view: Padding(
+                padding: EdgeInsets.symmetric(vertical: 6.h),
+                child: Text(_label(view)),
+              ),
+          },
+          onValueChanged: (value) {
+            if (value != null) onChanged(value);
+          },
+        ),
+      );
+    }
     final colors = Theme.of(context).colorScheme;
     return Row(
       children: TourExpenseView.values.map((view) {
         final active = selected == view;
-        final label = switch (view) {
-          TourExpenseView.all => 'tour_all_short'.tr(),
-          TourExpenseView.shared => 'tour_shared_short'.tr(),
-          TourExpenseView.personal => 'tour_personal_short'.tr(),
-        };
+        final label = _label(view);
         return Expanded(
           child: Padding(
             padding: EdgeInsets.only(
@@ -65,4 +82,10 @@ class TourExpenseFilter extends StatelessWidget {
       }).toList(),
     );
   }
+
+  String _label(TourExpenseView view) => switch (view) {
+    TourExpenseView.all => 'tour_all_short'.tr(),
+    TourExpenseView.shared => 'tour_shared_short'.tr(),
+    TourExpenseView.personal => 'tour_personal_short'.tr(),
+  };
 }

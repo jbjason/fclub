@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
@@ -40,7 +41,7 @@ class SettingsSignOutButton extends StatelessWidget {
                 SizedBox(
                   width: 19.r,
                   height: 19.r,
-                  child: CircularProgressIndicator(
+                  child: AppActivityIndicator(
                     strokeWidth: 2.w,
                     color: colorScheme.error,
                   ),

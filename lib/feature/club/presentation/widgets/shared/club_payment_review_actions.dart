@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/feature/club/data/model/club_payment.dart';
 import 'package:fclub/feature/club/presentation/extensions/payment_display_extension.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
@@ -17,21 +18,17 @@ abstract final class ClubPaymentReviewActions {
         status,
       );
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            'club_payment_marked'.tr(
-              namedArgs: {'status': status.localizedLabel(context)},
-            ),
-          ),
+      MyDialog().showSuccessToast(
+        context: context,
+        msg: 'club_payment_marked'.tr(
+          namedArgs: {'status': status.localizedLabel(context)},
         ),
       );
     } catch (error) {
       if (!context.mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.read<ClubProvider>().actionError ?? '$error'),
-        ),
+      MyDialog().showFailedToast(
+        context: context,
+        msg: context.read<ClubProvider>().actionError ?? '$error',
       );
     }
   }

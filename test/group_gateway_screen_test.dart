@@ -44,7 +44,7 @@ void main() {
       onSignOut: () => signOutTaps++,
     );
 
-    expect(find.text('Find your circle'), findsOneWidget);
+    expect(find.text('CHOOSE HOW TO CONTINUE'), findsOneWidget);
     expect(find.text('Enter a group'), findsOneWidget);
     expect(find.text('Create your own group'), findsOneWidget);
     expect(find.byIcon(Icons.logout_rounded), findsOneWidget);
@@ -84,7 +84,7 @@ void main() {
       onSignOut: () {},
     );
 
-    expect(find.text('আপনার আপনজনদের খুঁজে নিন'), findsOneWidget);
+    expect(find.text('কীভাবে এগোতে চান'), findsOneWidget);
     expect(find.text('একটি গ্রুপে প্রবেশ করুন'), findsOneWidget);
     expect(find.text('নিজের গ্রুপ তৈরি করুন'), findsOneWidget);
 
@@ -139,5 +139,8 @@ Future<void> _pumpGateway(
     ),
   );
 
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 100)),
+  );
   await tester.pumpAndSettle();
 }

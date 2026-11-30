@@ -6,6 +6,9 @@ import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 
 class KurbaniParticipantTile extends StatelessWidget {
   const KurbaniParticipantTile({
@@ -79,23 +82,51 @@ class KurbaniParticipantTile extends StatelessWidget {
               ),
             ),
           ),
-          PopupMenuButton<String>(
-            enabled: enabled,
-            onSelected: (value) {
-              if (value == 'edit') onEdit();
-              if (value == 'remove') onRemove();
-            },
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: 'edit',
-                child: Text('kurbani_edit_contribution'.tr()),
-              ),
-              PopupMenuItem(
-                value: 'remove',
-                child: Text('kurbani_remove_participant'.tr()),
-              ),
-            ],
-          ),
+          if (defaultTargetPlatform == TargetPlatform.iOS ||
+              defaultTargetPlatform == TargetPlatform.macOS)
+            IconButton(
+              tooltip: 'more'.tr(),
+              onPressed: enabled
+                  ? () async {
+                      final action = await AppAdaptiveActionSheet.show<String>(
+                        context,
+                        cancelLabel: 'cancel'.tr(),
+                        actions: [
+                          AppSheetAction(
+                            value: 'edit',
+                            label: 'kurbani_edit_contribution'.tr(),
+                          ),
+                          AppSheetAction(
+                            value: 'remove',
+                            label: 'kurbani_remove_participant'.tr(),
+                            destructive: true,
+                          ),
+                        ],
+                      );
+                      if (action == 'edit') onEdit();
+                      if (action == 'remove') onRemove();
+                    }
+                  : null,
+              icon: const Icon(CupertinoIcons.ellipsis),
+            )
+          else
+            PopupMenuButton<String>(
+              enabled: enabled,
+              onSelected: (value) {
+                if (value == 'edit') onEdit();
+                if (value == 'remove') onRemove();
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  value: 'edit',
+                  child: Text('kurbani_edit_contribution'.tr()),
+                ),
+                PopupMenuItem(
+                  value: 'remove',
+                  child: Text('kurbani_remove_participant'.tr()),
+                ),
+              ],
+            ),
         ],
       ),
     );

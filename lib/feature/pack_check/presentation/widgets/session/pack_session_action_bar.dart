@@ -1,7 +1,7 @@
 import 'package:fclub/config/theme/app_theme_colors.dart';
-import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PackSessionActionBar extends StatelessWidget {
   const PackSessionActionBar({
@@ -21,91 +21,99 @@ class PackSessionActionBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
     final gradient = completed
         ? const LinearGradient(
-            colors: [MyColor.success, MyColor.onSecondaryFixedVariant],
+            colors: [Color(0xFF0C554B), Color(0xFF168F68)],
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
           )
-        : context.appColors.actionGradient;
-    final glow = completed ? MyColor.success : MyColor.primary;
+        : themeColors.actionGradient;
+    final glow = completed ? themeColors.success : themeColors.primary;
+    final radius = BorderRadius.circular(16.r);
 
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 9, 12, 14),
+      padding: EdgeInsets.fromLTRB(12.w, 7.h, 12.w, 10.h),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface.withValues(alpha: .94),
+        color: colorScheme.surface.withValues(alpha: 0.94),
         border: Border(
           top: BorderSide(
-            color: Theme.of(
-              context,
-            ).colorScheme.outlineVariant.withValues(alpha: .35),
+            color: colorScheme.outlineVariant.withValues(alpha: 0.40),
           ),
         ),
       ),
-      child: Container(
-        height: 62,
-        decoration: BoxDecoration(
-          gradient: gradient,
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: glow.withValues(alpha: .28),
-              blurRadius: 22,
-              offset: const Offset(0, 9),
-            ),
-          ],
-        ),
-        child: Material(
-          color: Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(20),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Container(
-                    width: 39,
-                    height: 39,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: .14),
-                      borderRadius: BorderRadius.circular(13),
+      child: SafeArea(
+        top: false,
+        child: Container(
+          height: 50.h,
+          decoration: BoxDecoration(
+            gradient: gradient,
+            borderRadius: radius,
+            boxShadow: [
+              BoxShadow(
+                color: glow.withValues(alpha: 0.24),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Material(
+            color: Colors.transparent,
+            borderRadius: radius,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: radius,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 34.r,
+                      height: 34.r,
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(10.r),
+                      ),
+                      child: Icon(icon, color: Colors.white, size: 18.r),
                     ),
-                    child: Icon(icon, color: Colors.white, size: 21),
-                  ),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontFamily: MyString.poppinsBold,
-                            fontSize: 13,
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: MyString.poppinsBold,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
-                        ),
-                        Text(
-                          subtitle,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: .68),
-                            fontFamily: MyString.rubikRegular,
-                            fontSize: 9.5,
+                          Text(
+                            subtitle,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.76),
+                              fontFamily: MyString.rubikRegular,
+                              fontSize: 8.8.sp,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    color: Colors.white70,
-                  ),
-                ],
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.white70,
+                      size: 18.r,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

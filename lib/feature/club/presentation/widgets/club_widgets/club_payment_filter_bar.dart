@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
 import 'package:fclub/feature/club/data/model/club_payment_filter.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
@@ -167,75 +168,79 @@ class _FilterSheetState extends State<_FilterSheet> {
             ),
             SizedBox(height: 18.h),
             Text(
-              'Filter Firestore payments',
+              'club_payment_more_filters'.tr(),
               style: TextStyle(
                 fontFamily: MyString.poppinsBold,
                 fontSize: 18.sp,
               ),
             ),
             SizedBox(height: 16.h),
-            DropdownButtonFormField<String>(
+            AppAdaptivePickerField<String>(
+              key: ValueKey('user-$_userId'),
               initialValue: _userId,
-              decoration: const InputDecoration(
-                labelText: 'Member',
-                prefixIcon: Icon(Icons.person_search_rounded),
+              decoration: InputDecoration(
+                labelText: 'member'.tr(),
+                prefixIcon: const Icon(Icons.person_search_rounded),
               ),
-              items: widget.members
+              options: widget.members
                   .map(
-                    (member) => DropdownMenuItem(
-                      value: member.id,
-                      child: Text(member.name, overflow: TextOverflow.ellipsis),
-                    ),
+                    (member) =>
+                        AppPickerOption(value: member.id, label: member.name),
                   )
                   .toList(growable: false),
               onChanged: (value) => setState(() => _userId = value),
             ),
             SizedBox(height: 12.h),
-            DropdownButtonFormField<String>(
+            AppAdaptivePickerField<String>(
+              key: ValueKey('month-$_month'),
               initialValue: _month,
-              decoration: const InputDecoration(
-                labelText: 'Month',
-                prefixIcon: Icon(Icons.calendar_month_rounded),
+              decoration: InputDecoration(
+                labelText: 'club_payment_month'.tr(),
+                prefixIcon: const Icon(Icons.calendar_month_rounded),
               ),
-              items: _months
+              options: _months
                   .map(
-                    (month) => DropdownMenuItem(
+                    (month) => AppPickerOption(
                       value: ClubProvider.monthKey(month),
-                      child: Text(DateFormat('MMMM yyyy').format(month)),
+                      label: DateFormat.yMMMM(
+                        context.locale.languageCode,
+                      ).format(month),
                     ),
                   )
                   .toList(growable: false),
               onChanged: (value) => setState(() => _month = value),
             ),
             SizedBox(height: 12.h),
-            DropdownButtonFormField<PaymentStatus>(
+            AppAdaptivePickerField<PaymentStatus>(
+              key: ValueKey('status-$_status'),
               initialValue: _status,
-              decoration: const InputDecoration(
-                labelText: 'Status',
-                prefixIcon: Icon(Icons.fact_check_rounded),
+              decoration: InputDecoration(
+                labelText: 'status'.tr(),
+                prefixIcon: const Icon(Icons.fact_check_rounded),
               ),
-              items: PaymentStatus.values
+              options: PaymentStatus.values
                   .map(
-                    (status) => DropdownMenuItem(
+                    (status) => AppPickerOption(
                       value: status,
-                      child: Text(status.localizedLabel(context)),
+                      label: status.localizedLabel(context),
                     ),
                   )
                   .toList(growable: false),
               onChanged: (value) => setState(() => _status = value),
             ),
             SizedBox(height: 12.h),
-            DropdownButtonFormField<PaymentMethod>(
+            AppAdaptivePickerField<PaymentMethod>(
+              key: ValueKey('method-$_method'),
               initialValue: _method,
-              decoration: const InputDecoration(
-                labelText: 'Payment method',
-                prefixIcon: Icon(Icons.account_balance_wallet_rounded),
+              decoration: InputDecoration(
+                labelText: 'club_payment_method'.tr(),
+                prefixIcon: const Icon(Icons.account_balance_wallet_rounded),
               ),
-              items: PaymentMethod.values
+              options: PaymentMethod.values
                   .map(
-                    (method) => DropdownMenuItem(
+                    (method) => AppPickerOption(
                       value: method,
-                      child: Text(method.localizedLabel(context)),
+                      label: method.localizedLabel(context),
                     ),
                   )
                   .toList(growable: false),
@@ -252,7 +257,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                       _status = null;
                       _method = null;
                     }),
-                    child: const Text('Reset'),
+                    child: Text('club_reset_filters'.tr()),
                   ),
                 ),
                 SizedBox(width: 10.w),
@@ -269,7 +274,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                       ),
                     ),
                     icon: const Icon(Icons.cloud_sync_rounded),
-                    label: const Text('Apply API filter'),
+                    label: Text('club_apply_filters'.tr()),
                   ),
                 ),
               ],

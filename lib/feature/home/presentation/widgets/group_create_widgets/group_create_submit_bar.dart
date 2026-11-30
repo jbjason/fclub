@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -110,7 +111,7 @@ class GroupCreateSubmitBar extends StatelessWidget {
                         SizedBox(
                           width: 18.r,
                           height: 18.r,
-                          child: const CircularProgressIndicator(
+                          child: const AppActivityIndicator(
                             color: Colors.white,
                             strokeWidth: 2.2,
                           ),

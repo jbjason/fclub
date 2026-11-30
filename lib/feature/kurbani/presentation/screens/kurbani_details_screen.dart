@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/widgets/app_nav_add_button.dart';
 import 'package:fclub/feature/kurbani/presentation/provider/kurbani_event_provider.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/animal_parts/kurbani_add_animal_part_sheet.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/details/animal_parts/kurbani_animal_parts_tab.dart';
@@ -13,6 +15,7 @@ import 'package:fclub/feature/kurbani/presentation/widgets/details/participants/
 import 'package:fclub/feature/kurbani/presentation/widgets/details/settlement/kurbani_settlement_tab.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_state_panel.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -21,12 +24,14 @@ class KurbaniDetailsScreen extends StatefulWidget {
   const KurbaniDetailsScreen({super.key});
 
   @override
-  State<KurbaniDetailsScreen> createState() =>
-      _KurbaniDetailsScreenState();
+  State<KurbaniDetailsScreen> createState() => _KurbaniDetailsScreenState();
 }
 
 class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
     with SingleTickerProviderStateMixin {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
   late final TabController _tabController = TabController(
     length: 3,
     vsync: this,
@@ -85,6 +90,17 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
           ],
         ),
         actions: [
+          if (_isApple && provider.canEdit && _tabIndex != 1)
+            AppNavAddButton(
+              label: _tabIndex == 0
+                  ? 'add_expense'.tr()
+                  : 'kurbani_add_part'.tr(),
+              onPressed: provider.isSubmitting
+                  ? null
+                  : _tabIndex == 0
+                  ? _openExpense
+                  : _openAnimalPart,
+            ),
           if (provider.canEdit)
             Padding(
               padding: EdgeInsets.only(right: 10.w),
@@ -112,7 +128,7 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
           child: _body(provider),
         ),
       ),
-      floatingActionButton: provider.canEdit && _tabIndex != 1
+      floatingActionButton: !_isApple && provider.canEdit && _tabIndex != 1
           ? FloatingActionButton.extended(
               backgroundColor: MyColor.primary,
               foregroundColor: MyColor.onPrimary,
@@ -252,8 +268,9 @@ class _KurbaniDetailsScreenState extends State<KurbaniDetailsScreen>
     } catch (_) {
       if (!mounted) return;
       final key = context.read<KurbaniEventProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'kurbani_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        context: context,
+        msg: (key ?? 'kurbani_error_unknown').tr(),
       );
     }
   }

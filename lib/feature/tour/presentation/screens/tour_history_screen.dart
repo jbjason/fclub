@@ -1,7 +1,11 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
+import 'package:fclub/core/navigation/app_adaptive_route.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/home/presentation/provider/group_session_provider.dart';
 import 'package:fclub/feature/tour/data/models/tour_event.dart';
@@ -18,6 +22,8 @@ import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_new_to
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_overview_header.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_project_setup_panel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
@@ -29,6 +35,9 @@ class TourHistoryScreen extends StatefulWidget {
 }
 
 class _TourHistoryScreenState extends State<TourHistoryScreen> {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
   @override
   void initState() {
     super.initState();
@@ -65,7 +74,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
     final authService = context.read<FirebaseAuthService>();
     Navigator.push<void>(
       context,
-      MaterialPageRoute(
+      appAdaptiveRoute<void>(
         builder: (_) => ChangeNotifierProvider(
           create: (_) => TourEventProvider(
             repository: repository,
@@ -110,6 +119,15 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
       appBar: TourHistoryAppBar(
         title: provider.projectName,
         onBack: () => Navigator.pop(context),
+        onAdd:
+            _isApple &&
+                provider.project != null &&
+                provider.canManage &&
+                provider.activeEvent == null &&
+                !provider.isLoading &&
+                !provider.isSubmitting
+            ? () => _startNewTour(provider)
+            : null,
       ),
       body: SafeArea(
         child: FeatureAmbientBackground(
@@ -119,7 +137,8 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
         ),
       ),
       floatingActionButton:
-          provider.project != null &&
+          !_isApple &&
+              provider.project != null &&
               provider.canManage &&
               provider.activeEvent == null &&
               !provider.isLoading
@@ -141,7 +160,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
 
   Widget _body(TourProvider provider) {
     if (provider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: AppActivityIndicator());
     }
     if (provider.loadError != null) {
       return TourStatePanel(
@@ -156,83 +175,90 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
 
     final active = provider.activeEvent;
     final history = provider.history;
-    return RefreshIndicator(
-      onRefresh: () => provider.initialize(force: true),
-      child: CustomScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        slivers: [
+    final scrollView = CustomScrollView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      slivers: [
+        if (_isApple)
+          CupertinoSliverRefreshControl(
+            onRefresh: () => provider.initialize(force: true),
+          ),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(12.w, 18.h, 12.w, 8.h),
+          sliver: SliverToBoxAdapter(
+            child: TourOverviewHeader(
+              projectName: provider.projectName,
+              eventCount: provider.events.length,
+              hasActiveEvent: active != null,
+            ),
+          ),
+        ),
+        if (active != null)
           SliverPadding(
-            padding: EdgeInsets.fromLTRB(12.w, 18.h, 12.w, 8.h),
+            padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 14.h),
             sliver: SliverToBoxAdapter(
-              child: TourOverviewHeader(
-                projectName: provider.projectName,
-                eventCount: provider.events.length,
-                hasActiveEvent: active != null,
+              child: TourActiveSessionCard(
+                event: active,
+                canManage: provider.canManage,
+                onResume: () => _openEvent(active),
+                onFinish: () => _confirmFinish(provider, active),
+                onDelete: () => _confirmDelete(provider, active),
               ),
             ),
           ),
-          if (active != null)
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 14.h),
-              sliver: SliverToBoxAdapter(
-                child: TourActiveSessionCard(
-                  event: active,
-                  canManage: provider.canManage,
-                  onResume: () => _openEvent(active),
-                  onFinish: () => _confirmFinish(provider, active),
-                  onDelete: () => _confirmDelete(provider, active),
+        SliverPadding(
+          padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 10.h),
+          sliver: SliverToBoxAdapter(
+            child: Row(
+              children: [
+                const Icon(
+                  Icons.auto_awesome_rounded,
+                  color: MyColor.primary,
+                  size: 18,
                 ),
-              ),
-            ),
-          SliverPadding(
-            padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 10.h),
-            sliver: SliverToBoxAdapter(
-              child: Row(
-                children: [
-                  const Icon(
-                    Icons.auto_awesome_rounded,
-                    color: MyColor.primary,
-                    size: 18,
+                SizedBox(width: 8.w),
+                Text(
+                  'tour_past_adventures'.tr(),
+                  style: TextStyle(
+                    fontFamily: MyString.poppinsBold,
+                    fontSize: 14.sp,
                   ),
-                  SizedBox(width: 8.w),
-                  Text(
-                    'tour_past_adventures'.tr(),
-                    style: TextStyle(
-                      fontFamily: MyString.poppinsBold,
-                      fontSize: 14.sp,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-          if (history.isEmpty)
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: TourEmptyHistoryState(
-                showAction: active == null && provider.canManage,
-                onNew: () => _startNewTour(provider),
-              ),
-            )
-          else
-            SliverPadding(
-              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 100.h),
-              sliver: SliverList.builder(
-                itemCount: history.length,
-                itemBuilder: (_, index) {
-                  final event = history[index];
-                  return TourHistoryCard(
-                    event: event,
-                    canManage: provider.canManage,
-                    onOpen: () => _openEvent(event),
-                    onDelete: () => _confirmDelete(provider, event),
-                  );
-                },
-              ),
+        ),
+        if (history.isEmpty)
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: TourEmptyHistoryState(
+              showAction: active == null && provider.canManage,
+              onNew: () => _startNewTour(provider),
             ),
-        ],
-      ),
+          )
+        else
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 100.h),
+            sliver: SliverList.builder(
+              itemCount: history.length,
+              itemBuilder: (_, index) {
+                final event = history[index];
+                return TourHistoryCard(
+                  event: event,
+                  canManage: provider.canManage,
+                  onOpen: () => _openEvent(event),
+                  onDelete: () => _confirmDelete(provider, event),
+                );
+              },
+            ),
+          ),
+      ],
     );
+    return _isApple
+        ? CupertinoScrollbar(child: scrollView)
+        : RefreshIndicator(
+            onRefresh: () => provider.initialize(force: true),
+            child: scrollView,
+          );
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -247,9 +273,7 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
   }
 
   void _showError(String key) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(key.tr())));
+    MyDialog().showFailedToast(msg: key.tr(), context: context);
   }
 
   Future<bool?> _confirm({
@@ -257,28 +281,12 @@ class _TourHistoryScreenState extends State<TourHistoryScreen> {
     required String message,
     required String confirmLabel,
     required bool destructive,
-  }) => showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      icon: Icon(
-        destructive ? Icons.delete_outline_rounded : Icons.task_alt_rounded,
-        color: destructive ? MyColor.error : MyColor.success,
-      ),
-      title: Text(title),
-      content: Text(message),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text('cancel'.tr()),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: destructive ? MyColor.error : MyColor.success,
-          ),
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(confirmLabel),
-        ),
-      ],
-    ),
+  }) => AppAdaptiveDialog.confirm(
+    context,
+    title: title,
+    message: message,
+    cancelLabel: 'cancel'.tr(),
+    confirmLabel: confirmLabel,
+    destructive: destructive,
   );
 }

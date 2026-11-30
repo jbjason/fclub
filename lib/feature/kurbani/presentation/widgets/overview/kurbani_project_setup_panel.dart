@@ -1,4 +1,6 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -36,8 +38,9 @@ class _KurbaniProjectSetupPanelState extends State<KurbaniProjectSetupPanel> {
     } catch (_) {
       if (!mounted) return;
       final key = context.read<KurbaniProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'kurbani_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        context: context,
+        msg: (key ?? 'kurbani_error_unknown').tr(),
       );
     }
   }
@@ -165,7 +168,7 @@ class _KurbaniProjectSetupPanelState extends State<KurbaniProjectSetupPanel> {
                     icon: provider.isSubmitting
                         ? const SizedBox.square(
                             dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: AppActivityIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.auto_awesome_rounded),
                     label: Text('kurbani_launch_project'.tr()),

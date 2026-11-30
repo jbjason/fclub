@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
 class TourTabBarHeaderDelegate extends SliverPersistentHeaderDelegate {
-  TourTabBarHeaderDelegate(this.tabBar);
+  TourTabBarHeaderDelegate(this.child, {required this.height});
 
-  final TabBar tabBar;
-
-  @override
-  double get minExtent => tabBar.preferredSize.height;
+  final Widget child;
+  final double height;
 
   @override
-  double get maxExtent => tabBar.preferredSize.height;
+  double get minExtent => height;
+
+  @override
+  double get maxExtent => height;
 
   @override
   Widget build(
@@ -17,10 +18,10 @@ class TourTabBarHeaderDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
-    return Container(color: Theme.of(context).cardColor, child: tabBar);
+    return Container(color: Theme.of(context).cardColor, child: child);
   }
 
   @override
   bool shouldRebuild(covariant TourTabBarHeaderDelegate oldDelegate) =>
-      oldDelegate.tabBar != tabBar;
+      oldDelegate.child != child || oldDelegate.height != height;
 }

@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
 import 'package:fclub/feature/club/data/model/club_month_payment_filter.dart';
 import 'package:fclub/feature/club/presentation/extensions/payment_display_extension.dart';
@@ -74,26 +75,20 @@ class _ClubMonthPaymentFilterSheetState
               ),
             ),
             SizedBox(height: 16.h),
-            DropdownButtonFormField<String>(
+            AppAdaptivePickerField<String>(
               initialValue: _userId,
               decoration: InputDecoration(
                 labelText: 'member'.tr(),
                 prefixIcon: const Icon(Icons.person_search_rounded),
               ),
-              items: [
-                DropdownMenuItem(
+              options: [
+                AppPickerOption(
                   value: _allValue,
-                  child: Text('club_all_members'.tr()),
+                  label: 'club_all_members'.tr(),
                 ),
                 ...widget.members.map(
-                  (member) => DropdownMenuItem(
-                    value: member.id,
-                    child: Text(
-                      member.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                  (member) =>
+                      AppPickerOption(value: member.id, label: member.name),
                 ),
               ],
               onChanged: (value) {
@@ -101,21 +96,21 @@ class _ClubMonthPaymentFilterSheetState
               },
             ),
             SizedBox(height: 12.h),
-            DropdownButtonFormField<String>(
+            AppAdaptivePickerField<String>(
               initialValue: _paymentMethod,
               decoration: InputDecoration(
                 labelText: 'club_payment_method'.tr(),
                 prefixIcon: const Icon(Icons.account_balance_wallet_rounded),
               ),
-              items: [
-                DropdownMenuItem(
+              options: [
+                AppPickerOption(
                   value: _allValue,
-                  child: Text('club_all_payment_methods'.tr()),
+                  label: 'club_all_payment_methods'.tr(),
                 ),
                 ...PaymentMethod.values.map(
-                  (method) => DropdownMenuItem(
+                  (method) => AppPickerOption(
                     value: method.value,
-                    child: Text(method.localizedLabel(context)),
+                    label: method.localizedLabel(context),
                   ),
                 ),
               ],

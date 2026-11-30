@@ -19,28 +19,18 @@ class TourCostManageFab extends StatelessWidget {
   final VoidCallback onAddPersonalExpense;
   final VoidCallback onAddExtraPayment;
 
-  void _open(BuildContext context) {
-    showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: Colors.transparent,
-      barrierColor: Colors.black.withValues(alpha: .62),
-      builder: (_) => TourCostActionSheet(
-        canManageShared: canManageShared,
-        onAddExpense: onAddExpense,
-        onAddPersonalExpense: onAddPersonalExpense,
-        onAddExtraPayment: onAddExtraPayment,
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        onTap: () => _open(context),
+        onTap: () => showTourCostActionSheet(
+          context,
+          canManageShared: canManageShared,
+          onAddExpense: onAddExpense,
+          onAddPersonalExpense: onAddPersonalExpense,
+          onAddExtraPayment: onAddExtraPayment,
+        ),
         borderRadius: BorderRadius.circular(28.r),
         child: Ink(
           decoration: BoxDecoration(

@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
@@ -39,9 +40,7 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
     } catch (error) {
       if (!mounted) return;
       final message = context.read<LockerProvider>().actionError ?? '$error';
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      MyDialog().showFailedToast(context: context, msg: message);
     }
   }
 
@@ -115,7 +114,9 @@ class _LockerProjectSetupPanelState extends State<LockerProjectSetupPanel> {
                         ? null
                         : [
                             BoxShadow(
-                              color: themeColors.primary.withValues(alpha: 0.22),
+                              color: themeColors.primary.withValues(
+                                alpha: 0.22,
+                              ),
                               blurRadius: 14,
                               offset: const Offset(0, 5),
                             ),

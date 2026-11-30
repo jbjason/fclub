@@ -1,6 +1,9 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/navigation/app_adaptive_route.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/feature/tour/data/models/tour_participant.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_event_provider.dart';
 import 'package:fclub/feature/tour/presentation/screens/tour_summary_screen.dart';
@@ -11,6 +14,7 @@ import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_add_pe
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_budget_dialog.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_budget_meter.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_cost_manage_fab.dart';
+import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_cost_action_sheet.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_expenses_tab.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_member_manage_sheet.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_member_payment_dialog.dart';
@@ -19,7 +23,10 @@ import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_manage
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_payments_tab.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_stat_card.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_tab_bar_header_delegate.dart';
+import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_section_control.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
@@ -29,12 +36,11 @@ class TourDetailsScreen extends StatefulWidget {
   State<TourDetailsScreen> createState() => _TourDetailsScreenState();
 }
 
-class _TourDetailsScreenState extends State<TourDetailsScreen>
-    with SingleTickerProviderStateMixin {
-  late final TabController _tabController = TabController(
-    length: 3,
-    vsync: this,
-  );
+class _TourDetailsScreenState extends State<TourDetailsScreen> {
+  int _selectedSection = 0;
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
 
   @override
   void initState() {
@@ -42,12 +48,6 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) context.read<TourEventProvider>().initialize();
     });
-  }
-
-  @override
-  void dispose() {
-    _tabController.dispose();
-    super.dispose();
   }
 
   @override
@@ -61,6 +61,17 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         onManageParticipants: _openParticipants,
         onEditBudget: () => _editBudget(provider),
         onOpenSummary: _openSummary,
+        onAddRecord:
+            _isApple && provider.canAddPersonalExpense && !provider.isLoading
+            ? () => showTourCostActionSheet(
+                context,
+                canManageShared: provider.canEdit,
+                onAddExpense: () => showAddExpenseSheet(context),
+                onAddPersonalExpense: () =>
+                    showAddPersonalExpenseSheet(context),
+                onAddExtraPayment: () => showAddExtraPaymentSheet(context),
+              )
+            : null,
       ),
       body: SafeArea(
         child: FeatureAmbientBackground(
@@ -70,7 +81,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         ),
       ),
       floatingActionButton:
-          provider.canAddPersonalExpense && !provider.isLoading
+          !_isApple && provider.canAddPersonalExpense && !provider.isLoading
           ? TourCostManageFab(
               canManageShared: provider.canEdit,
               onAddExpense: () => showAddExpenseSheet(context),
@@ -83,7 +94,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
 
   Widget _body(TourEventProvider provider) {
     if (provider.isLoading) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: AppActivityIndicator());
     }
     if (provider.loadError != null) {
       return TourStatePanel(
@@ -150,49 +161,42 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
         SliverPersistentHeader(
           pinned: true,
           delegate: TourTabBarHeaderDelegate(
-            TabBar(
-              controller: _tabController,
-              labelColor: Theme.of(context).colorScheme.primary,
-              unselectedLabelColor: Theme.of(context).colorScheme.outline,
-              indicatorColor: Theme.of(context).colorScheme.primary,
-              indicatorWeight: 3,
-              tabs: [
-                Tab(text: 'expenses'.tr()),
-                Tab(text: 'payments'.tr()),
-                Tab(text: 'members'.tr()),
-              ],
+            TourSectionControl(
+              selected: _selectedSection,
+              onChanged: (value) => setState(() => _selectedSection = value),
             ),
+            height: 54.h,
           ),
         ),
       ],
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          TourExpensesTab(
-            expenses: provider.expenses,
-            personalExpenses: provider.personalExpenses,
-            members: provider.members,
-            personalLoading: provider.isLoadingPersonalExpenses,
-            personalError: provider.personalExpensesError,
-            onDelete: provider.canEdit ? _deleteExpense : null,
-            onDeletePersonal: provider.canAddPersonalExpense
-                ? _deletePersonalExpense
-                : null,
-          ),
-          TourPaymentsTab(
-            payments: provider.extraPayments,
-            members: provider.members,
-            onDelete: provider.canEdit ? _deletePayment : null,
-          ),
-          TourMembersTab(
-            members: provider.members,
-            summary: summary,
-            onEditPaidToManager: provider.canEdit
-                ? (member) => _editParticipantPayment(provider, member)
-                : (_) {},
-          ),
-        ],
-      ),
+      body: switch (_selectedSection) {
+        0 => TourExpensesTab(
+          key: const ValueKey('expenses'),
+          expenses: provider.expenses,
+          personalExpenses: provider.personalExpenses,
+          members: provider.members,
+          personalLoading: provider.isLoadingPersonalExpenses,
+          personalError: provider.personalExpensesError,
+          onDelete: provider.canEdit ? _deleteExpense : null,
+          onDeletePersonal: provider.canAddPersonalExpense
+              ? _deletePersonalExpense
+              : null,
+        ),
+        1 => TourPaymentsTab(
+          key: const ValueKey('payments'),
+          payments: provider.extraPayments,
+          members: provider.members,
+          onDelete: provider.canEdit ? _deletePayment : null,
+        ),
+        _ => TourMembersTab(
+          key: const ValueKey('members'),
+          members: provider.members,
+          summary: summary,
+          onEditPaidToManager: provider.canEdit
+              ? (member) => _editParticipantPayment(provider, member)
+              : (_) {},
+        ),
+      },
     );
   }
 
@@ -215,7 +219,7 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
     final provider = context.read<TourEventProvider>();
     Navigator.push<void>(
       context,
-      MaterialPageRoute(
+      appAdaptiveRoute<void>(
         builder: (_) => ChangeNotifierProvider.value(
           value: provider,
           child: const TourSummaryScreen(),
@@ -225,10 +229,12 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
   }
 
   Future<void> _editBudget(TourEventProvider provider) async {
-    final amount = await showDialog<double>(
-      context: context,
-      builder: (_) => TourBudgetDialog(initialValue: provider.decidedBudget),
-    );
+    final amount =
+        await (_isApple ? showCupertinoDialog<double> : showDialog<double>)(
+          context: context,
+          builder: (_) =>
+              TourBudgetDialog(initialValue: provider.decidedBudget),
+        );
     if (amount != null && mounted) {
       await _run(() => provider.updateBudget(amount));
     }
@@ -238,10 +244,11 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
     TourEventProvider provider,
     TourParticipant member,
   ) async {
-    final amount = await showDialog<double>(
-      context: context,
-      builder: (_) => TourMemberPaymentDialog(member: member),
-    );
+    final amount =
+        await (_isApple ? showCupertinoDialog<double> : showDialog<double>)(
+          context: context,
+          builder: (_) => TourMemberPaymentDialog(member: member),
+        );
     if (amount != null && mounted) {
       await _run(() => provider.updateParticipantPayment(member.id, amount));
     }
@@ -267,8 +274,9 @@ class _TourDetailsScreenState extends State<TourDetailsScreen>
     } catch (_) {
       if (!mounted) return;
       final key = context.read<TourEventProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'tour_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        msg: (key ?? 'tour_error_unknown').tr(),
+        context: context,
       );
     }
   }

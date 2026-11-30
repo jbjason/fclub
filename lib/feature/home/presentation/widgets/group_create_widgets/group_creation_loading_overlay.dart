@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -36,7 +37,7 @@ class GroupCreationLoadingOverlay extends StatelessWidget {
               SizedBox(
                 width: 24.r,
                 height: 24.r,
-                child: const CircularProgressIndicator(
+                child: const AppActivityIndicator(
                   color: MyColor.primary,
                   strokeWidth: 2.8,
                 ),

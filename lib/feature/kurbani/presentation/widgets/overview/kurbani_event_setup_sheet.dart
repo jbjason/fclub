@@ -1,4 +1,6 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -79,9 +81,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
   }
 
   void _showError(String key) {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(key.tr())));
+    MyDialog().showFailedToast(context: context, msg: key.tr());
   }
 
   @override
@@ -192,7 +192,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
                       if (provider.isLoadingMembers)
                         const Padding(
                           padding: EdgeInsets.all(30),
-                          child: Center(child: CircularProgressIndicator()),
+                          child: Center(child: AppActivityIndicator()),
                         )
                       else if (provider.actionError != null)
                         Padding(
@@ -256,7 +256,7 @@ class _KurbaniEventSetupSheetState extends State<KurbaniEventSetupSheet> {
                           icon: provider.isSubmitting
                               ? const SizedBox.square(
                                   dimension: 18,
-                                  child: CircularProgressIndicator(
+                                  child: AppActivityIndicator(
                                     strokeWidth: 2,
                                     color: Colors.white,
                                   ),

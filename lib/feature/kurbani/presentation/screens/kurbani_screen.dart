@@ -1,8 +1,12 @@
+import 'package:fclub/core/widgets/app_adaptive_refresh.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
+import 'package:fclub/core/widgets/app_nav_add_button.dart';
 import 'package:fclub/feature/home/presentation/provider/group_session_provider.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_event.dart';
 import 'package:fclub/feature/kurbani/data/repositories/kurbani_repository.dart';
@@ -17,6 +21,7 @@ import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_pagina
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_section_header.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_state_panel.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
@@ -29,6 +34,9 @@ class KurbaniScreen extends StatefulWidget {
 }
 
 class _KurbaniScreenState extends State<KurbaniScreen> {
+  bool get _isApple =>
+      defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS;
   static const int _historyPageSize = 10;
   int _visibleHistoryLimit = _historyPageSize;
 
@@ -79,6 +87,16 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
             ),
           ],
         ),
+        actions: [
+          if (_isApple &&
+              provider.project != null &&
+              provider.canManage &&
+              provider.activeEvent == null)
+            AppNavAddButton(
+              label: 'kurbani_new_event'.tr(),
+              onPressed: provider.isSubmitting ? null : _openEventSetup,
+            ),
+        ],
       ),
       body: SafeArea(
         bottom: false,
@@ -89,7 +107,8 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
         ),
       ),
       floatingActionButton:
-          provider.project != null &&
+          !_isApple &&
+              provider.project != null &&
               provider.canManage &&
               provider.activeEvent == null
           ? FloatingActionButton.extended(
@@ -143,9 +162,9 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
         }
         return false;
       },
-      child: RefreshIndicator(
+      child: AppAdaptiveRefresh(
         onRefresh: () => provider.initialize(force: true),
-        child: CustomScrollView(
+        scrollView: CustomScrollView(
           key: const PageStorageKey<String>('kurbani-overview-scroll'),
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
@@ -313,29 +332,13 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
     required String message,
     required String confirmLabel,
     required bool destructive,
-  }) => showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      icon: Icon(
-        destructive ? Icons.delete_outline_rounded : Icons.task_alt_rounded,
-        color: destructive ? MyColor.error : MyColor.success,
-      ),
-      title: Text(title),
-      content: Text(message),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(dialogContext, false),
-          child: Text('cancel'.tr()),
-        ),
-        FilledButton(
-          style: FilledButton.styleFrom(
-            backgroundColor: destructive ? MyColor.error : MyColor.success,
-          ),
-          onPressed: () => Navigator.pop(dialogContext, true),
-          child: Text(confirmLabel),
-        ),
-      ],
-    ),
+  }) => AppAdaptiveDialog.confirm(
+    context,
+    title: title,
+    message: message,
+    cancelLabel: 'cancel'.tr(),
+    confirmLabel: confirmLabel,
+    destructive: destructive,
   );
 
   Future<void> _run(Future<void> Function() action) async {
@@ -344,8 +347,9 @@ class _KurbaniScreenState extends State<KurbaniScreen> {
     } catch (_) {
       if (!mounted) return;
       final key = context.read<KurbaniProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'kurbani_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        context: context,
+        msg: (key ?? 'kurbani_error_unknown').tr(),
       );
     }
   }

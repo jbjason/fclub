@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -137,7 +138,7 @@ class TourNewTourStepTwo extends StatelessWidget {
               icon: isSubmitting
                   ? const SizedBox.square(
                       dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
+                      child: AppActivityIndicator(strokeWidth: 2),
                     )
                   : const Icon(Icons.flight_takeoff_rounded),
               label: Text(

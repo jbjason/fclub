@@ -2,7 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_session.dart';
+import 'package:fclub/feature/pack_check/presentation/widgets/shared/pack_gradient_banner.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PackHistoryHero extends StatelessWidget {
   const PackHistoryHero({
@@ -16,86 +18,84 @@ class PackHistoryHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final colors = context.appColors;
+    final hasActive = activeSession != null;
 
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(30)),
-      child: Stack(
+    return PackGradientBanner(
+      gradient: PackGradientBanner.defaultHeroGradient(colors),
+      padding: EdgeInsets.all(13.w),
+      borderRadius: 20.r,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Positioned(
-            right: -28,
-            top: -32,
-            child: Icon(
-              Icons.backpack_rounded,
-              color: colors.primary.withValues(alpha: colors.isDark ? .12 : .07),
-              size: 150,
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 38.r,
+                height: 38.r,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12.r),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.22),
+                  ),
+                ),
+                child: Icon(
+                  Icons.luggage_rounded,
+                  color: Colors.white,
+                  size: 20.r,
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Flexible(
+                child: _HeroPill(
+                  icon: hasActive
+                      ? Icons.bolt_rounded
+                      : Icons.auto_awesome_rounded,
+                  text: (hasActive ? 'pack_active_status' : 'history').tr(),
+                  dotColor: hasActive
+                      ? const Color(0xFF34D399)
+                      : const Color(0xFFE5C46F),
+                ),
+              ),
+            ],
+          ),
+          SizedBox(height: 11.h),
+          Text(
+            'pack_feature_subtitle'.tr().toUpperCase(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: const Color(0xFFE5C46F),
+              fontFamily: MyString.rubikMedium,
+              fontSize: 8.sp,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.15,
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          SizedBox(height: 2.h),
+          Text(
+            'pack_feature_title'.tr(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white,
+              fontFamily: MyString.poppinsBold,
+              fontSize: 21.sp,
+              fontWeight: FontWeight.w800,
+              height: 1.12,
+            ),
+          ),
+          SizedBox(height: 11.h),
+          Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 52,
-                    height: 52,
-                    decoration: BoxDecoration(
-                      color: colors.heroPillBackground,
-                      borderRadius: BorderRadius.circular(18),
-                      border: Border.all(color: colors.heroPillBorder),
-                    ),
-                    child: Icon(
-                      Icons.luggage_rounded,
-                      color: colorScheme.primary,
-                      size: 28,
-                    ),
-                  ),
-                  const Spacer(),
-                  _HeroPill(
-                    icon: activeSession == null
-                        ? Icons.auto_awesome_rounded
-                        : Icons.bolt_rounded,
-                    text: activeSession == null
-                        ? 'history'.tr()
-                        : 'pack_active_status'.tr(),
-                  ),
-                ],
+              _HeroStat(
+                value: hasActive ? '1' : '0',
+                label: 'pack_active_status'.tr(),
               ),
-              const SizedBox(height: 20),
-              Text(
-                'pack_feature_subtitle'.tr().toUpperCase(),
-                style: TextStyle(
-                  color: colorScheme.primary,
-                  fontFamily: MyString.rubikMedium,
-                  fontSize: 9,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.4,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                'pack_feature_title'.tr(),
-                style: TextStyle(
-                  color: colorScheme.onSurface,
-                  fontFamily: MyString.poppinsBold,
-                  fontSize: 27,
-                  fontWeight: FontWeight.w800,
-                  height: 1.1,
-                ),
-              ),
-              const SizedBox(height: 18),
-              Row(
-                children: [
-                  _HeroStat(
-                    value: activeSession == null ? '0' : '1',
-                    label: 'pack_active_status'.tr(),
-                  ),
-                  const SizedBox(width: 10),
-                  _HeroStat(value: '$completedCount', label: 'history'.tr()),
-                ],
-              ),
+              SizedBox(width: 8.w),
+              _HeroStat(value: '$completedCount', label: 'history'.tr()),
             ],
           ),
         ],
@@ -105,34 +105,41 @@ class PackHistoryHero extends StatelessWidget {
 }
 
 class _HeroPill extends StatelessWidget {
-  const _HeroPill({required this.icon, required this.text});
+  const _HeroPill({
+    required this.icon,
+    required this.text,
+    required this.dotColor,
+  });
 
   final IconData icon;
   final String text;
+  final Color dotColor;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final colors = context.appColors;
-
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+      padding: EdgeInsets.symmetric(horizontal: 9.w, vertical: 4.h),
       decoration: BoxDecoration(
-        color: colors.heroPillBackground,
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: colors.heroPillBorder),
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: colorScheme.primary),
-          const SizedBox(width: 5),
-          Text(
-            text,
-            style: TextStyle(
-              color: colorScheme.onSurface,
-              fontFamily: MyString.rubikMedium,
-              fontSize: 9,
+          Icon(icon, size: 12.r, color: dotColor),
+          SizedBox(width: 4.w),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: MyString.rubikMedium,
+                fontSize: 8.2.sp,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -149,37 +156,35 @@ class _HeroStat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final colors = context.appColors;
-
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 7.h),
         decoration: BoxDecoration(
-          color: colors.heroInnerSurface,
-          borderRadius: BorderRadius.circular(15),
-          border: Border.all(color: colors.heroInnerBorder),
+          color: Colors.white.withValues(alpha: 0.11),
+          borderRadius: BorderRadius.circular(13.r),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
         ),
         child: Row(
           children: [
             Text(
               value,
               style: TextStyle(
-                color: colorScheme.onSurface,
+                color: Colors.white,
                 fontFamily: MyString.poppinsBold,
-                fontSize: 20,
+                fontSize: 16.sp,
+                fontWeight: FontWeight.w800,
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: 7.w),
             Expanded(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
+                  color: Colors.white.withValues(alpha: 0.78),
                   fontFamily: MyString.rubikRegular,
-                  fontSize: 10,
+                  fontSize: 9.sp,
                 ),
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:fclub/config/router/app_router.dart';
 import 'package:fclub/core/services/global_service.dart';
 import 'package:fclub/core/services/locale_service.dart';
 import 'package:fclub/core/util/my_dialog.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
 import 'package:fclub/feature/auth/data/model/auth_user.dart';
 import 'package:fclub/feature/auth/presentation/provider/auth_session_provider.dart';
 import 'package:fclub/feature/home/presentation/provider/group_session_provider.dart';
@@ -14,6 +15,7 @@ import 'package:fclub/feature/settings/presentation/widget/settings_profile_card
 import 'package:fclub/feature/settings/presentation/widget/settings_sign_out_button.dart';
 import 'package:fclub/feature/settings/presentation/widget/settings_support_section.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
@@ -38,40 +40,43 @@ class SettingsScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 640),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SettingsHeader(groupName: groupName),
-                  SizedBox(height: 16.h),
-                  SettingsProfileCard(
-                    displayName: _displayName(user),
-                    email: _email(user),
-                    photoUrl: user?.photoUrl?.trim() ?? '',
-                    emailVerified: user?.emailVerified ?? false,
-                    onTap: () => _openProfile(context, user?.uid ?? ''),
-                  ),
-                  SizedBox(height: 28.h),
-                  SettingsAccountSection(
-                    onEditProfile: () => _openProfile(context, user?.uid ?? ''),
-                  ),
-                  SizedBox(height: 24.h),
-                  SettingsPreferencesSection(
-                    themeMode: settings.themeMode,
-                    locale: locale,
-                  ),
-                  SizedBox(height: 24.h),
-                  const SettingsSupportSection(),
-                  SizedBox(height: 28.h),
-                  SettingsSignOutButton(
-                    isLoading: session.isSigningOut,
-                    onPressed: () => _signOut(context, session),
-                  ),
-                ],
+        child: CupertinoScrollbar(
+          child: SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(12.w, 16.h, 12.w, 32.h),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 640),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SettingsHeader(groupName: groupName),
+                    SizedBox(height: 16.h),
+                    SettingsProfileCard(
+                      displayName: _displayName(user),
+                      email: _email(user),
+                      photoUrl: user?.photoUrl?.trim() ?? '',
+                      emailVerified: user?.emailVerified ?? false,
+                      onTap: () => _openProfile(context, user?.uid ?? ''),
+                    ),
+                    SizedBox(height: 28.h),
+                    SettingsAccountSection(
+                      onEditProfile: () =>
+                          _openProfile(context, user?.uid ?? ''),
+                    ),
+                    SizedBox(height: 24.h),
+                    SettingsPreferencesSection(
+                      themeMode: settings.themeMode,
+                      locale: locale,
+                    ),
+                    SizedBox(height: 24.h),
+                    const SettingsSupportSection(),
+                    SizedBox(height: 28.h),
+                    SettingsSignOutButton(
+                      isLoading: session.isSigningOut,
+                      onPressed: () => _signOut(context, session),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -109,6 +114,15 @@ class SettingsScreen extends StatelessWidget {
     BuildContext context,
     AuthSessionProvider session,
   ) async {
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'sign_out'.tr(),
+      message: 'settings_sign_out_confirm'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'sign_out'.tr(),
+      destructive: true,
+    );
+    if (!confirmed || !context.mounted) return;
     final result = await session.signOut();
     if (!context.mounted) return;
 

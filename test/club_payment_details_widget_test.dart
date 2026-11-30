@@ -165,5 +165,8 @@ Future<void> _pumpPreview(
     ),
   );
 
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 100)),
+  );
   await tester.pumpAndSettle();
 }

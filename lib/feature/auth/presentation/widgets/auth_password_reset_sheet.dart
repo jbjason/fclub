@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/util/my_dimens.dart';
@@ -153,7 +154,7 @@ class _AuthPasswordResetSheetState extends State<AuthPasswordResetSheet> {
                         child: _isSubmitting
                             ? const SizedBox.square(
                                 dimension: 20,
-                                child: CircularProgressIndicator(
+                                child: AppActivityIndicator(
                                   strokeWidth: 2,
                                   color: Colors.white,
                                 ),

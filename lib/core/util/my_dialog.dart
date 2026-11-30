@@ -4,6 +4,7 @@ import 'package:elegant_notification/elegant_notification.dart';
 import 'package:elegant_notification/resources/arrays.dart';
 import 'package:elegant_notification/resources/stacked_options.dart';
 import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
 import 'package:flutter/material.dart';
 
 class MyDialog {
@@ -79,22 +80,13 @@ class MyDialog {
     required BuildContext context,
     String? featureName,
   }) {
-    return showDialog<void>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text('coming_soon'.tr()),
-        content: Text(
-          featureName == null
-              ? 'coming_soon_generic'.tr()
-              : 'coming_soon_feature'.tr(namedArgs: {'feature': featureName}),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: Text('ok'.tr()),
-          ),
-        ],
-      ),
+    return AppAdaptiveDialog.message(
+      context,
+      title: 'coming_soon'.tr(),
+      message: featureName == null
+          ? 'coming_soon_generic'.tr()
+          : 'coming_soon_feature'.tr(namedArgs: {'feature': featureName}),
+      actionLabel: 'ok'.tr(),
     );
   }
 
@@ -109,10 +101,10 @@ class MyDialog {
         type: StackedType.below,
         itemOffset: const Offset(0, 5),
       ),
-      position: Alignment.topRight,
-      width: MediaQuery.of(context).size.width * 0.8,
+      position: Alignment.topCenter,
+      width: MediaQuery.of(context).size.width - 32,
       toastDuration: const Duration(milliseconds: 2300),
-      animation: AnimationType.fromRight,
+      animation: AnimationType.fromTop,
       title: Text(
         title ?? 'toast_failed'.tr(),
         style: Theme.of(

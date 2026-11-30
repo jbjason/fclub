@@ -2,6 +2,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/firebase/firebase_initializer.dart';
 import 'package:fclub/config/router/app_router.dart';
 import 'package:fclub/config/theme/app_theme.dart';
+import 'package:fclub/config/theme/app_scroll_behavior.dart';
 import 'package:fclub/core/navigation/app_navigator.dart';
 import 'package:fclub/core/services/auth/firebase_auth_service.dart';
 import 'package:fclub/core/services/global_service.dart';
@@ -155,6 +156,7 @@ class MyApp extends StatelessWidget {
                   themeMode: settingsViewModel.settings.themeMode,
                   initialRoute: AppRouteName.authGate,
                   onGenerateRoute: AppRouter.onGenerateRoute,
+                  scrollBehavior: const AppScrollBehavior(),
                 ),
               ),
         ),

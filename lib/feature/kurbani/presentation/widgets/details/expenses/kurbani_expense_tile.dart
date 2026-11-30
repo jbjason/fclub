@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/core/util/currency_formatter.dart';
@@ -102,23 +103,13 @@ class KurbaniExpenseTile extends StatelessWidget {
     return Dismissible(
       key: ValueKey(expense.id),
       direction: DismissDirection.endToStart,
-      confirmDismiss: (_) => showDialog<bool>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: Text('kurbani_delete_expense_title'.tr()),
-          content: Text('kurbani_delete_expense_message'.tr()),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, false),
-              child: Text('cancel'.tr()),
-            ),
-            FilledButton(
-              style: FilledButton.styleFrom(backgroundColor: MyColor.error),
-              onPressed: () => Navigator.pop(dialogContext, true),
-              child: Text('delete'.tr()),
-            ),
-          ],
-        ),
+      confirmDismiss: (_) => AppAdaptiveDialog.confirm(
+        context,
+        title: 'kurbani_delete_expense_title'.tr(),
+        message: 'kurbani_delete_expense_message'.tr(),
+        cancelLabel: 'cancel'.tr(),
+        confirmLabel: 'delete'.tr(),
+        destructive: true,
       ),
       onDismissed: (_) => onDelete?.call(),
       background: Container(

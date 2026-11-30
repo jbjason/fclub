@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/feature/auth/data/model/auth_user.dart';
 import 'package:fclub/feature/auth/data/repository/auth_repository.dart';
@@ -32,7 +33,7 @@ class AuthGateScreenState extends State<AuthGateScreen> {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Scaffold(
             backgroundColor: MyColor.logBackColor,
-            body: Center(child: CircularProgressIndicator(color: Colors.white)),
+            body: Center(child: AppActivityIndicator(color: Colors.white)),
           );
         }
         final user = snapshot.data;

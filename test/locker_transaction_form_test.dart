@@ -82,7 +82,6 @@ void main() {
             note,
           }) async {},
     );
-
     expect(find.text('খরচ'), findsOneWidget);
     expect(find.text('জমা'), findsOneWidget);
     expect(find.text('লেনদেনের বিস্তারিত'), findsOneWidget);
@@ -133,6 +132,9 @@ Future<void> _pumpForm(
         ),
       ),
     ),
+  );
+  await tester.runAsync(
+    () => Future<void>.delayed(const Duration(milliseconds: 100)),
   );
   await tester.pumpAndSettle();
 }

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
 import 'package:fclub/feature/locker/data/models/locker_transaction.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
@@ -9,6 +10,8 @@ import 'package:fclub/feature/locker/presentation/widgets/overview/locker_transa
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_pagination_footer.dart';
 import 'package:fclub/feature/locker/presentation/widgets/shared/locker_state_panel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
@@ -54,15 +57,18 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
   List<LockerTransaction> get _filteredTransactions {
     return switch (_filter) {
       LockerTransactionFilter.all => widget.transactions,
-      LockerTransactionFilter.contribution => widget.transactions
-          .where((item) => item.type == LockerTransactionType.contribution)
-          .toList(growable: false),
-      LockerTransactionFilter.expense => widget.transactions
-          .where((item) => item.type == LockerTransactionType.expense)
-          .toList(growable: false),
-      LockerTransactionFilter.pending => widget.transactions
-          .where((item) => item.status == LockerTransactionStatus.pending)
-          .toList(growable: false),
+      LockerTransactionFilter.contribution =>
+        widget.transactions
+            .where((item) => item.type == LockerTransactionType.contribution)
+            .toList(growable: false),
+      LockerTransactionFilter.expense =>
+        widget.transactions
+            .where((item) => item.type == LockerTransactionType.expense)
+            .toList(growable: false),
+      LockerTransactionFilter.pending =>
+        widget.transactions
+            .where((item) => item.status == LockerTransactionStatus.pending)
+            .toList(growable: false),
     };
   }
 
@@ -115,6 +121,10 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
           parent: AlwaysScrollableScrollPhysics(),
         ),
         slivers: [
+          if (widget.onRefresh != null &&
+              (defaultTargetPlatform == TargetPlatform.iOS ||
+                  defaultTargetPlatform == TargetPlatform.macOS))
+            CupertinoSliverRefreshControl(onRefresh: widget.onRefresh),
           if (widget.header != null)
             SliverPadding(
               padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 0),
@@ -186,6 +196,10 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
 
     final onRefresh = widget.onRefresh;
     if (onRefresh == null) return scrollView;
+    if (defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS) {
+      return CupertinoScrollbar(child: scrollView);
+    }
     return RefreshIndicator(onRefresh: onRefresh, child: scrollView);
   }
 
@@ -202,9 +216,7 @@ class _LockerTransactionListState extends State<LockerTransactionList> {
     } catch (error) {
       if (!context.mounted) return;
       final message = context.read<LockerProvider>().actionError ?? '$error';
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      MyDialog().showFailedToast(context: context, msg: message);
     }
   }
 }

@@ -1,5 +1,8 @@
+import 'dart:math' as math;
+
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,9 +12,50 @@ import '../../data/model/pack_item.dart';
 import '../provider/pack_check_provider.dart';
 import 'pack_item_card.dart';
 import 'shared/pack_card_shell.dart';
+import 'shared/pack_orbit_artwork.dart';
+import 'shared/pack_pagination_footer.dart';
 
-class PackItemsGrid extends StatelessWidget {
-  const PackItemsGrid({super.key});
+class PackItemsGrid extends StatefulWidget {
+  const PackItemsGrid({super.key, this.header, this.pageSize = 16});
+
+  final Widget? header;
+  final int pageSize;
+
+  @override
+  State<PackItemsGrid> createState() => _PackItemsGridState();
+}
+
+class _PackItemsGridState extends State<PackItemsGrid> {
+  late int _visibleCount;
+
+  @override
+  void initState() {
+    super.initState();
+    _visibleCount = widget.pageSize;
+  }
+
+  @override
+  void didUpdateWidget(covariant PackItemsGrid oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.pageSize != widget.pageSize &&
+        _visibleCount < widget.pageSize) {
+      _visibleCount = widget.pageSize;
+    }
+  }
+
+  void _loadMore(int total) {
+    if (_visibleCount >= total) return;
+    setState(() {
+      _visibleCount = math.min(_visibleCount + widget.pageSize, total);
+    });
+  }
+
+  bool _onScrollNotification(ScrollNotification notification, int total) {
+    if (notification.metrics.extentAfter <= 32 && _visibleCount < total) {
+      _loadMore(total);
+    }
+    return false;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,53 +63,90 @@ class PackItemsGrid extends StatelessWidget {
     final session = provider.activeSession;
     if (session == null) return const SizedBox.shrink();
 
-    if (session.items.isEmpty) {
-      return Center(
-        child: PackCardShell(
-          accent: MyColor.primary,
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(
-                Icons.inventory_2_outlined,
-                color: MyColor.primary,
-                size: 42,
-              ),
-              const SizedBox(height: 10),
-              Text(
-                'pack_no_items_found'.tr(),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontFamily: MyString.rubikRegular,
-                  fontSize: 12,
+    final themeColors = context.appColors;
+    final items = session.items;
+    final total = items.length;
+    final visibleCount = math.min(_visibleCount, total);
+
+    return NotificationListener<ScrollNotification>(
+      onNotification: (notification) =>
+          _onScrollNotification(notification, total),
+      child: CustomScrollView(
+        key: const ValueKey('pack-items-scroll-view'),
+        physics: const BouncingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          if (widget.header != null)
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(12.w, 8.h, 12.w, 8.h),
+              sliver: SliverToBoxAdapter(child: widget.header),
+            ),
+          if (items.isEmpty)
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 84.h),
+              sliver: SliverToBoxAdapter(
+                child: PackCardShell(
+                  accent: themeColors.primary,
+                  padding: EdgeInsets.all(18.w),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      PackOrbitArtwork(
+                        icon: Icons.inventory_2_outlined,
+                        accent: themeColors.primary,
+                        size: 56,
+                      ),
+                      SizedBox(height: 10.h),
+                      Text(
+                        'pack_no_items_found'.tr(),
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: MyString.rubikRegular,
+                          fontSize: 11.sp,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    return GridView.builder(
-      padding: EdgeInsets.fromLTRB(12.w, 5.h, 12.w, 108.h),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 4,
-        crossAxisSpacing: 10.w,
-        mainAxisSpacing: 10.h,
-        childAspectRatio: .82,
+            )
+          else ...[
+            SliverPadding(
+              padding: EdgeInsets.symmetric(horizontal: 12.w),
+              sliver: SliverGrid.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 8.w,
+                  mainAxisSpacing: 8.h,
+                  childAspectRatio: 0.86,
+                ),
+                itemCount: visibleCount,
+                itemBuilder: (_, index) {
+                  final item = items[index];
+                  return PackItemCard(
+                    item: item,
+                    onTap: () => provider.togglePacked(item.id),
+                    onLongPress: item.isCustom
+                        ? () => _confirmDelete(context, provider, item)
+                        : null,
+                  );
+                },
+              ),
+            ),
+            SliverPadding(
+              padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 84.h),
+              sliver: SliverToBoxAdapter(
+                child: PackPaginationFooter(
+                  shownCount: visibleCount,
+                  totalCount: total,
+                  onLoadMore: () => _loadMore(total),
+                ),
+              ),
+            ),
+          ],
+        ],
       ),
-      itemCount: session.items.length,
-      itemBuilder: (_, index) {
-        final item = session.items[index];
-        return PackItemCard(
-          item: item,
-          onTap: () => provider.togglePacked(item.id),
-          onLongPress: item.isCustom
-              ? () => _confirmDelete(context, provider, item)
-              : null,
-        );
-      },
     );
   }
 
@@ -74,33 +155,13 @@ class PackItemsGrid extends StatelessWidget {
     PackCheckProvider provider,
     PackItem item,
   ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(Icons.delete_outline_rounded, color: MyColor.error),
-        title: Text(
-          'pack_remove_item_title'.tr(namedArgs: {'name': item.name}),
-          style: const TextStyle(fontFamily: MyString.poppinsBold),
-        ),
-        content: Text(
-          'pack_remove_item_body'.tr(),
-          style: const TextStyle(
-            fontFamily: MyString.rubikRegular,
-            height: 1.5,
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
-            child: Text('delete'.tr()),
-          ),
-        ],
-      ),
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'pack_remove_item_title'.tr(namedArgs: {'name': item.name}),
+      message: 'pack_remove_item_body'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'delete'.tr(),
+      destructive: true,
     );
     if (confirmed == true) await provider.removeCustomItem(item.id);
   }

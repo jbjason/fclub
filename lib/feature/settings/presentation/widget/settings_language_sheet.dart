@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/services/locale_service.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
 import 'package:fclub/feature/settings/presentation/widget/settings_option_tile.dart';
 import 'package:fclub/feature/settings/presentation/widget/settings_sheet_shell.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:provider/provider.dart';
 
 String localeName(Locale locale) {
@@ -12,8 +14,27 @@ String localeName(Locale locale) {
       : 'language_english'.tr();
 }
 
-Future<void> showLanguageSheet(BuildContext context) {
+Future<void> showLanguageSheet(BuildContext context) async {
   final localeProvider = context.read<LocaleProvider>();
+
+  if (defaultTargetPlatform == TargetPlatform.iOS ||
+      defaultTargetPlatform == TargetPlatform.macOS) {
+    final selected = await AppAdaptiveActionSheet.show<Locale>(
+      context,
+      title: 'language'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      actions: const [Locale('en'), Locale('bn')]
+          .map(
+            (locale) =>
+                AppSheetAction(value: locale, label: localeName(locale)),
+          )
+          .toList(),
+    );
+    if (selected != null && context.mounted) {
+      await localeProvider.changeLocale(context, selected.languageCode);
+    }
+    return;
+  }
 
   return showModalBottomSheet<void>(
     context: context,

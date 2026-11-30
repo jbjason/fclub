@@ -1,4 +1,6 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
@@ -39,9 +41,7 @@ class _ClubProjectSetupPanelState extends State<ClubProjectSetupPanel> {
     } catch (error) {
       if (!mounted) return;
       final message = context.read<ClubProvider>().actionError ?? '$error';
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(message)));
+      MyDialog().showFailedToast(context: context, msg: message);
     }
   }
 
@@ -128,7 +128,7 @@ class _ClubProjectSetupPanelState extends State<ClubProjectSetupPanel> {
                     icon: provider.isSubmitting
                         ? const SizedBox.square(
                             dimension: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2),
+                            child: AppActivityIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.rocket_launch_rounded),
                     label: Text('club_launch'.tr()),
@@ -153,7 +153,9 @@ class _ClubSetupHero extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.all(22.w),
-      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(28.r)),
+      decoration: colors.heroDecoration(
+        borderRadius: BorderRadius.circular(28.r),
+      ),
       child: Row(
         children: [
           Container(

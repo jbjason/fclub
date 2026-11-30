@@ -3,6 +3,7 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_avatar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 
 class KurbaniEventMemberTile extends StatelessWidget {
   const KurbaniEventMemberTile({
@@ -62,9 +63,15 @@ class KurbaniEventMemberTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                Checkbox(
-                  value: selected,
-                  onChanged: (v) => onChanged(v ?? false),
+                Semantics(
+                  selected: selected,
+                  child: Icon(
+                    selected
+                        ? CupertinoIcons.check_mark_circled_solid
+                        : CupertinoIcons.circle,
+                    color: selected ? MyColor.primary : colors.outline,
+                    size: 25,
+                  ),
                 ),
               ],
             ),

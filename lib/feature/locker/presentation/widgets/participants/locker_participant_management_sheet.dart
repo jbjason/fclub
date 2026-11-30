@@ -1,4 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/locker/data/models/locker_participant.dart';
@@ -176,32 +178,17 @@ class _LockerParticipantManagementSheetState
     BuildContext context,
     LockerParticipant participant,
   ) async {
-    final themeColors = context.appColors;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: Icon(
-          Icons.person_remove_alt_1_rounded,
-          color: themeColors.danger,
-        ),
-        title: Text(
-          'locker_remove_title'.tr(namedArgs: {'name': participant.username}),
-        ),
-        content: Text('locker_remove_message'.tr()),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: themeColors.danger),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text('locker_remove_participant'.tr()),
-          ),
-        ],
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'locker_remove_title'.tr(
+        namedArgs: {'name': participant.username},
       ),
+      message: 'locker_remove_message'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'locker_remove_participant'.tr(),
+      destructive: true,
     );
-    if (confirmed != true || !context.mounted) return;
+    if (!confirmed || !context.mounted) return;
     await _run(
       context,
       () => context.read<LockerProvider>().removeParticipant(participant.id),
@@ -212,52 +199,25 @@ class _LockerParticipantManagementSheetState
     BuildContext context,
     LockerParticipant participant,
   ) async {
-    final colorScheme = Theme.of(context).colorScheme;
-    final themeColors = context.appColors;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: Icon(
-          Icons.admin_panel_settings_rounded,
-          color: themeColors.secondary,
-        ),
-        title: Text(
-          'locker_transfer_title'.tr(namedArgs: {'name': participant.username}),
-        ),
-        content: Text(
-          'locker_transfer_message'.tr(
-            namedArgs: {'name': participant.username},
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: themeColors.secondary,
-              foregroundColor: colorScheme.onSecondary,
-            ),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            icon: const Icon(Icons.swap_horiz_rounded),
-            label: Text('locker_transfer_confirm'.tr()),
-          ),
-        ],
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'locker_transfer_title'.tr(
+        namedArgs: {'name': participant.username},
       ),
+      message: 'locker_transfer_message'.tr(
+        namedArgs: {'name': participant.username},
+      ),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'locker_transfer_confirm'.tr(),
     );
-    if (confirmed != true || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
+    if (!confirmed || !context.mounted) return;
     try {
       await context.read<LockerProvider>().transferAdmin(participant.id);
       if (!context.mounted) return;
-      messenger.showSnackBar(
-        SnackBar(
-          content: Text(
-            'locker_transfer_success'.tr(
-              namedArgs: {'name': participant.username},
-            ),
-          ),
+      MyDialog().showSuccessToast(
+        context: context,
+        msg: 'locker_transfer_success'.tr(
+          namedArgs: {'name': participant.username},
         ),
       );
       Navigator.pop(context);
@@ -279,9 +239,7 @@ class _LockerParticipantManagementSheetState
 
   void _showError(BuildContext context, Object error) {
     final message = context.read<LockerProvider>().actionError ?? '$error';
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    MyDialog().showFailedToast(context: context, msg: message);
   }
 }
 

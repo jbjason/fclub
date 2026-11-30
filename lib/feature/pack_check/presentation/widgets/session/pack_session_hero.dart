@@ -2,7 +2,9 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/pack_check/data/model/pack_session.dart';
+import 'package:fclub/feature/pack_check/presentation/widgets/shared/pack_gradient_banner.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class PackSessionHero extends StatelessWidget {
   const PackSessionHero({
@@ -20,122 +22,155 @@ class PackSessionHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
     final colors = context.appColors;
     final current = isCheckMode
         ? session.checkedBackCount
         : session.packedCount;
     final total = isCheckMode ? session.packedCount : session.items.length;
     final progress = total == 0 ? 0.0 : current / total;
-    final modeAccent = isCheckMode ? colors.secondary : colors.primary;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: colors.heroDecoration(borderRadius: BorderRadius.circular(29)),
-      child: Stack(
+    return PackGradientBanner(
+      gradient: isCheckMode
+          ? PackGradientBanner.verifyHeroGradient(colors)
+          : PackGradientBanner.defaultHeroGradient(colors),
+      padding: EdgeInsets.all(13.w),
+      borderRadius: 20.r,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Positioned(
-            right: -25,
-            top: -22,
-            child: Icon(
-              isCheckMode ? Icons.fact_check_rounded : Icons.backpack_rounded,
-              size: 128,
-              color: modeAccent.withValues(alpha: colors.isDark ? .12 : .07),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Container(
+                width: 36.r,
+                height: 36.r,
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(11.r),
+                  border: Border.all(
+                    color: Colors.white.withValues(alpha: 0.22),
+                  ),
+                ),
+                child: Icon(
+                  isCheckMode
+                      ? Icons.playlist_add_check_circle_rounded
+                      : Icons.luggage_rounded,
+                  color: Colors.white,
+                  size: 19.r,
+                ),
+              ),
+              SizedBox(width: 8.w),
+              Flexible(child: _StatusPill(isDraft: isDraft)),
+            ],
+          ),
+          SizedBox(height: 10.h),
+          Text(
+            session.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white,
+              fontFamily: MyString.poppinsBold,
+              fontSize: 17.5.sp,
+              fontWeight: FontWeight.w800,
+              height: 1.12,
             ),
           ),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          SizedBox(height: 2.h),
+          Text(
+            isCheckMode
+                ? 'pack_count_verified'.tr(
+                    namedArgs: {
+                      'checked': '${session.checkedBackCount}',
+                      'packed': '${session.packedCount}',
+                    },
+                  )
+                : 'pack_count_selected'.tr(
+                    namedArgs: {
+                      'packed': '${session.packedCount}',
+                      'total': '${session.items.length}',
+                    },
+                  ),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: 0.78),
+              fontFamily: MyString.rubikRegular,
+              fontSize: 9.5.sp,
+            ),
+          ),
+          SizedBox(height: 10.h),
+          _StepRail(isCheckMode: isCheckMode, onPackTap: onPackTap),
+          SizedBox(height: 9.h),
+          Row(
             children: [
-              Row(
-                children: [
-                  Container(
-                    width: 48,
-                    height: 48,
-                    decoration: BoxDecoration(
-                      color: colors.heroPillBackground,
-                      borderRadius: BorderRadius.circular(17),
-                      border: Border.all(color: colors.heroPillBorder),
-                    ),
-                    child: Icon(
-                      isCheckMode
-                          ? Icons.playlist_add_check_circle_rounded
-                          : Icons.luggage_rounded,
-                      color: modeAccent,
-                    ),
-                  ),
-                  const Spacer(),
-                  _StatusPill(isDraft: isDraft),
-                ],
+              Expanded(
+                child: _HeroProgressTrack(
+                  progress: progress,
+                  isCheckMode: isCheckMode,
+                ),
               ),
-              const SizedBox(height: 15),
+              SizedBox(width: 8.w),
               Text(
-                session.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                '${(progress * 100).round()}%',
                 style: TextStyle(
-                  color: colorScheme.onSurface,
+                  color: Colors.white,
                   fontFamily: MyString.poppinsBold,
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
+                  fontSize: 10.5.sp,
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                isCheckMode
-                    ? 'pack_count_verified'.tr(
-                        namedArgs: {
-                          'checked': '${session.checkedBackCount}',
-                          'packed': '${session.packedCount}',
-                        },
-                      )
-                    : 'pack_count_selected'.tr(
-                        namedArgs: {
-                          'packed': '${session.packedCount}',
-                          'total': '${session.items.length}',
-                        },
-                      ),
-                style: TextStyle(
-                  color: colorScheme.onSurfaceVariant,
-                  fontFamily: MyString.rubikRegular,
-                  fontSize: 11,
-                ),
-              ),
-              const SizedBox(height: 17),
-              _StepRail(isCheckMode: isCheckMode, onPackTap: onPackTap),
-              const SizedBox(height: 14),
-              Row(
-                children: [
-                  Expanded(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: progress),
-                        duration: const Duration(milliseconds: 420),
-                        curve: Curves.easeOutCubic,
-                        builder: (_, value, child) => LinearProgressIndicator(
-                          value: value,
-                          minHeight: 7,
-                          backgroundColor: colors.heroTrackBackground,
-                          valueColor: AlwaysStoppedAnimation(modeAccent),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${(progress * 100).round()}%',
-                    style: TextStyle(
-                      color: colorScheme.onSurface,
-                      fontFamily: MyString.poppinsBold,
-                      fontSize: 12,
-                    ),
-                  ),
-                ],
               ),
             ],
           ),
         ],
       ),
+    );
+  }
+}
+
+class _HeroProgressTrack extends StatelessWidget {
+  const _HeroProgressTrack({
+    required this.progress,
+    required this.isCheckMode,
+  });
+
+  final double progress;
+  final bool isCheckMode;
+
+  @override
+  Widget build(BuildContext context) {
+    final gradient = LinearGradient(
+      colors: isCheckMode
+          ? const [Color(0xFF34D399), Color(0xFF67E8F9)]
+          : const [Color(0xFFE5C46F), Color(0xFF34D399)],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final fillWidth = progress <= 0
+            ? 0.0
+            : (constraints.maxWidth * progress).clamp(
+                6.0,
+                constraints.maxWidth,
+              );
+        return Container(
+          height: 5.h,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.16),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          alignment: AlignmentDirectional.centerStart,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic,
+            width: fillWidth,
+            height: 5.h,
+            decoration: BoxDecoration(
+              gradient: gradient,
+              borderRadius: BorderRadius.circular(999),
+            ),
+          ),
+        );
+      },
     );
   }
 }
@@ -147,30 +182,36 @@ class _StatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.appColors;
-    final accent = isDraft ? colors.warning : colors.success;
+    final dotColor = isDraft
+        ? const Color(0xFFFBBF24)
+        : const Color(0xFF34D399);
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      padding: EdgeInsets.symmetric(horizontal: 8.5.w, vertical: 3.5.h),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: .14),
-        borderRadius: BorderRadius.circular(30),
-        border: Border.all(color: accent.withValues(alpha: .35)),
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: 6,
-            height: 6,
-            decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+            width: 5.5.r,
+            height: 5.5.r,
+            decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
           ),
-          const SizedBox(width: 6),
-          Text(
-            isDraft ? 'pack_draft'.tr() : 'pack_active_status'.tr(),
-            style: TextStyle(
-              color: accent,
-              fontFamily: MyString.rubikMedium,
-              fontSize: 9,
+          SizedBox(width: 5.w),
+          Flexible(
+            child: Text(
+              isDraft ? 'pack_draft'.tr() : 'pack_active_status'.tr(),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                color: Colors.white,
+                fontFamily: MyString.rubikMedium,
+                fontSize: 8.2.sp,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
         ],
@@ -187,29 +228,26 @@ class _StepRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.appColors;
     return Row(
       children: [
         Expanded(
           child: _Step(
             number: '1',
             label: 'pack_step_pack'.tr(),
-            accent: colors.primary,
             selected: !isCheckMode,
             complete: isCheckMode,
             onTap: onPackTap,
           ),
         ),
         Container(
-          width: 28,
-          height: 2,
-          color: isCheckMode ? colors.secondary : colors.heroInnerBorder,
+          width: 16.w,
+          height: 1.5,
+          color: Colors.white.withValues(alpha: isCheckMode ? 0.55 : 0.25),
         ),
         Expanded(
           child: _Step(
             number: '2',
             label: 'pack_step_check'.tr(),
-            accent: colors.secondary,
             selected: isCheckMode,
           ),
         ),
@@ -222,7 +260,6 @@ class _Step extends StatelessWidget {
   const _Step({
     required this.number,
     required this.label,
-    required this.accent,
     required this.selected,
     this.complete = false,
     this.onTap,
@@ -230,65 +267,74 @@ class _Step extends StatelessWidget {
 
   final String number;
   final String label;
-  final Color accent;
   final bool selected;
   final bool complete;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final colors = context.appColors;
+    final active = selected || complete;
+    final badgeColor = complete
+        ? const Color(0xFF34D399)
+        : selected
+        ? const Color(0xFFE5C46F)
+        : Colors.white.withValues(alpha: 0.28);
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(11.r),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 8),
+        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
         decoration: BoxDecoration(
-          color: (selected || complete)
-              ? accent.withValues(alpha: .14)
-              : colors.heroInnerSurface,
-          borderRadius: BorderRadius.circular(14),
+          color: active
+              ? Colors.white.withValues(alpha: 0.16)
+              : Colors.white.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(11.r),
           border: Border.all(
-            color: (selected || complete)
-                ? accent.withValues(alpha: .36)
-                : colors.heroInnerBorder,
+            color: active
+                ? Colors.white.withValues(alpha: 0.34)
+                : Colors.white.withValues(alpha: 0.14),
           ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              width: 22,
-              height: 22,
+              width: 18.r,
+              height: 18.r,
               alignment: Alignment.center,
-              decoration: BoxDecoration(color: accent, shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                color: badgeColor,
+                shape: BoxShape.circle,
+              ),
               child: complete
                   ? Icon(
                       Icons.check_rounded,
-                      color: colorScheme.onPrimary,
-                      size: 14,
+                      color: const Color(0xFF090F20),
+                      size: 11.r,
                     )
                   : Text(
                       number,
                       style: TextStyle(
-                        color: colorScheme.onPrimary,
+                        color: selected
+                            ? const Color(0xFF090F20)
+                            : Colors.white,
                         fontFamily: MyString.poppinsBold,
-                        fontSize: 10,
+                        fontSize: 9.sp,
                       ),
                     ),
             ),
-            const SizedBox(width: 6),
+            SizedBox(width: 5.w),
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: colorScheme.onSurface,
+                  color: Colors.white.withValues(alpha: active ? 1.0 : 0.72),
                   fontFamily: MyString.rubikMedium,
-                  fontSize: 10,
+                  fontSize: 9.sp,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
             ),

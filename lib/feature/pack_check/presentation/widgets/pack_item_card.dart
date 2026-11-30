@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
@@ -8,11 +9,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../data/model/pack_item.dart';
 import '../../data/pack_item_icons.dart';
 
-/// A tappable icon card representing a single packable item.
-///
-/// When [isPacked] is true the card glows with the violet → cyan accent
-/// gradient border. Long-press on custom items triggers [onLongPress]
-/// (delete callback).
+/// Compact tappable item card representing a single packable item.
 class PackItemCard extends StatefulWidget {
   const PackItemCard({
     required this.item,
@@ -23,8 +20,6 @@ class PackItemCard extends StatefulWidget {
 
   final PackItem item;
   final VoidCallback onTap;
-
-  /// Supplied only for custom items — shows a delete hint on long-press.
   final VoidCallback? onLongPress;
 
   @override
@@ -41,13 +36,13 @@ class _PackItemCardState extends State<PackItemCard>
     super.initState();
     _ctrl = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 120),
+      duration: const Duration(milliseconds: 110),
       lowerBound: 0.0,
-      upperBound: 0.08,
+      upperBound: 0.07,
     );
     _scale = Tween<double>(
       begin: 1.0,
-      end: 0.92,
+      end: 0.93,
     ).animate(CurvedAnimation(parent: _ctrl, curve: Curves.easeOut));
   }
 
@@ -69,7 +64,13 @@ class _PackItemCardState extends State<PackItemCard>
   Widget build(BuildContext context) {
     final packed = widget.item.isPacked;
     final colorScheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final themeColors = context.appColors;
+    final isDark = themeColors.isDark;
+    final baseSurface = isDark
+        ? MyColor.darkSurfaceContainerHigh
+        : colorScheme.surfaceContainerLowest;
+    final accent = isDark ? themeColors.secondary : themeColors.primary;
+    final radius = BorderRadius.circular(14.r);
 
     return GestureDetector(
       onTapDown: _onTapDown,
@@ -81,55 +82,51 @@ class _PackItemCardState extends State<PackItemCard>
         builder: (_, child) =>
             Transform.scale(scale: _scale.value, child: child),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 250),
+          duration: const Duration(milliseconds: 220),
           curve: Curves.easeOutCubic,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18.r),
-            color: colorScheme.surfaceContainerLowest,
+            borderRadius: radius,
+            color: packed ? null : baseSurface,
             gradient: packed
                 ? LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      MyColor.primary.withValues(alpha: isDark ? 0.20 : 0.10),
-                      MyColor.secondary.withValues(alpha: isDark ? 0.12 : 0.05),
+                      Color.lerp(baseSurface, accent, isDark ? 0.20 : 0.11)!,
+                      baseSurface,
                     ],
                   )
                 : null,
             border: Border.all(
               color: packed
-                  ? MyColor.secondary.withValues(alpha: isDark ? 0.55 : 0.4)
-                  : colorScheme.outlineVariant.withValues(alpha: 0.5),
-              width: 1,
+                  ? accent.withValues(alpha: isDark ? 0.58 : 0.45)
+                  : colorScheme.outlineVariant.withValues(alpha: 0.48),
+              width: packed ? 1.2 : 0.8,
             ),
             boxShadow: packed
                 ? [
                     BoxShadow(
-                      color: MyColor.primary.withValues(
-                        alpha: isDark ? 0.28 : 0.16,
-                      ),
-                      blurRadius: 14,
-                      spreadRadius: 0,
+                      color: accent.withValues(alpha: isDark ? 0.22 : 0.13),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
                     ),
                   ]
                 : null,
           ),
           child: Stack(
             children: [
-              // Content
               Center(
                 child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 4.w,
-                    vertical: 10.h,
-                  ),
+                  padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Icon or photo
-                      _ItemVisual(item: widget.item, isPacked: packed),
-                      SizedBox(height: 6.h),
-                      // Name label
+                      _ItemVisual(
+                        item: widget.item,
+                        isPacked: packed,
+                        accent: accent,
+                      ),
+                      SizedBox(height: 5.h),
                       Text(
                         widget.item.name,
                         textAlign: TextAlign.center,
@@ -137,33 +134,38 @@ class _PackItemCardState extends State<PackItemCard>
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: MyString.rubikMedium,
-                          fontSize: 10.sp,
-                          height: 1.2,
+                          fontSize: 9.sp,
+                          height: 1.15,
                           color: packed
                               ? colorScheme.onSurface
                               : colorScheme.onSurfaceVariant,
-                          letterSpacing: 0.2,
+                          fontWeight: packed
+                              ? FontWeight.w700
+                              : FontWeight.w500,
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              // Packed checkmark badge
               if (packed)
                 Positioned(
-                  top: 5.r,
-                  right: 5.r,
+                  top: 4.r,
+                  right: 4.r,
                   child: Container(
-                    width: 14.r,
-                    height: 14.r,
-                    decoration: const BoxDecoration(
+                    width: 13.r,
+                    height: 13.r,
+                    decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       gradient: LinearGradient(
-                        colors: [MyColor.primary, MyColor.secondary],
+                        colors: [accent, themeColors.tertiary],
                       ),
                     ),
-                    child: Icon(Icons.check, size: 9.r, color: Colors.white),
+                    child: Icon(
+                      Icons.check,
+                      size: 8.5.r,
+                      color: isDark ? const Color(0xFF090F20) : Colors.white,
+                    ),
                   ),
                 ),
             ],
@@ -174,28 +176,34 @@ class _PackItemCardState extends State<PackItemCard>
   }
 }
 
-/// Renders the item's photo or icon.
 class _ItemVisual extends StatelessWidget {
-  const _ItemVisual({required this.item, required this.isPacked});
+  const _ItemVisual({
+    required this.item,
+    required this.isPacked,
+    required this.accent,
+  });
 
   final PackItem item;
   final bool isPacked;
+  final Color accent;
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final themeColors = context.appColors;
+
     if (item.imagePath != null) {
       return ClipRRect(
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(8.r),
         child: Image.file(
           File(item.imagePath!),
-          width: 38.r,
-          height: 38.r,
+          width: 32.r,
+          height: 32.r,
           fit: BoxFit.cover,
           errorBuilder: (context, error, stackTrace) => Icon(
             Icons.broken_image_outlined,
             color: colorScheme.onSurfaceVariant,
-            size: 28.r,
+            size: 22.r,
           ),
         ),
       );
@@ -203,15 +211,15 @@ class _ItemVisual extends StatelessWidget {
     return ShaderMask(
       shaderCallback: (bounds) => LinearGradient(
         colors: isPacked
-            ? [MyColor.primary, MyColor.secondary]
+            ? [accent, themeColors.tertiary]
             : [
-                colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+                colorScheme.onSurfaceVariant.withValues(alpha: 0.65),
+                colorScheme.onSurfaceVariant.withValues(alpha: 0.45),
               ],
       ).createShader(bounds),
       child: Icon(
         PackItemIcons.resolve(item.iconCodePoint),
-        size: 30.r,
+        size: 24.r,
         color: Colors.white,
       ),
     );

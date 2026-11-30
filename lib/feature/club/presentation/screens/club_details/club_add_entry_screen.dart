@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
 import 'package:fclub/feature/club/presentation/widgets/add_entry/club_payment_form.dart';
 import 'package:fclub/feature/club/presentation/widgets/member_management/club_member_management_sheet.dart';
@@ -46,7 +47,10 @@ class _ClubAddEntryScreenState extends State<ClubAddEntryScreen> {
       canPop: !busy,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(provider.isAdmin ? 'Record payment' : 'Submit payment'),
+          title: Text(
+            (provider.isAdmin ? 'club_record_payment' : 'club_submit_payment')
+                .tr(),
+          ),
         ),
         body: ClubPaymentForm(
           members: provider.members,
@@ -104,16 +108,15 @@ class _ClubAddEntryScreenState extends State<ClubAddEntryScreen> {
 
                 if (!context.mounted) return;
                 if (saved == true) {
-                  Navigator.pop(context);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                        club.isAdmin
-                            ? 'Paid entry saved.'
-                            : 'Payment submitted for admin review.',
-                      ),
-                    ),
+                  MyDialog().showSuccessToast(
+                    context: context,
+                    msg:
+                        (club.isAdmin
+                                ? 'club_paid_entry_saved'
+                                : 'club_payment_submitted_review')
+                            .tr(),
                   );
+                  Navigator.pop(context);
                   return;
                 }
 
@@ -122,9 +125,7 @@ class _ClubAddEntryScreenState extends State<ClubAddEntryScreen> {
                     imageStorage.serverMessage ??
                     imageStorage.errorKey?.tr() ??
                     'club_error_payment_save'.tr();
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(errorMessage)));
+                MyDialog().showFailedToast(context: context, msg: errorMessage);
               },
         ),
       ),

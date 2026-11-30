@@ -1,4 +1,6 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
@@ -9,6 +11,7 @@ import 'package:fclub/feature/club/presentation/widgets/club_card_shell.dart';
 import 'package:fclub/feature/common/presentation/provider/attachment_selection_controller.dart';
 import 'package:fclub/feature/common/presentation/widget/picker_widgets/attachment_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:fclub/core/widgets/app_adaptive_picker_field.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -107,9 +110,10 @@ class _ClubPaymentFormState extends State<ClubPaymentForm> {
   Future<void> _submit() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     if (_memberId == null) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Select a group member.')));
+      MyDialog().showFailedToast(
+        context: context,
+        msg: 'club_select_member_error'.tr(),
+      );
       return;
     }
     await widget.onSubmit(
@@ -193,17 +197,17 @@ class _ClubPaymentFormState extends State<ClubPaymentForm> {
           SizedBox(height: 18.h),
           _Label(text: 'PAYMENT DETAILS'),
           SizedBox(height: 8.h),
-          DropdownButtonFormField<DateTime>(
+          AppAdaptivePickerField<DateTime>(
             initialValue: _month,
             decoration: InputDecoration(
               labelText: 'Contribution month',
               prefixIcon: Icon(Icons.calendar_month_rounded),
             ),
-            items: _months
+            options: _months
                 .map(
-                  (month) => DropdownMenuItem(
+                  (month) => AppPickerOption(
                     value: month,
-                    child: Text(DateFormat('MMMM yyyy').format(month)),
+                    label: DateFormat('MMMM yyyy').format(month),
                   ),
                 )
                 .toList(growable: false),
@@ -303,7 +307,7 @@ class _ClubPaymentFormState extends State<ClubPaymentForm> {
                 ? SizedBox(
                     width: 18.r,
                     height: 18.r,
-                    child: const CircularProgressIndicator(
+                    child: const AppActivityIndicator(
                       strokeWidth: 2,
                       color: Colors.white,
                     ),

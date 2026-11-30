@@ -3,6 +3,9 @@ import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/club/data/model/club_member.dart';
 import 'package:fclub/feature/club/presentation/widgets/club_member_avatar.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -23,6 +26,27 @@ class ClubMemberTile extends StatelessWidget {
   final bool canTransferAdmin;
   final VoidCallback onTransferAdmin;
   final VoidCallback onRemove;
+
+  Future<void> _showActions(BuildContext context) async {
+    final action = await AppAdaptiveActionSheet.show<_ClubMemberAction>(
+      context,
+      cancelLabel: 'cancel'.tr(),
+      actions: [
+        if (canTransferAdmin)
+          AppSheetAction(
+            value: _ClubMemberAction.transferAdmin,
+            label: 'club_transfer_admin'.tr(),
+          ),
+        AppSheetAction(
+          value: _ClubMemberAction.remove,
+          label: 'club_remove_member'.tr(),
+          destructive: true,
+        ),
+      ],
+    );
+    if (action == _ClubMemberAction.transferAdmin) onTransferAdmin();
+    if (action == _ClubMemberAction.remove) onRemove();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -63,6 +87,14 @@ class ClubMemberTile extends StatelessWidget {
                   fontSize: 8.sp,
                 ),
               ),
+            )
+          : defaultTargetPlatform == TargetPlatform.iOS ||
+                defaultTargetPlatform == TargetPlatform.macOS
+          ? IconButton(
+              key: ValueKey('club-member-actions-${member.id}'),
+              tooltip: 'club_member_actions'.tr(),
+              onPressed: canManage ? () => _showActions(context) : null,
+              icon: const Icon(CupertinoIcons.ellipsis),
             )
           : PopupMenuButton<_ClubMemberAction>(
               key: ValueKey('club-member-actions-${member.id}'),

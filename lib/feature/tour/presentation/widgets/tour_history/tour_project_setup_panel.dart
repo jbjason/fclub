@@ -1,4 +1,6 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_provider.dart';
@@ -28,8 +30,9 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
     } catch (_) {
       if (!mounted) return;
       final key = context.read<TourProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'tour_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        msg: (key ?? 'tour_error_unknown').tr(),
+        context: context,
       );
     }
   }
@@ -103,7 +106,7 @@ class _TourProjectSetupPanelState extends State<TourProjectSetupPanel> {
                       icon: provider.isSubmitting
                           ? const SizedBox.square(
                               dimension: 18,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                              child: AppActivityIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.rocket_launch_rounded),
                       label: Text('tour_create_space'.tr()),

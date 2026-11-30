@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_adaptive_refresh.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/feature/club/data/model/club_month_summary.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
@@ -65,9 +66,9 @@ class _ClubOverviewTabState extends State<ClubOverviewTab> {
         }
         return false;
       },
-      child: RefreshIndicator(
+      child: AppAdaptiveRefresh(
         onRefresh: () => context.read<ClubProvider>().initialize(force: true),
-        child: CustomScrollView(
+        scrollView: CustomScrollView(
           key: const PageStorageKey<String>('club-overview-scroll'),
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
@@ -85,7 +86,10 @@ class _ClubOverviewTabState extends State<ClubOverviewTab> {
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 12.w,
+                    vertical: 6.h,
+                  ),
                   children: [
                     ChoiceChip(
                       label: Text('club_filter_all_years'.tr()),

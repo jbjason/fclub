@@ -1,4 +1,7 @@
+import 'package:fclub/core/widgets/app_activity_indicator.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/widgets/app_adaptive_dialog.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_participant.dart';
@@ -59,9 +62,7 @@ class _KurbaniParticipantManagementSheetState
           color: colors.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
           border: Border(
-            top: BorderSide(
-              color: MyColor.primary.withValues(alpha: .28),
-            ),
+            top: BorderSide(color: MyColor.primary.withValues(alpha: .28)),
           ),
         ),
         child: Column(
@@ -118,7 +119,7 @@ class _KurbaniParticipantManagementSheetState
                   if (provider.isLoadingParticipants)
                     const Padding(
                       padding: EdgeInsets.all(30),
-                      child: Center(child: CircularProgressIndicator()),
+                      child: Center(child: AppActivityIndicator()),
                     )
                   else if (candidates.isEmpty)
                     Padding(
@@ -190,31 +191,17 @@ class _KurbaniParticipantManagementSheetState
   }
 
   Future<void> _removeParticipant(KurbaniParticipant participant) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        icon: const Icon(
-          Icons.person_remove_alt_1_rounded,
-          color: MyColor.error,
-        ),
-        title: Text(
-          'kurbani_remove_title'.tr(namedArgs: {'name': participant.username}),
-        ),
-        content: Text('kurbani_remove_message'.tr()),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, false),
-            child: Text('cancel'.tr()),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: MyColor.error),
-            onPressed: () => Navigator.pop(dialogContext, true),
-            child: Text('kurbani_remove_participant'.tr()),
-          ),
-        ],
+    final confirmed = await AppAdaptiveDialog.confirm(
+      context,
+      title: 'kurbani_remove_title'.tr(
+        namedArgs: {'name': participant.username},
       ),
+      message: 'kurbani_remove_message'.tr(),
+      cancelLabel: 'cancel'.tr(),
+      confirmLabel: 'kurbani_remove_participant'.tr(),
+      destructive: true,
     );
-    if (confirmed == true && mounted) {
+    if (confirmed && mounted) {
       await _run(
         () => context.read<KurbaniEventProvider>().removeParticipant(
           participant.id,
@@ -235,8 +222,9 @@ class _KurbaniParticipantManagementSheetState
     } catch (_) {
       if (!mounted) return;
       final key = context.read<KurbaniEventProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'kurbani_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        context: context,
+        msg: (key ?? 'kurbani_error_unknown').tr(),
       );
     }
   }

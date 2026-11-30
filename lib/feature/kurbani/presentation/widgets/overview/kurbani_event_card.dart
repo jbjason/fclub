@@ -4,6 +4,9 @@ import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/kurbani/data/models/kurbani_event.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_card_shell.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_status_badge.dart';
+import 'package:fclub/core/widgets/app_adaptive_action_sheet.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -22,6 +25,24 @@ class KurbaniEventCard extends StatelessWidget {
   final bool canManage;
   final VoidCallback? onComplete;
   final VoidCallback? onDelete;
+
+  Future<void> _showActions(BuildContext context) async {
+    final action = await AppAdaptiveActionSheet.show<String>(
+      context,
+      cancelLabel: 'cancel'.tr(),
+      actions: [
+        if (event.isActive)
+          AppSheetAction(value: 'complete', label: 'kurbani_finish'.tr()),
+        AppSheetAction(
+          value: 'delete',
+          label: 'delete'.tr(),
+          destructive: true,
+        ),
+      ],
+    );
+    if (action == 'complete') onComplete?.call();
+    if (action == 'delete') onDelete?.call();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,23 +115,35 @@ class KurbaniEventCard extends StatelessWidget {
             ),
           ),
           if (canManage)
-            PopupMenuButton<String>(
-              tooltip: 'kurbani_event_actions'.tr(),
-              onSelected: (value) {
-                if (value == 'complete') onComplete?.call();
-                if (value == 'delete') onDelete?.call();
-              },
-              itemBuilder: (_) => [
-                if (event.isActive)
-                  PopupMenuItem(
-                    value: 'complete',
-                    child: Text('kurbani_finish'.tr()),
-                  ),
-                PopupMenuItem(value: 'delete', child: Text('delete'.tr())),
-              ],
-            )
+            if (defaultTargetPlatform == TargetPlatform.iOS ||
+                defaultTargetPlatform == TargetPlatform.macOS)
+              IconButton(
+                tooltip: 'more'.tr(),
+                onPressed: () => _showActions(context),
+                icon: const Icon(CupertinoIcons.ellipsis),
+              )
+            else
+              PopupMenuButton<String>(
+                tooltip: 'kurbani_event_actions'.tr(),
+                onSelected: (value) {
+                  if (value == 'complete') onComplete?.call();
+                  if (value == 'delete') onDelete?.call();
+                },
+                itemBuilder: (_) => [
+                  if (event.isActive)
+                    PopupMenuItem(
+                      value: 'complete',
+                      child: Text('kurbani_finish'.tr()),
+                    ),
+                  PopupMenuItem(value: 'delete', child: Text('delete'.tr())),
+                ],
+              )
           else
-            Icon(Icons.chevron_right_rounded, color: colors.outline, size: 20.r),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: colors.outline,
+              size: 20.r,
+            ),
         ],
       ),
     );

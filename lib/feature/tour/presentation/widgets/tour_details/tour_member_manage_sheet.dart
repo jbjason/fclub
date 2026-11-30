@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_event_provider.dart';
@@ -32,8 +33,9 @@ class _TourMemberManageSheetState extends State<TourMemberManageSheet> {
     } catch (_) {
       if (!mounted) return;
       final key = context.read<TourEventProvider>().actionError;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text((key ?? 'tour_error_unknown').tr())),
+      MyDialog().showFailedToast(
+        msg: (key ?? 'tour_error_unknown').tr(),
+        context: context,
       );
     }
   }

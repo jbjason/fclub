@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_adaptive_refresh.dart';
 import 'package:fclub/feature/kurbani/presentation/widgets/shared/kurbani_pagination_footer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -60,9 +61,9 @@ class _KurbaniPaginatedTabViewState extends State<KurbaniPaginatedTabView> {
         }
         return false;
       },
-      child: RefreshIndicator(
+      child: AppAdaptiveRefresh(
         onRefresh: widget.onRefresh,
-        child: CustomScrollView(
+        scrollView: CustomScrollView(
           key: PageStorageKey<String>(widget.storageKey),
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),

@@ -1,3 +1,4 @@
+import 'package:fclub/core/widgets/app_adaptive_refresh.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/feature/club/data/model/club_payment_filter.dart';
 import 'package:fclub/feature/club/presentation/provider/club_provider.dart';
@@ -58,9 +59,9 @@ class _ClubPaymentHistoryTabState extends State<ClubPaymentHistoryTab> {
         }
         return false;
       },
-      child: RefreshIndicator(
+      child: AppAdaptiveRefresh(
         onRefresh: () => provider.initialize(force: true),
-        child: CustomScrollView(
+        scrollView: CustomScrollView(
           key: const PageStorageKey<String>('club-payments-scroll'),
           physics: const BouncingScrollPhysics(
             parent: AlwaysScrollableScrollPhysics(),
@@ -102,8 +103,10 @@ class _ClubPaymentHistoryTabState extends State<ClubPaymentHistoryTab> {
                       : 'club_clear_filters'.tr(),
                   onAction: provider.filter.isEmpty
                       ? null
-                      : () =>
-                            _onFilterChanged(provider, const ClubPaymentFilter()),
+                      : () => _onFilterChanged(
+                          provider,
+                          const ClubPaymentFilter(),
+                        ),
                 ),
               )
             else ...[

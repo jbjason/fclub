@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/core/widgets/feature_ambient_background.dart';
 import 'package:fclub/feature/locker/presentation/provider/locker_provider.dart';
 import 'package:fclub/feature/locker/presentation/widgets/add_transaction/locker_transaction_form.dart';
@@ -76,9 +77,7 @@ class LockerAddTransactionScreen extends StatelessWidget {
                   } catch (error) {
                     if (!context.mounted) return;
                     final message = provider.actionError ?? '$error';
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(SnackBar(content: Text(message)));
+                    MyDialog().showFailedToast(context: context, msg: message);
                   }
                 },
           ),

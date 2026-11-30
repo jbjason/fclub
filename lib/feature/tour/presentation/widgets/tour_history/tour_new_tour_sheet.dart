@@ -1,4 +1,5 @@
 import 'package:easy_localization/easy_localization.dart';
+import 'package:fclub/core/util/my_dialog.dart';
 import 'package:fclub/feature/tour/presentation/provider/tour_provider.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_new_tour_step_one.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_history/tour_new_tour_step_two.dart';
@@ -50,10 +51,9 @@ class _TourNewTourSheetState extends State<TourNewTourSheet> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _isSubmitting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text((provider.actionError ?? 'tour_error_unknown').tr()),
-        ),
+      MyDialog().showFailedToast(
+        msg: (provider.actionError ?? 'tour_error_unknown').tr(),
+        context: context,
       );
     }
   }

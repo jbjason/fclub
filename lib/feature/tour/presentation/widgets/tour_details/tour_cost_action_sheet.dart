@@ -2,9 +2,30 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_color.dart';
 import 'package:fclub/core/constants/my_string.dart';
+import 'package:fclub/core/widgets/app_ios_sheet_shell.dart';
 import 'package:fclub/feature/tour/presentation/widgets/tour_details/tour_cost_action_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+Future<void> showTourCostActionSheet(
+  BuildContext context, {
+  required bool canManageShared,
+  required VoidCallback onAddExpense,
+  required VoidCallback onAddPersonalExpense,
+  required VoidCallback onAddExtraPayment,
+}) => showModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  barrierColor: Colors.black.withValues(alpha: .62),
+  builder: (_) => TourCostActionSheet(
+    canManageShared: canManageShared,
+    onAddExpense: onAddExpense,
+    onAddPersonalExpense: onAddPersonalExpense,
+    onAddExtraPayment: onAddExtraPayment,
+  ),
+);
 
 class TourCostActionSheet extends StatelessWidget {
   const TourCostActionSheet({
@@ -28,29 +49,14 @@ class TourCostActionSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    return Container(
-      decoration: BoxDecoration(
-        color: colors.surface,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(30.r)),
-      ),
-      padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 18.h),
+    return AppIosSheetShell(
       child: Scrollbar(
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Center(
-                child: Container(
-                  width: 42.w,
-                  height: 4.h,
-                  decoration: BoxDecoration(
-                    color: colors.outlineVariant,
-                    borderRadius: BorderRadius.circular(4.r),
-                  ),
-                ),
-              ),
-              SizedBox(height: 20.h),
+              SizedBox(height: 8.h),
               Container(
                 width: double.infinity,
                 padding: EdgeInsets.all(18.w),

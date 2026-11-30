@@ -167,7 +167,6 @@ abstract class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: colorScheme.brightness,
-      platform: TargetPlatform.iOS,
       visualDensity: visualDensity,
       primaryColor: colorScheme.primary,
       scaffoldBackgroundColor: scaffoldBg,
@@ -203,10 +202,7 @@ abstract class AppTheme {
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {
           TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.android: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.macOS: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.windows: CupertinoPageTransitionsBuilder(),
-          TargetPlatform.linux: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
         },
       ),
       iconTheme: IconThemeData(
@@ -377,7 +373,9 @@ abstract class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16.r * tm),
         ),
-        backgroundColor: isDark ? MyColor.darkSurfaceContainerHigh : MyColor.onSurface,
+        backgroundColor: isDark
+            ? MyColor.darkSurfaceContainerHigh
+            : MyColor.onSurface,
         contentTextStyle: textTheme.bodyMedium?.copyWith(
           color: isDark ? MyColor.darkOnSurface : MyColor.white,
         ),
@@ -619,7 +617,9 @@ abstract class AppTheme {
             return colorScheme.surfaceContainerHighest;
           }
           if (states.contains(WidgetState.pressed)) {
-            return isDark ? MyColor.onPrimaryFixed : MyColor.onPrimaryFixedVariant;
+            return isDark
+                ? MyColor.onPrimaryFixed
+                : MyColor.onPrimaryFixedVariant;
           }
           return colorScheme.primary;
         }),
@@ -675,7 +675,10 @@ abstract class AppTheme {
               states.contains(WidgetState.pressed)) {
             return BorderSide(color: col, width: 1.5 * tm);
           }
-          return BorderSide(color: col.withValues(alpha: 0.36), width: 1.0 * tm);
+          return BorderSide(
+            color: col.withValues(alpha: 0.36),
+            width: 1.0 * tm,
+          );
         }),
         shape: WidgetStateProperty.all(
           RoundedRectangleBorder(

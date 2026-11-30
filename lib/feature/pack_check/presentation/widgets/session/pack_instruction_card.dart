@@ -1,7 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
-import 'package:fclub/core/constants/my_color.dart';
+import 'package:fclub/config/theme/app_theme_colors.dart';
 import 'package:fclub/core/constants/my_string.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../shared/pack_card_shell.dart';
 
@@ -13,25 +14,30 @@ class PackInstructionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    final accent = isCheckMode ? MyColor.secondary : MyColor.primary;
+    final themeColors = context.appColors;
+    final accent = isCheckMode ? themeColors.secondary : themeColors.primary;
+
     return PackCardShell(
       accent: accent,
-      padding: const EdgeInsets.all(13),
+      borderRadius: BorderRadius.circular(14.r),
+      padding: EdgeInsets.all(10.w),
       child: Row(
         children: [
           Container(
-            width: 42,
-            height: 42,
+            width: 34.r,
+            height: 34.r,
             decoration: BoxDecoration(
-              color: accent.withValues(alpha: .13),
-              borderRadius: BorderRadius.circular(14),
+              color: accent.withValues(alpha: themeColors.isDark ? 0.16 : 0.11),
+              borderRadius: BorderRadius.circular(10.r),
+              border: Border.all(color: accent.withValues(alpha: 0.24)),
             ),
             child: Icon(
               isCheckMode ? Icons.fact_check_outlined : Icons.touch_app_rounded,
               color: accent,
+              size: 18.r,
             ),
           ),
-          const SizedBox(width: 11),
+          SizedBox(width: 9.w),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,12 +46,16 @@ class PackInstructionCard extends StatelessWidget {
                   isCheckMode
                       ? 'pack_check_heading'.tr()
                       : 'pack_pack_heading'.tr(),
-                  style: const TextStyle(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: colors.onSurface,
                     fontFamily: MyString.poppinsBold,
-                    fontSize: 12,
+                    fontSize: 11.sp,
+                    fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 1.5.h),
                 Text(
                   isCheckMode
                       ? 'pack_verify_description'.tr()
@@ -55,8 +65,8 @@ class PackInstructionCard extends StatelessWidget {
                   style: TextStyle(
                     color: colors.onSurfaceVariant,
                     fontFamily: MyString.rubikRegular,
-                    fontSize: 10,
-                    height: 1.35,
+                    fontSize: 9.sp,
+                    height: 1.32,
                   ),
                 ),
               ],
